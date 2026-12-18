@@ -79,8 +79,8 @@ export function getClassAccess(className, context = "unknown") {
   const cls = classes.get(className);
   if (!cls) return { exists: false, allowed: false, reason: "Class is absent from the stored Studio API dump.", tags: [] };
   const tags = tagsOf(cls);
-  if (tags.includes("NotReplicated") || tags.includes("NotCreatable")) {
-    return { exists: true, allowed: false, reason: `Class is tagged ${tags.filter(tag => ["NotReplicated", "NotCreatable"].includes(tag)).join(", ")}.`, tags };
+  if (tags.includes("NotCreatable")) {
+    return { exists: true, allowed: false, reason: "Class is tagged NotCreatable.", tags };
   }
   if (tags.includes("Service") && context === "unknown") {
     return { exists: true, allowed: true, reason: null, tags };
