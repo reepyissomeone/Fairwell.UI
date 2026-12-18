@@ -187,4 +187,14 @@ local image = Instance.new("EditableImage")
 `);
 assert.equal(nonCreatableClass.diagnostics.filter(d => d.code === "FWAPI104").length, 1);
 
+
+const inferredMethodReturn = analyze(`
+local TweenService = game:GetService("TweenService")
+local frame = Instance.new("Frame")
+local tween = TweenService:Create(frame, TweenInfo.new(1), {})
+tween.NotARealTweenMember = true
+`);
+assert.equal(inferredMethodReturn.diagnostics.filter(d => d.code === "FWAPI101").length, 1);
+assert.equal(inferredMethodReturn.diagnostics.find(d => d.code === "FWAPI101").className, "Tween");
+
 console.log("Fairwell API compatibility engine tests passed.");
