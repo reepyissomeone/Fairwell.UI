@@ -27,10 +27,10 @@ Contexts: `client`, `server`, `plugin`, or `unknown` (default). The process exit
 | FWAPI003 | Error | Client-only RunService render/frame APIs used in server context |
 | FWAPI004 | Warning | Deprecated GuiObject tween methods; suggests TweenService |
 | FWAPI005 | Warning | Function literal passed to a remote method, where the remote service type is known |
-| FWAPI006 | Error | Attempt to construct Tween with `Instance.new("Tween")` |
+| FWAPI006 | Error | Attempt to construct Tween with `Instance.new("Tween")` |\n| FWAPI007 | Error | Server-only HttpService network request method used from client context |
 | FWAPI100 | Error | Known nonstandard executor global used as a global identifier |
 
-The engine currently resolves simple service aliases declared with `game:GetService("ServiceName")`, a limited set of `Instance.new("ClassName")` aliases, explicit RemoteEvent/RemoteFunction type annotations, plus the `workspace` global. It ignores comments and quoted strings so examples and text do not trigger symbol checks.
+The engine currently resolves simple service aliases declared with `game:GetService("ServiceName")`, a limited set of `Instance.new("ClassName")` aliases, explicit RemoteEvent/RemoteFunction type annotations, plus the `workspace` global. GUI class aliases created with `Instance.new()` are mapped to the `GuiObject` base class for deprecation checks. It ignores comments and quoted strings so examples and text do not trigger symbol checks.
 
 ## Output contract
 
