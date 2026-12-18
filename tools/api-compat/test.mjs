@@ -29,7 +29,7 @@ assert.ok(unsafe.diagnostics.some(d => d.code === "FWAPI100"));
 assert.ok(unsafe.diagnostics.some(d => d.code === "FWAPI006"));
 
 const remote = analyze(`
-local Remote = game:GetService("ReplicatedStorage"):WaitForChild("Remote")
+local Remote = Instance.new("RemoteEvent")
 Remote:FireServer(function() return true end)
 `);
 assert.equal(remote.summary.warnings, 1);\nassert.equal(remote.diagnostics[0].code, "FWAPI005");
