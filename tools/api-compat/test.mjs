@@ -6,6 +6,7 @@ local Players = game:GetService("Players")
 local UIS = game:GetService("UserInputService")
 local player = Players.LocalPlayer
 UIS.InputBegan:Connect(function(input) end)
+local touch = UIS.TouchEnabled
 `;
 const client = analyze(clientScript, { context: "client" });
 assert.deepEqual(client.detectedServices, ["Players", "UserInputService"]);
@@ -16,9 +17,11 @@ local Players = game:GetService("Players")
 local UIS = game:GetService("UserInputService")
 local player = Players.LocalPlayer
 UIS.InputBegan:Connect(function(input) end)
+local touch = UIS.TouchEnabled
 `;
 const server = analyze(serverScript, { context: "server" });
 assert.equal(server.summary.errors, 3);
+assert.ok(server.diagnostics.every(d => d.code === "FWAPI001" || d.code === "FWAPI002"));
 
 const unsafe = analyze(`
 local env = getgenv()
@@ -32,5 +35,13 @@ const remote = analyze(`
 local Remote = Instance.new("RemoteEvent")
 Remote:FireServer(function() return true end)
 `);
-assert.equal(remote.summary.warnings, 1);\nassert.equal(remote.diagnostics[0].code, "FWAPI005");
+assert.equal(remote.summary.warnings, 1);
+assert.equal(remote.diagnostics[0].code, "FWAPI005");
+
+const cleanText = analyze(`
+-- getgenv() and UserInputService are mentioned in a comment only.
+local label = "Instance.new('Tween')"
+`, { context: "server" });
+assert.equal(cleanText.summary.total, 0);
+
 console.log("Fairwell API compatibility engine tests passed.");
