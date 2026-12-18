@@ -95,6 +95,36 @@ function lex(source) {
   return tokens;
 }
 
+function countCallArguments(tokens, openIndex) {
+  let parens = 0, braces = 0, brackets = 0, count = 0, hasValue = false;
+  for (let i = openIndex + 1; i < tokens.length; i++) {
+    const value = tokens[i].value;
+    if (value === "(") parens++;
+    else if (value === ")") {
+      if (parens === 0 && braces === 0 && brackets === 0) return hasValue ? count + 1 : count;
+      parens--;
+    } else if (value === "{") braces++;
+    else if (value === "}") braces--;
+    else if (value === "[") brackets++;
+    else if (value === "]") brackets--;
+    else if (value === "," && parens === 0 && braces === 0 && brackets === 0) {
+      count++;
+      hasValue = false;
+      continue;
+    }
+    hasValue = true;
+  }
+  return hasValue ? count + 1 : count;
+}
+
+function primitiveArgumentType(token) {
+  if (!token) return null;
+  if (token.type === "string") return "string";
+  if (token.type === "number") return "number";
+  if (token.type === "identifier" && (token.value === "true" || token.value === "false")) return "bool";
+  return null;
+}
+
 function matchingParen(tokens, openIndex) {
   let depth = 0;
   for (let i = openIndex; i < tokens.length; i++) {
@@ -233,6 +263,35 @@ export function analyze(source, options = {}) {
       const hasDedicatedDeprecationRule = rules.rules.some(rule => (rule.service === ruleClass || rule.service === "*") && (rule.member === "*" || rule.member === member.value) && ["FWAPI004", "FWAPI008"].includes(rule.code));
       if (access.tags.includes("Deprecated") && !hasDedicatedDeprecationRule) {
         add("FWAPI103", "warning", `${apiClass}.${member.value} is deprecated in the pinned Studio API snapshot.`, member, { className: apiClass, member: member.value, tags: access.tags });
+      }
+    }
+
+    if (resolved?.MemberType === "Function" && tokens[i + 3]?.value === "(") {
+      const openIndex = i + 3;
+      const actualCount = countCallArguments(tokens, openIndex);
+      const parameters = resolved.Parameters ?? [];
+      const requiredCount = parameters.filter(parameter => !Object.prototype.hasOwnProperty.call(parameter, "Default")).length;
+      if (actualCount < requiredCount) {
+        add("FWAPI105", "error", `${apiClass}:${member.value}() requires at least ${requiredCount} argument(s), but ${actualCount} supplied.`, member, { className: apiClass, member: member.value, expected: parameters, actualCount });
+      }
+      let argumentIndex = 0, depth = 0, argumentStart = openIndex + 1;
+      for (let cursor = openIndex + 1; cursor <= tokens.length; cursor++) {
+        const value = tokens[cursor]?.value;
+        if (cursor === tokens.length || (value === "," && depth === 0) || (value === ")" && depth === 0)) {
+          const parameter = parameters[argumentIndex];
+          const actualType = primitiveArgumentType(tokens[argumentStart]);
+          const expectedType = parameter?.Type?.Category === "Primitive" ? parameter.Type.Name : null;
+          if (parameter && actualType && expectedType && actualType !== expectedType &&
+              !(actualType === "number" && ["double", "float", "int", "int64", "int32"].includes(expectedType))) {
+            add("FWAPI106", "error", `${apiClass}:${member.value}() argument ${argumentIndex + 1} (${parameter.Name}) expects ${expectedType}, received ${actualType}.`, tokens[argumentStart], { className: apiClass, member: member.value, parameter: parameter.Name, expectedType, actualType });
+          }
+          argumentIndex++;
+          argumentStart = cursor + 1;
+          if (value === ")" || cursor === tokens.length) break;
+          continue;
+        }
+        if (value === "(" || value === "{" || value === "[") depth++;
+        else if (value === ")" || value === "}" || value === "]") depth--;
       }
     }
 
