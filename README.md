@@ -10,5 +10,5 @@ A reusable UI library for Fairwell projects, with an initial focus on Roblox-sty
 
 ## Status
 
-The API database is a research/catalog baseline. Entries marked `planned` are not implemented or tested runtime features. Only mark an API `supported` after adding a working implementation and tests.
+The API catalog remains a research baseline. The compatibility engine is a first-pass lexical checker with regression tests and CI configuration; it is not a Luau parser or Roblox emulator. Entries marked `planned` are not implemented or tested runtime features. Only mark an API `supported` after adding a working implementation and Roblox-side tests.
 
