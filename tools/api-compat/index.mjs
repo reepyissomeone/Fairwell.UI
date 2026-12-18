@@ -185,7 +185,7 @@ function usage() {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const input = args.find(a => !a.startsWith("--"));
-  if (!input || args.includes("--help")) { console.log(usage()); process.exit(input ? 0 : 2); }
+  if (!input || args.includes("--help")) { console.log(usage()); process.exit(args.includes("--help") ? 0 : 2); }
   const contextIndex = args.indexOf("--context");
   const context = contextIndex >= 0 ? args[contextIndex + 1] : "unknown";
   if (!["client", "server", "plugin", "unknown"].includes(context)) {
