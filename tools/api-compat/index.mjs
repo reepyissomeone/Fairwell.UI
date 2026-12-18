@@ -1,0 +1,185 @@
+#!/usr/bin/env node
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const rules = JSON.parse(await readFile(path.join(here, "rules.json"), "utf8"));
+
+function lex(source) {
+  const tokens = [];
+  let i = 0, line = 1, column = 1;
+  const push = (type, value, startLine, startColumn) => tokens.push({ type, value, line: startLine, column: startColumn });
+  const advance = () => {
+    const ch = source[i++];
+    if (ch === "\n") { line++; column = 1; } else column++;
+    return ch;
+  };
+  while (i < source.length) {
+    const ch = source[i], next = source[i + 1];
+    if (/\s/.test(ch)) { advance(); continue; }
+    const startLine = line, startColumn = column;
+    if (ch === "-" && next === "-") {
+      advance(); advance();
+      if (source[i] === "[" && source[i + 1] === "[") {
+        advance(); advance();
+        while (i < source.length && !(source[i] === "]" && source[i + 1] === "]")) advance();
+        if (i < source.length) { advance(); advance(); }
+      } else {
+        while (i < source.length && source[i] !== "\n") advance();
+      }
+      continue;
+    }
+    if (ch === "'" || ch === '"') {
+      const quote = advance(); let value = "", closed = false;
+      while (i < source.length) {
+        const c = advance();
+        if (c === quote) { closed = true; break; }
+        if (c === "\\" && i < source.length) {
+          const escaped = advance();
+          value += ({ n:"\n", r:"\r", t:"\t" })[escaped] ?? escaped;
+        } else value += c;
+      }
+      push(closed ? "string" : "invalid-string", value, startLine, startColumn);
+      continue;
+    }
+    if (/[A-Za-z_]/.test(ch)) {
+      let value = "";
+      while (i < source.length && /[A-Za-z0-9_]/.test(source[i])) value += advance();
+      push("identifier", value, startLine, startColumn);
+      continue;
+    }
+    if (/[0-9]/.test(ch)) {
+      let value = "";
+      while (i < source.length && /[A-Za-z0-9_.]/.test(source[i])) value += advance();
+      push("number", value, startLine, startColumn);
+      continue;
+    }
+    push("punctuation", advance(), startLine, startColumn);
+  }
+  return tokens;
+}
+
+function matchingParen(tokens, openIndex) {
+  let depth = 0;
+  for (let i = openIndex; i < tokens.length; i++) {
+    if (tokens[i].value === "(") depth++;
+    if (tokens[i].value === ")" && --depth === 0) return i;
+  }
+  return tokens.length - 1;
+}
+
+export function analyze(source, options = {}) {
+  const context = options.context ?? "unknown";
+  const tokens = lex(source);
+  const diagnostics = [];
+  const aliases = new Map();
+  const detectedServices = new Set();
+  const add = (code, severity, message, token, extra = {}) => diagnostics.push({
+    code, severity, message, line: token?.line ?? 1, column: token?.column ?? 1, ...extra
+  });
+
+  for (let i = 0; i < tokens.length - 6; i++) {
+    // local service = game:GetService("ServiceName")
+    if (tokens[i].type === "identifier" && tokens[i + 1]?.value === "=" &&
+        tokens[i + 2]?.value === "game" && tokens[i + 3]?.value === ":" &&
+        tokens[i + 4]?.value === "GetService" && tokens[i + 5]?.value === "(" &&
+        tokens[i + 6]?.type === "string") {
+      const alias = tokens[i].value, service = tokens[i + 6].value;
+      aliases.set(alias, service);
+      detectedServices.add(service);
+    }
+  }
+
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i];
+    if (token.type !== "identifier") continue;
+    const previous = tokens[i - 1]?.value;
+    if (rules.unsupportedGlobals.includes(token.value) && previous !== "." && previous !== ":") {
+      add("FWAPI100", "error", `"${token.value}" is not an official Roblox engine API and is unsupported by this compatibility profile.`, token, { symbol: token.value });
+    }
+    if (token.value === "GetService" && tokens[i - 2]?.value === ":" && tokens[i + 1]?.value === "(") {
+      const serviceToken = tokens[i + 2];
+      if (serviceToken?.type === "string") detectedServices.add(serviceToken.value);
+    }
+  }
+
+  for (let i = 0; i < tokens.length - 2; i++) {
+    const owner = tokens[i];
+    if (owner.type !== "identifier") continue;
+    const separator = tokens[i + 1]?.value;
+    const member = tokens[i + 2];
+    if ((separator !== "." && separator !== ":") || member?.type !== "identifier") continue;
+    const service = aliases.get(owner.value) ?? (owner.value === "workspace" ? "Workspace" : null);
+    if (!service) continue;
+
+    for (const rule of rules.rules) {
+      if (rule.service !== service && rule.service !== "*") continue;
+      if (rule.member !== "*" && rule.member !== member.value) continue;
+      if (rule.kind === "method" && separator !== ":") continue;
+      if (rule.kind === "property" && separator !== ".") continue;
+      if (rule.contexts.includes("client") && context === "server") {
+        add(rule.code, rule.severity, rule.message + " Current analysis context is server.", member, { service, member: member.value });
+      } else if (rule.severity === "warning" && rule.code === "FWAPI004") {
+        add(rule.code, "warning", rule.message, member, { service, member: member.value, suggestion: "TweenService:Create(instance, tweenInfo, goals)" });
+      } else if (rule.code === "FWAPI002" && context === "server") {
+        add(rule.code, rule.severity, rule.message + " Current analysis context is server.", owner, { service });
+      }
+    }
+
+    if (service === "RemoteEvent" && member.value === "FireServer" ||
+        service === "RemoteFunction" && member.value === "InvokeServer") {
+      const open = tokens[i + 3]?.value === "(" ? i + 3 : -1;
+      if (open >= 0) {
+        const close = matchingParen(tokens, open);
+        const functionToken = tokens.slice(open + 1, close).find(t => t.value === "function");
+        if (functionToken) add("FWAPI005", "warning", "Inline function arguments are not replicated through Roblox remotes; the receiver gets nil for them.", functionToken, { service, member: member.value });
+      }
+    }
+  }
+
+  // Tween objects are created by TweenService, not Instance.new().
+  for (let i = 0; i < tokens.length - 5; i++) {
+    if (tokens[i].value === "Instance" && tokens[i + 1]?.value === "." &&
+        tokens[i + 2]?.value === "new" && tokens[i + 3]?.value === "(" &&
+        tokens[i + 4]?.type === "string" && tokens[i + 4].value === "Tween") {
+      add("FWAPI006", "error", 'Tween is not created with Instance.new("Tween"); use TweenService:Create().', tokens[i + 2], { suggestion: "TweenService:Create(instance, tweenInfo, goals)" });
+    }
+  }
+
+  diagnostics.sort((a, b) => a.line - b.line || a.column - b.column);
+  const counts = diagnostics.reduce((acc, item) => { acc[item.severity] = (acc[item.severity] ?? 0) + 1; return acc; }, {});
+  return {
+    schemaVersion: 1,
+    analyzer: "Fairwell Client API Compatibility Engine",
+    context,
+    detectedServices: [...detectedServices].sort(),
+    summary: { total: diagnostics.length, errors: counts.error ?? 0, warnings: counts.warning ?? 0, info: counts.info ?? 0 },
+    diagnostics
+  };
+}
+
+function usage() {
+  return "Usage: node tools/api-compat/index.mjs <script.lua> [--context client|server|plugin|unknown] [--json]";
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2);
+  const input = args.find(a => !a.startsWith("--"));
+  if (!input || args.includes("--help")) { console.log(usage()); process.exit(input ? 0 : 2); }
+  const contextIndex = args.indexOf("--context");
+  const context = contextIndex >= 0 ? args[contextIndex + 1] : "unknown";
+  if (!["client", "server", "plugin", "unknown"].includes(context)) {
+    console.error("Invalid context. Choose client, server, plugin, or unknown.");
+    process.exit(2);
+  }
+  const result = analyze(await readFile(input, "utf8"), { context });
+  if (args.includes("--json")) console.log(JSON.stringify(result, null, 2));
+  else {
+    console.log(`${result.analyzer} — ${result.context} context`);
+    console.log(`Services: ${result.detectedServices.join(", ") || "none detected"}`);
+    console.log(`Results: ${result.summary.errors} error(s), ${result.summary.warnings} warning(s)`);
+    for (const item of result.diagnostics) console.log(`[${item.severity.toUpperCase()}] ${item.code} ${item.line}:${item.column} — ${item.message}`);
+  }
+  process.exitCode = result.summary.errors ? 1 : 0;
+}
