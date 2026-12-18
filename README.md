@@ -23,6 +23,7 @@ Requires Node.js 18 or newer. From the repository root:
 node tools/api-compat/test.mjs
 node tools/api-compat/validate-api-dump.mjs
 node tools/api-compat/query-api.mjs class UserInputService --inherited
+node tools/api-compat/query-api.mjs datatype CFrame
 node tools/api-compat/query-open-cloud.mjs search "data store"
 node tools/api-compat/index.mjs path/to/script.lua --context client
 ```
