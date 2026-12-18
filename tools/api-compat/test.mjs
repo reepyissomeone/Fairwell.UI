@@ -54,6 +54,12 @@ Remote:FireServer(function() return true end)
 assert.equal(remote.summary.warnings, 1);
 assert.equal(remote.diagnostics[0].code, "FWAPI005");
 
+const remoteString = analyze(`
+local Remote = Instance.new("RemoteEvent")
+Remote:FireServer("function )")
+`);
+assert.equal(remoteString.summary.warnings, 0);
+
 const cleanText = analyze(`
 -- getgenv() and UserInputService are mentioned in a comment only.
 local label = "Instance.new('Tween')"
