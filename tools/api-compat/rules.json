@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "source": "Roblox Creator Documentation",
+  "reviewed": "2026-12-18",
+  "rules": [
+    {
+      "service": "Players",
+      "member": "LocalPlayer",
+      "kind": "property",
+      "contexts": [
+        "client"
+      ],
+      "severity": "error",
+      "code": "FWAPI001",
+      "message": "Players.LocalPlayer is client-context only."
+    },
+    {
+      "service": "UserInputService",
+      "member": "*",
+      "kind": "service",
+      "contexts": [
+        "client"
+      ],
+      "severity": "error",
+      "code": "FWAPI002",
+      "message": "UserInputService is client-only."
+    },
+    {
+      "service": "ContextActionService",
+      "member": "*",
+      "kind": "service",
+      "contexts": [
+        "client"
+      ],
+      "severity": "error",
+      "code": "FWAPI002",
+      "message": "ContextActionService is client-only."
+    },
+    {
+      "service": "RunService",
+      "member": "PreRender",
+      "kind": "event",
+      "contexts": [
+        "client"
+      ],
+      "severity": "error",
+      "code": "FWAPI003",
+      "message": "RunService.PreRender is client-only."
+    },
+    {
+      "service": "RunService",
+      "member": "PreAnimation",
+      "kind": "event",
+      "contexts": [
+        "client"
+      ],
+      "severity": "error",
+      "code": "FWAPI003",
+      "message": "RunService.PreAnimation is client-only."
+    },
+    {
+      "service": "RunService",
+      "member": "PreSimulation",
+      "kind": "event",
+      "contexts": [
+        "client"
+      ],
+      "severity": "error",
+      "code": "FWAPI003",
+      "message": "RunService.PreSimulation is client-only."
+    },
+    {
+      "service": "RunService",
+      "member": "PostSimulation",
+      "kind": "event",
+      "contexts": [
+        "client"
+      ],
+      "severity": "error",
+      "code": "FWAPI003",
+      "message": "RunService.PostSimulation is client-only."
+    },
+    {
+      "service": "RunService",
+      "member": "BindToRenderStep",
+      "kind": "method",
+      "contexts": [
+        "client"
+      ],
+      "severity": "error",
+      "code": "FWAPI003",
+      "message": "RunService:BindToRenderStep() can only be called on the client."
+    },
+    {
+      "service": "GuiObject",
+      "member": "TweenPosition",
+      "kind": "method",
+      "contexts": [
+        "any"
+      ],
+      "severity": "warning",
+      "code": "FWAPI004",
+      "message": "GuiObject:TweenPosition is deprecated; use TweenService:Create() instead."
+    },
+    {
+      "service": "GuiObject",
+      "member": "TweenSize",
+      "kind": "method",
+      "contexts": [
+        "any"
+      ],
+      "severity": "warning",
+      "code": "FWAPI004",
+      "message": "GuiObject:TweenSize is deprecated; use TweenService:Create() instead."
+    },
+    {
+      "service": "GuiObject",
+      "member": "TweenSizeAndPosition",
+      "kind": "method",
+      "contexts": [
+        "any"
+      ],
+      "severity": "warning",
+      "code": "FWAPI004",
+      "message": "GuiObject:TweenSizeAndPosition is deprecated; use TweenService:Create() instead."
+    },
+    {
+      "service": "RemoteEvent",
+      "member": "FireServer",
+      "kind": "method",
+      "contexts": [
+        "any"
+      ],
+      "severity": "warning",
+      "code": "FWAPI005",
+      "message": "Function values do not replicate through remotes; the receiver gets nil for that argument."
+    },
+    {
+      "service": "RemoteFunction",
+      "member": "InvokeServer",
+      "kind": "method",
+      "contexts": [
+        "any"
+      ],
+      "severity": "warning",
+      "code": "FWAPI005",
+      "message": "Function values do not replicate through remotes; the receiver gets nil for that argument."
+    }
+  ],
+  "unsupportedGlobals": [
+    "getgenv",
+    "getrenv",
+    "getrawmetatable",
+    "identifyexecutor",
+    "gethui",
+    "saveinstance"
+  ],
+  "knownServices": [
+    "Players",
+    "RunService",
+    "UserInputService",
+    "ContextActionService",
+    "TweenService",
+    "Workspace",
+    "GuiService",
+    "HttpService",
+    "SoundService",
+    "Lighting",
+    "ReplicatedStorage",
+    "StarterGui",
+    "StarterPlayer",
+    "CollectionService",
+    "MarketplaceService",
+    "ProximityPromptService"
+  ]
+}
