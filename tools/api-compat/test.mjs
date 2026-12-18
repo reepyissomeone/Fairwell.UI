@@ -175,4 +175,5 @@ local Players = game:GetService("Players")
 Players:GetUserIdFromNameAsync("Fairwell")
 `);
 assert.equal(correctLiteralArgument.diagnostics.filter(d => d.code === "FWAPI106").length, 0);
-\nconsole.log("Fairwell API compatibility engine tests passed.");
+
+console.log("Fairwell API compatibility engine tests passed.");
