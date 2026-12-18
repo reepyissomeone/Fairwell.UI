@@ -1,0 +1,76 @@
+# Roblox Engine API — Full Inventory
+
+**Snapshot date:** 2026-12-18  
+**Roblox Studio build represented by the dump:** 0.751.0.7511587  
+**Dump commit date:** 2026-12-14  
+**Official Creator Docs snapshot:** 2026-12-18
+
+This inventory is the broadest engine-level API snapshot currently stored in Fairwell.UI. It combines the full Studio API dump with the official Creator Hub reference index.
+
+## Dataset
+
+- [Full Engine API dump](../data/roblox-engine-full-api-dump.json) — complete structured class/member/enum snapshot, including member signatures and metadata.
+- [API manifest](../data/roblox-engine-api-manifest.json) — class and enum name indexes, public documentation category indexes, source provenance, and coverage counts.
+- [Query tool](../tools/api-compat/query-api.mjs) — inspect classes, inherited members, enums, or search the catalog.
+- [Validator](../tools/api-compat/validate-api-dump.mjs) — checks structural integrity and snapshot counts.
+
+## Coverage in the stored Full API Dump
+
+| API component | Count |
+|---|---:|
+| Engine classes | 983 |
+| Services among those classes | 363 |
+| Properties | 4,433 |
+| Functions | 3,674 |
+| Events | 1,166 |
+| Callbacks | 21 |
+| Total class members | 9,294 |
+| Enums | 682 |
+| Enum items | 3,877 |
+
+The dump preserves class inheritance, class tags, member parameter and return types, read/write security, capabilities, thread-safety, serialization metadata, and member tags where provided.
+
+## Official public reference index
+
+The Roblox Creator Hub Engine API reference currently lists:
+
+| Category | Published reference entries |
+|---|---:|
+| Classes | 649 |
+| Data types | 49 |
+| Enums | 523 |
+| Globals | 50 |
+| Libraries | 11 |
+
+The exact names for each category are in the manifest. The public reference is the documentation baseline. The Studio Full API Dump is broader and includes additional internal, hidden, deprecated, non-scriptable, and otherwise undocumented entries. These two counts are intentionally not treated as contradictory: they describe different scopes.
+
+## Query examples
+
+Run from the repository root with Node.js 18 or newer:
+
+```sh
+node tools/api-compat/query-api.mjs class UserInputService
+node tools/api-compat/query-api.mjs class ScreenGui --inherited
+node tools/api-compat/query-api.mjs enum UserInputType
+node tools/api-compat/query-api.mjs search TouchEnabled
+node tools/api-compat/validate-api-dump.mjs
+```
+
+## Critical availability rules
+
+**A member existing in this dump does not mean an ordinary LocalScript can use it.** Fairwell must interpret metadata and execution context before offering an API:
+
+- `Security`: distinguish ordinary script access from `PluginSecurity`, `RobloxScriptSecurity`, `RobloxSecurity`, `LocalUserSecurity`, and `NotAccessibleSecurity`.
+- `Capabilities`: sandboxed scripts may require capabilities beyond ordinary script permissions.
+- `Tags`: respect `Hidden`, `Deprecated`, `NotScriptable`, `ReadOnly`, `NotReplicated`, and yielding annotations.
+- `ThreadSafety`: preserve `Unsafe`, `ReadSafe`, and `Safe` distinctions for parallel Luau and Actor contexts.
+- `Superclass`: resolve inherited members instead of treating every class as an isolated API.
+- `RunContext` and replication behavior: client, server, and plugin execution are different environments.
+
+Do not turn restricted or hidden engine members into Fairwell-exposed APIs just because they appear in a full dump.
+
+## Provenance and limitations
+
+The dump file is the `Full-API-Dump.json` output mirrored by [MaximumADHD/Roblox-Client-Tracker](https://github.com/MaximumADHD/Roblox-Client-Tracker), pinned to commit `ddcf74d555ced9240abd534f421ea8d9449a86e2`. The tracker is a third-party automated mirror, not a Roblox-operated repository; it describes the Studio API dump output. The official documentation index is from [Roblox/creator-docs](https://github.com/Roblox/creator-docs), pinned to commit `e41b664146e83b096baa73e93625817208c64295`.
+
+This is an engine API inventory, not proof of runtime implementation. It does not include every Roblox web endpoint, Open Cloud REST endpoint, private backend endpoint, or every platform-internal protocol. Open Cloud is a separate API family and must be cataloged separately. The stored snapshot is pinned, not live; update it when Roblox publishes a new Studio API dump and refresh the manifest and validator counts together.
