@@ -102,4 +102,31 @@ Input.InputBegan:Connect(function() end)
 `, { context: "plugin" });
 assert.equal(pluginContext.summary.errors, 1);
 
-console.log("Fairwell API compatibility engine tests passed.");
+
+const databaseKnownMembers = analyze(`
+local panel = Instance.new("Frame")
+panel.Visible = true
+panel.Name = "Main"
+`);
+assert.equal(databaseKnownMembers.summary.errors, 0);
+assert.equal(databaseKnownMembers.detectedClasses.includes("Frame"), true);
+assert.equal(databaseKnownMembers.apiSnapshot.classes, 983);
+
+const databaseUnknownMember = analyze(`
+local panel = Instance.new("TextLabel")
+panel.NotARealRobloxMember = true
+`);
+assert.equal(databaseUnknownMember.diagnostics.filter(d => d.code === "FWAPI101").length, 1);
+assert.equal(databaseUnknownMember.diagnostics[0].className, "TextLabel");
+
+const databaseUnknownClass = analyze(`
+local panel = Instance.new("FairwellImaginaryClass")
+`);
+assert.equal(databaseUnknownClass.diagnostics.filter(d => d.code === "FWAPI104").length, 1);
+
+const inheritedMember = analyze(`
+local panel = Instance.new("Frame")
+panel.AnchorPoint = Vector2.new(0.5, 0.5)
+`);
+assert.equal(inheritedMember.diagnostics.filter(d => d.code === "FWAPI101").length, 0);
+\nconsole.log("Fairwell API compatibility engine tests passed.");
