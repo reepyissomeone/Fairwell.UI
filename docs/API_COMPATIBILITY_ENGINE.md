@@ -30,7 +30,7 @@ Contexts: `client`, `server`, `plugin`, or `unknown` (default). The process exit
 | FWAPI006 | Error | Attempt to construct Tween with `Instance.new("Tween")` |
 | FWAPI100 | Error | Known nonstandard executor global used as a global identifier |
 
-The engine currently resolves simple service aliases declared with `game:GetService("ServiceName")`, plus the `workspace` global. It ignores comments and quoted strings so examples and text do not trigger symbol checks.
+The engine currently resolves simple service aliases declared with `game:GetService("ServiceName")`, a limited set of `Instance.new("ClassName")` aliases, explicit RemoteEvent/RemoteFunction type annotations, plus the `workspace` global. It ignores comments and quoted strings so examples and text do not trigger symbol checks.
 
 ## Output contract
 
@@ -46,7 +46,7 @@ The CLI supports human-readable output and `--json` for editor/build integration
 
 - This is a lexical, pattern-based analyzer, not a full Luau parser or type checker.
 - Service alias inference is intentionally narrow. Aliases created through helper functions, reassignment, dynamic service names, table indirection, or complex expressions may not be recognized.
-- Remote serialization checks require a recognized RemoteEvent/RemoteFunction receiver binding. The first version does not infer types through arbitrary Instance paths.
+- Remote serialization checks require a receiver recognized through `Instance.new("RemoteEvent"|"RemoteFunction")` or an explicit local type annotation. It does not infer types through arbitrary Instance paths such as `WaitForChild()` or complex container traversal.
 - It does not resolve arbitrary class inheritance, property types, method overloads, capabilities, security tags, or all execution-context restrictions.
 - No diagnostic means only that none of the implemented rules matched. It does not mean Roblox compatibility.
 - The analyzer never executes user code and never attempts executor injection, exploit APIs, or security bypasses.
