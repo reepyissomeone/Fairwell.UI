@@ -41,4 +41,13 @@ assert.equal(Object.keys(referenceItems).filter(k => k.startsWith("datatypes/"))
 assert.equal(Object.keys(referenceItems).filter(k => k.startsWith("globals/")).length, 2, "Missing official global references.");
 assert.equal(Object.keys(referenceItems).filter(k => k.startsWith("libraries/")).length, 11, "Missing official library references.");
 assert.ok(referenceItems["datatypes/CFrame.yaml"].includes("CFrame"), "CFrame reference missing.");
-console.log("Roblox Full Engine API database validation passed.");
+const cloudSpec = JSON.parse(fs.readFileSync(path.join(root, "data/roblox-open-cloud-openapi.json"), "utf8"));
+const cloudManifest = JSON.parse(fs.readFileSync(path.join(root, "data/roblox-open-cloud-api-manifest.json"), "utf8"));
+const operationCount = Object.values(cloudSpec.paths).reduce((n, pathItem) =>
+  n + Object.keys(pathItem).filter(k => ["get", "post", "put", "patch", "delete", "options", "head", "trace"].includes(k)).length, 0);
+assert.equal(Object.keys(cloudSpec.paths).length, 1010, "Unexpected Open Cloud path count.");
+assert.equal(operationCount, 1184, "Unexpected Open Cloud operation count.");
+assert.equal(Object.keys(cloudSpec.components.schemas).length, 2063, "Unexpected Open Cloud schema count.");
+assert.equal(cloudManifest.counts.operations, operationCount);
+assert.equal(cloudManifest.counts.distinctScopes, 49);
+console.log("Roblox Engine and Open Cloud API database validation passed.");
