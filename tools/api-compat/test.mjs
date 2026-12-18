@@ -44,4 +44,18 @@ local label = "Instance.new('Tween')"
 `, { context: "server" });
 assert.equal(cleanText.summary.total, 0);
 
+const guiTween = analyze(`
+local panel = Instance.new("Frame")
+panel:TweenPosition(UDim2.new(), Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 1, true)
+`);
+assert.equal(guiTween.summary.warnings, 1);
+assert.equal(guiTween.diagnostics[0].code, "FWAPI004");
+
+const clientHttp = analyze(`
+local Http = game:GetService("HttpService")
+Http:GetAsync("https://example.com")
+`, { context: "client" });
+assert.equal(clientHttp.summary.errors, 1);
+assert.equal(clientHttp.diagnostics[0].code, "FWAPI007");
+
 console.log("Fairwell API compatibility engine tests passed.");
