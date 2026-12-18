@@ -42,7 +42,7 @@ The Roblox Creator Hub Engine API reference currently lists:
 | Globals | 50 |
 | Libraries | 11 |
 
-The exact names for each category are in the manifest. The public reference is the documentation baseline. The Studio Full API Dump is broader and includes additional internal, hidden, deprecated, non-scriptable, and otherwise undocumented entries. These two counts are intentionally not treated as contradictory: they describe different scopes.
+The exact names for each category are in the manifest. Full official YAML reference pages for all 49 data types, both global reference files, and all 11 libraries are preserved in the linked data bundles. The public reference is the documentation baseline. The Studio Full API Dump is broader and includes additional internal, hidden, deprecated, non-scriptable, and otherwise undocumented entries. These two counts are intentionally not treated as contradictory: they describe different scopes.
 
 ## Query examples
 
