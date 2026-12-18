@@ -2,7 +2,7 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { getApiSnapshot, hasClass, resolveMember, getMemberAccess, getClassAccess } from "./api-database.mjs";
+import { getApiSnapshot, hasClass, resolveMember, getMemberAccess, getClassAccess, getMemberType } from "./api-database.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const GUI_OBJECT_CLASSES = new Set(["Frame", "TextLabel", "TextButton", "ImageLabel", "ImageButton", "ScrollingFrame", "ViewportFrame", "CanvasGroup"]);
@@ -144,6 +144,38 @@ export function analyze(source, options = {}) {
     }
   }
 
+  // Recognize explicit Luau class annotations: local frame: Frame = ...
+  for (let i = 0; i < tokens.length - 3; i++) {
+    if (tokens[i].type === "identifier" && tokens[i + 1]?.value === ":" &&
+        tokens[i + 2]?.type === "identifier" && tokens[i + 3]?.value === "=" &&
+        hasClass(tokens[i + 2].value)) {
+      aliases.set(tokens[i].value, tokens[i + 2].value);
+      detectedClasses.add(tokens[i + 2].value);
+    }
+  }
+
+  // Propagate class types through simple property and method return expressions.
+  // Iterate to support short chains such as local character = player.Character.
+  for (let pass = 0; pass < 4; pass++) {
+    let changed = false;
+    for (let i = 0; i < tokens.length - 4; i++) {
+      if (tokens[i].type !== "identifier" || tokens[i + 1]?.value !== "=") continue;
+      const receiver = tokens[i + 2];
+      const separator = tokens[i + 3]?.value;
+      const member = tokens[i + 4];
+      if (receiver?.type !== "identifier" || (separator !== "." && separator !== ":") || member?.type !== "identifier") continue;
+      const receiverClass = aliases.get(receiver.value);
+      if (!receiverClass) continue;
+      const valueType = getMemberType(receiverClass, member.value);
+      if (valueType?.Category === "Class" && hasClass(valueType.Name) && aliases.get(tokens[i].value) !== valueType.Name) {
+        aliases.set(tokens[i].value, valueType.Name);
+        detectedClasses.add(valueType.Name);
+        changed = true;
+      }
+    }
+    if (!changed) break;
+  }
+
   // Validate statically named Instance.new() classes against the pinned Studio API snapshot.
   for (let i = 0; i < tokens.length - 6; i++) {
     if (tokens[i].value === "Instance" && tokens[i + 1]?.value === "." &&
@@ -247,7 +279,7 @@ export function analyze(source, options = {}) {
     analyzer: "Fairwell Client API Compatibility Engine",
     context,
     detectedServices: [...detectedServices].sort(),
-    detectedClasses: [...detectedClasses].sort(),
+    detectedClasses: [...new Set([...detectedClasses, ...aliases.values()].filter(value => hasClass(value)))].sort(),
     apiSnapshot: getApiSnapshot(),
     summary: { total: diagnostics.length, errors: counts.error ?? 0, warnings: counts.warning ?? 0, info: counts.info ?? 0 },
     diagnostics
