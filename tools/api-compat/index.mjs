@@ -91,6 +91,21 @@ export function analyze(source, options = {}) {
     }
   }
 
+  // Infer a small set of concrete Instance.new() classes and explicit remote type annotations.
+  for (let i = 0; i < tokens.length - 6; i++) {
+    if (tokens[i].type === "identifier" && tokens[i + 1]?.value === "=" &&
+        tokens[i + 2]?.value === "Instance" && tokens[i + 3]?.value === "." &&
+        tokens[i + 4]?.value === "new" && tokens[i + 5]?.value === "(" &&
+        tokens[i + 6]?.type === "string") {
+      aliases.set(tokens[i].value, tokens[i + 6].value);
+    }
+    if (tokens[i].type === "identifier" && tokens[i + 1]?.value === ":" &&
+        ["RemoteEvent", "RemoteFunction"].includes(tokens[i + 2]?.value) &&
+        tokens[i + 3]?.value === "=") {
+      aliases.set(tokens[i].value, tokens[i + 2].value);
+    }
+  }
+
   for (let i = 0; i < tokens.length; i++) {
     const token = tokens[i];
     if (token.type !== "identifier") continue;
