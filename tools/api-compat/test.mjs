@@ -129,4 +129,4 @@ local panel = Instance.new("Frame")
 panel.AnchorPoint = Vector2.new(0.5, 0.5)
 `);
 assert.equal(inheritedMember.diagnostics.filter(d => d.code === "FWAPI101").length, 0);
-\nconsole.log("Fairwell API compatibility engine tests passed.");
+console.log("Fairwell API compatibility engine tests passed.");
