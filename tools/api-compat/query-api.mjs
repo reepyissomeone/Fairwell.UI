@@ -11,6 +11,9 @@ const usage = () => {
   console.log("Fairwell Roblox API query");
   console.log("  node tools/api-compat/query-api.mjs class <ClassName> [--inherited]");
   console.log("  node tools/api-compat/query-api.mjs enum <EnumName>");
+  console.log("  node tools/api-compat/query-api.mjs datatype <DataTypeName>");
+  console.log("  node tools/api-compat/query-api.mjs global <LuaGlobals|RobloxGlobals>");
+  console.log("  node tools/api-compat/query-api.mjs library <LibraryName>");
   console.log("  node tools/api-compat/query-api.mjs search <text> [--limit 50]");
 };
 if (!command || command === "--help") { usage(); process.exit(0); }
@@ -41,6 +44,22 @@ if (command === "class") {
   const target = enums.get(name);
   if (!target) { console.error("Enum not found:", name); process.exit(1); }
   console.log(JSON.stringify(target, null, 2));
+ } else if (["datatype", "global", "library"].includes(command)) {
+  const category = command === "datatype" ? "datatypes" : command === "global" ? "globals" : "libraries";
+  const files = [
+    "roblox-datatypes-reference-01.json",
+    "roblox-datatypes-reference-02.json",
+    "roblox-datatypes-reference-03.json",
+    "roblox-datatypes-globals-libraries-reference-01.json",
+    "roblox-libraries-reference-02.json"
+  ];
+  let found = null;
+  for (const file of files) {
+    const bundle = JSON.parse(fs.readFileSync(path.join(root, "data", file), "utf8"));
+    found ??= bundle.items[category + "/" + name + ".yaml"] ?? null;
+  }
+  if (!found) { console.error(category + " reference not found:", name); process.exit(1); }
+  console.log(found);
 } else if (command === "search") {
   const term = args.find(a => !a.startsWith("--"));
   if (!term) { usage(); process.exit(2); }
@@ -53,6 +72,21 @@ if (command === "class") {
     for (const m of c.Members ?? []) if (m.Name.toLowerCase().includes(q)) matches.push({ kind: m.MemberType.toLowerCase(), class: c.Name, name: m.Name, security: m.Security, tags: m.Tags ?? [] });
   }
   for (const e of dump.Enums) if (e.Name.toLowerCase().includes(q)) matches.push({ kind: "enum", name: e.Name, items: e.Items?.length ?? 0 });
+  const referenceFiles = [
+    "roblox-datatypes-reference-01.json",
+    "roblox-datatypes-reference-02.json",
+    "roblox-datatypes-reference-03.json",
+    "roblox-datatypes-globals-libraries-reference-01.json",
+    "roblox-libraries-reference-02.json"
+  ];
+  for (const file of referenceFiles) {
+    const bundle = JSON.parse(fs.readFileSync(path.join(root, "data", file), "utf8"));
+    for (const key of Object.keys(bundle.items)) {
+      const [category, filename] = key.split("/");
+      const entryName = filename.replace(/\\.yaml$/, "");
+      if (entryName.toLowerCase().includes(q)) matches.push({ kind: category, name: entryName, sourceFile: file });
+    }
+  }
   console.log(JSON.stringify({ query: term, totalMatches: matches.length, results: matches.slice(0, limit) }, null, 2));
 } else {
   usage();
