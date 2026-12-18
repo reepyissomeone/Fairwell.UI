@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
-const here = path.dirname(fileURLToPath(import.meta.url));
+const here = path.dirname(fileURLToPath(import.meta.url));\nconst GUI_OBJECT_CLASSES = new Set(["Frame", "TextLabel", "TextButton", "ImageLabel", "ImageButton", "ScrollingFrame", "ViewportFrame", "CanvasGroup"]);
 const rules = JSON.parse(await readFile(path.join(here, "rules.json"), "utf8"));
 
 function lex(source) {
@@ -129,11 +129,11 @@ export function analyze(source, options = {}) {
     if (!service) continue;
 
     for (const rule of rules.rules) {
-      if (rule.service !== service && rule.service !== "*") continue;
+      if (rule.service !== apiClass && rule.service !== "*") continue;
       if (rule.member !== "*" && rule.member !== member.value) continue;
       if (rule.kind === "method" && separator !== ":") continue;
       if (rule.kind === "property" && separator !== ".") continue;
-      if (rule.contexts.includes("client") && context === "server") {
+      if ((rule.contexts.includes("client") && context !== "unknown" && context !== "client") ||\n          (rule.contexts.includes("server") && context !== "unknown" && context !== "server" && context !== "plugin")) {
         add(rule.code, rule.severity, rule.message + " Current analysis context is server.", member, { service, member: member.value });
       } else if (rule.severity === "warning" && rule.code === "FWAPI004") {
         add(rule.code, "warning", rule.message, member, { service, member: member.value, suggestion: "TweenService:Create(instance, tweenInfo, goals)" });
