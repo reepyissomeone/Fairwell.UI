@@ -3,7 +3,7 @@ name: API Compatibility Engine
 on:
   push:
     paths:
-      - "tools/api-compat/**"
+      - "tools/api-compat/**"\n      - "data/roblox-engine-*.json"\n      - "docs/ROBLOX_API_COVERAGE.md"
       - ".github/workflows/api-compat.yml"
   pull_request:
     paths:
@@ -25,4 +25,4 @@ jobs:
         with:
           node-version: 22
       - name: Run compatibility engine regression tests
-        run: node tools/api-compat/test.mjs
+        run: |\n          node tools/api-compat/test.mjs\n          node tools/api-compat/validate-api-dump.mjs
