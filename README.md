@@ -33,5 +33,5 @@ node tools/api-compat/index.mjs path/to/script.lua --context client
 
 ## Status
 
-The API catalog is a pinned research baseline. The compatibility checker resolves inherited class members, inspects security and deprecation metadata, and performs bounded type inference from class annotations, Instance.new(), service aliases, and simple property-return expressions. It also exposes member and enum autocomplete. It remains a lexical analyzer, not a full Luau parser, type checker, or Roblox emulator. Entries marked `planned` are not implemented or tested runtime features. Only mark an API `supported` after adding a working implementation and Roblox-side tests.
+The API catalog is a pinned research baseline. The compatibility checker resolves inherited class members, inspects security and deprecation metadata, and performs bounded type inference from class annotations, Instance.new(), service aliases, and simple property-return expressions. It checks missing required method arguments and obvious primitive literal mismatches, and exposes member and enum autocomplete. It remains a lexical analyzer, not a full Luau parser, type checker, or Roblox emulator. Entries marked `planned` are not implemented or tested runtime features. Only mark an API `supported` after adding a working implementation and Roblox-side tests.
 
