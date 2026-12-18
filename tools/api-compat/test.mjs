@@ -154,4 +154,5 @@ assert.ok(autocompleteMembers.some(item => item.name === "AnchorPoint" && item.v
 const autocompleteEnums = suggestEnumItems("UserInputType", "Mouse");
 assert.ok(autocompleteEnums.some(item => item.Name === "MouseButton1"));
 assert.equal(getMemberType("Players", "LocalPlayer")?.Name, "Player");
-\nconsole.log("Fairwell API compatibility engine tests passed.");
+
+console.log("Fairwell API compatibility engine tests passed.");
