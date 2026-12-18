@@ -3016,5 +3016,20 @@
     "capabilities": "Where present, Capabilities metadata can further restrict sandboxed scripts.",
     "threadSafety": "ThreadSafety metadata is preserved and must be respected by parallel Luau/Actor execution.",
     "tags": "Hidden, Deprecated, NotScriptable, NotBrowsable, ReadOnly, NotReplicated and yielding tags are metadata, not implementation guarantees."
+  },
+  "referenceFiles": [
+    "data/roblox-datatypes-reference-01.json",
+    "data/roblox-datatypes-reference-02.json",
+    "data/roblox-datatypes-reference-03.json",
+    "data/roblox-datatypes-globals-libraries-reference-01.json",
+    "data/roblox-libraries-reference-02.json"
+  ],
+  "coverageNotes": {
+    "classMembers": "Full API dump includes class members and their metadata.",
+    "datatypes": "All 49 official datatype reference YAML pages are bundled in referenceFiles.",
+    "globals": "Both official global reference YAML files are bundled in referenceFiles.",
+    "libraries": "All 11 official library reference YAML pages are bundled in referenceFiles.",
+    "enums": "Full API dump includes all enum items; Creator Hub index contains 523 publicly documented enum pages.",
+    "openCloud": "Not yet included; cataloged separately from engine APIs."
   }
 }
