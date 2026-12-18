@@ -35,3 +35,6 @@ jobs:
           node tools/api-compat/query-open-cloud.mjs search universes --limit 1
           node tools/api-compat/query-api.mjs datatype CFrame
           node tools/api-compat/query-api.mjs library task
+          node tools/api-compat/query-api.mjs global LuaGlobals
+          node tools/api-compat/query-api.mjs class ScreenGui --inherited
+          node tools/api-compat/query-api.mjs enum UserInputType
