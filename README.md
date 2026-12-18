@@ -7,7 +7,11 @@ A reusable UI library for Fairwell projects, with an initial focus on Roblox-sty
 - [Fairwell Client API Database](docs/CLIENT_API_DATABASE.md) — catalog of official Roblox client APIs, execution contexts, compatibility labels, and security boundaries.
 - [Client API Research Notes](docs/CLIENT_API_RESEARCH.md) — deeper research findings, behavior details, design implications, and a compatibility test matrix.
 - [Machine-readable API index](data/client-api-index.json) — structured starter index for tooling.
-- [API Compatibility Engine](docs/API_COMPATIBILITY_ENGINE.md) — dependency-free Luau source checker, CLI, rule catalog, and tests.\n- [Full Roblox Engine API Inventory](docs/ROBLOX_API_COVERAGE.md) — full Studio API dump, public reference index, query tool, and coverage notes.\n- [Full API dump](data/roblox-engine-full-api-dump.json) — structured classes, members, enums, signatures, security, capabilities, and thread-safety metadata.\n- [API manifest](data/roblox-engine-api-manifest.json) — class/enum indexes, public reference category names, and provenance.
+- [API Compatibility Engine](docs/API_COMPATIBILITY_ENGINE.md) — dependency-free Luau source checker, CLI, rule catalog, and tests.
+- [Full Roblox Engine API Inventory](docs/ROBLOX_API_COVERAGE.md) — full Studio API dump, public reference index, query tool, and coverage notes.
+- [Full API dump](data/roblox-engine-full-api-dump.json) — structured classes, members, enums, signatures, security, capabilities, and thread-safety metadata.
+- [API manifest](data/roblox-engine-api-manifest.json) — class/enum indexes, public reference category names, and provenance.
+- [Official data type references](data/roblox-datatypes-reference-01.json) (parts [2](data/roblox-datatypes-reference-02.json), [3](data/roblox-datatypes-reference-03.json), and [remaining types/globals/libraries](data/roblox-datatypes-globals-libraries-reference-01.json), [libraries](data/roblox-libraries-reference-02.json)).
 
 ## Run the compatibility checker
 
@@ -15,6 +19,8 @@ Requires Node.js 18 or newer. From the repository root:
 
 ```sh
 node tools/api-compat/test.mjs
+node tools/api-compat/validate-api-dump.mjs
+node tools/api-compat/query-api.mjs class UserInputService --inherited
 node tools/api-compat/index.mjs path/to/script.lua --context client
 ```
 
