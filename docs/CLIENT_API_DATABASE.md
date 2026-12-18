@@ -164,6 +164,10 @@ Fairwell should classify these as **nonstandard / unsupported dependencies** rat
 - [Mouse (legacy; prefer UserInputService for new input code)](https://create.roblox.com/docs/reference/engine/classes/Mouse)
 - [Client-server runtime security](https://create.roblox.com/docs/scripting/security/client-server-boundary)
 
+- [RemoteEvent](https://create.roblox.com/docs/reference/engine/classes/RemoteEvent)
+- [RemoteFunction](https://create.roblox.com/docs/reference/engine/classes/RemoteFunction)
+- [HttpService](https://create.roblox.com/docs/reference/engine/classes/HttpService)
+
 ## Maintenance rules
 
 1. Verify every member against the current Creator Hub reference before marking it Supported.
