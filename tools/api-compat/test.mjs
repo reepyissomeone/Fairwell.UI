@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { analyze } from "./index.mjs";
+import { suggestMembers, suggestEnumItems, getMemberType } from "./api-database.mjs";
 
 const clientScript = `
 local Players = game:GetService("Players")
@@ -129,4 +130,28 @@ local panel = Instance.new("Frame")
 panel.AnchorPoint = Vector2.new(0.5, 0.5)
 `);
 assert.equal(inheritedMember.diagnostics.filter(d => d.code === "FWAPI101").length, 0);
-console.log("Fairwell API compatibility engine tests passed.");
+
+const annotatedType = analyze(`
+local frame: Frame = Instance.new("Frame")
+frame.NotARealProperty = true
+`);
+assert.equal(annotatedType.diagnostics.filter(d => d.code === "FWAPI101").length, 1);
+assert.ok(annotatedType.detectedClasses.includes("Frame"));
+
+const inferredPropertyType = analyze(`
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+player.NotARealPlayerMember = true
+`);
+assert.equal(inferredPropertyType.diagnostics.filter(d => d.code === "FWAPI101").length, 1);
+assert.equal(inferredPropertyType.diagnostics.find(d => d.code === "FWAPI101").className, "Player");
+assert.ok(inferredPropertyType.detectedClasses.includes("Player"));
+
+const autocompleteMembers = suggestMembers("Frame", "an");
+assert.ok(autocompleteMembers.some(item => item.name === "AnchorPoint"));
+assert.ok(autocompleteMembers.some(item => item.name === "AnchorPoint" && item.valueType?.Name === "Vector2"));
+
+const autocompleteEnums = suggestEnumItems("UserInputType", "Mouse");
+assert.ok(autocompleteEnums.some(item => item.Name === "MouseButton1"));
+assert.equal(getMemberType("Players", "LocalPlayer")?.Name, "Player");
+\nconsole.log("Fairwell API compatibility engine tests passed.");
