@@ -1,0 +1,28 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const dump = JSON.parse(fs.readFileSync(path.join(root, "data/roblox-engine-full-api-dump.json"), "utf8"));
+const manifest = JSON.parse(fs.readFileSync(path.join(root, "data/roblox-engine-api-manifest.json"), "utf8"));
+assert.equal(dump.Classes.length, 983, "Unexpected Full API Dump class count; refresh the manifest with the dump.");
+assert.equal(dump.Enums.length, 682, "Unexpected Full API Dump enum count; refresh the manifest with the dump.");
+assert.equal(dump.Classes.reduce((n, c) => n + c.Members.length, 0), 9294, "Unexpected API member count.");
+assert.equal(dump.Enums.reduce((n, e) => n + e.Items.length, 0), 3877, "Unexpected enum item count.");
+assert.equal(new Set(dump.Classes.map(c => c.Name)).size, dump.Classes.length, "Duplicate class names.");
+assert.equal(new Set(dump.Enums.map(e => e.Name)).size, dump.Enums.length, "Duplicate enum names.");
+for (const cls of dump.Classes) {
+  assert.ok(cls.Name && Array.isArray(cls.Members), "Malformed class entry.");
+  for (const member of cls.Members) {
+    assert.ok(member.Name && member.MemberType, `Malformed member in ${cls.Name}`);
+    assert.ok(["Property", "Function", "Event", "Callback"].includes(member.MemberType), `Unknown member type: ${member.MemberType}`);
+  }
+}
+for (const en of dump.Enums) {
+  assert.ok(en.Name && Array.isArray(en.Items), "Malformed enum entry.");
+  assert.equal(new Set(en.Items.map(item => item.Name)).size, en.Items.length, `Duplicate enum item in ${en.Name}`);
+}
+assert.equal(manifest.counts.fullDump.classes, dump.Classes.length);
+assert.equal(manifest.counts.fullDump.enums, dump.Enums.length);
+console.log("Roblox Full Engine API database validation passed.");
