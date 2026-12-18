@@ -93,10 +93,11 @@ Client availability is not equivalent to permission to change server-owned state
 
 ### HttpService
 - **Type:** Service
-- **Client context:** Availability and request permissions depend on the specific member and environment.
-- **Purpose:** JSON encode/decode and HTTP-related functionality.
-- **Fairwell status:** Partial compatibility target.
-- **Notes:** Do not assume a live client script can make arbitrary HTTP requests. Studio settings, experience permissions, and Roblox restrictions apply. JSON utility methods are distinct from network access.
+- **Client context:** `JSONEncode()`, `JSONDecode()`, and `GenerateGUID()` are utility methods; `GetAsync()`, `PostAsync()`, and `RequestAsync()` are for experience servers and Studio plugins, not LocalScripts.
+- **Purpose:** JSON utilities and permission-gated HTTP networking.
+- **Important members:** `JSONEncode()`, `JSONDecode()`, `GenerateGUID()`, `UrlEncode()`, `GetAsync()`, `PostAsync()`, `RequestAsync()`.
+- **Fairwell status:** Planned API surface.
+- **Notes:** Experience HTTP requests must be enabled in security settings. Studio plugins require network permission. JSON utilities are distinct from network access.
 
 ### SoundService
 - **Type:** Service
@@ -111,6 +112,14 @@ Client availability is not equivalent to permission to change server-owned state
 - **Purpose:** Lighting and atmosphere settings.
 - **Fairwell status:** Planned API surface.
 - **Notes:** Local visual changes should not be treated as authoritative world state.
+
+### RemoteEvent and RemoteFunction
+- **Type:** Engine classes
+- **Client context:** Client scripts may use `FireServer()` / `InvokeServer()` to send requests to the server; server scripts use the corresponding client-facing methods.
+- **Purpose:** Client-server message passing and request/response communication.
+- **Important members:** `RemoteEvent:FireServer()`, `RemoteEvent.OnServerEvent`, `RemoteFunction:InvokeServer()`, `RemoteFunction.OnServerInvoke`.
+- **Fairwell status:** Planned API surface.
+- **Notes:** Remote arguments are serialized; function values do not replicate and arrive as nil on the receiving side. Server handlers must validate every client-originated request.
 
 ## Important client/server boundary
 
