@@ -57,7 +57,7 @@ if (command === "class") {
   let found = null;
   for (const file of files) {
     const bundle = JSON.parse(fs.readFileSync(path.join(root, "data", file), "utf8"));
-    found ??= bundle.items[category + "/" + nameArg + ".yaml"] ?? null;
+    found ??= bundle.items[category + "/" + nameArg + ".yaml"] ?? (category === "datatypes" ? bundle.items[nameArg + ".yaml"] : null) ?? null;
   }
   if (!found) { console.error(category + " reference not found:", nameArg); process.exit(1); }
   console.log(found);
