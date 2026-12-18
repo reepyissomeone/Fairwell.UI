@@ -72,6 +72,9 @@ Run from the repository root with Node.js 18 or newer:
 node tools/api-compat/query-api.mjs class UserInputService
 node tools/api-compat/query-api.mjs class ScreenGui --inherited
 node tools/api-compat/query-api.mjs enum UserInputType
+node tools/api-compat/query-api.mjs datatype CFrame
+node tools/api-compat/query-api.mjs global LuaGlobals
+node tools/api-compat/query-api.mjs library task
 node tools/api-compat/query-api.mjs search TouchEnabled
 node tools/api-compat/validate-api-dump.mjs
 ```
