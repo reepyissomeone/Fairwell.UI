@@ -97,8 +97,8 @@ function lex(source) {
 function matchingParen(tokens, openIndex) {
   let depth = 0;
   for (let i = openIndex; i < tokens.length; i++) {
-    if (tokens[i].value === "(") depth++;
-    if (tokens[i].value === ")" && --depth === 0) return i;
+    if (tokens[i].type === "punctuation" && tokens[i].value === "(") depth++;
+    if (tokens[i].type === "punctuation" && tokens[i].value === ")" && --depth === 0) return i;
   }
   return tokens.length - 1;
 }
@@ -184,7 +184,7 @@ export function analyze(source, options = {}) {
       const open = tokens[i + 3]?.value === "(" ? i + 3 : -1;
       if (open >= 0) {
         const close = matchingParen(tokens, open);
-        const functionToken = tokens.slice(open + 1, close).find(t => t.value === "function");
+        const functionToken = tokens.slice(open + 1, close).find(t => t.type === "identifier" && t.value === "function");
         if (functionToken) add("FWAPI005", "warning", "Inline function arguments are not replicated through Roblox remotes; the receiver gets nil for them.", functionToken, { service, member: member.value });
       }
     }
