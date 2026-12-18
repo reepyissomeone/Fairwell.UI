@@ -12,6 +12,8 @@ on:
       - "tools/api-compat/**"
       - "data/roblox-*.json"
       - "docs/ROBLOX_API_COVERAGE.md"
+      - "docs/API_COMPATIBILITY_ENGINE.md"
+      - "README.md"
       - ".github/workflows/api-compat.yml"
   workflow_dispatch:
 
@@ -30,7 +32,10 @@ jobs:
           node-version: 22
       - name: Run compatibility engine regression tests
         run: |
-          node --check tools/api-compat/api-database.mjs\n          node --check tools/api-compat/index.mjs\n          node tools/api-compat/test.mjs
+          node --check tools/api-compat/api-database.mjs\n          node --check tools/api-compat/index.mjs\n          node --check tools/api-compat/api-database.mjs
+          node --check tools/api-compat/index.mjs
+          node --check tools/api-compat/autocomplete.mjs
+          node tools/api-compat/test.mjs
           node tools/api-compat/validate-api-dump.mjs
           node tools/api-compat/query-open-cloud.mjs search universes --limit 1
           node tools/api-compat/query-api.mjs datatype CFrame
