@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "database": "Fairwell Client API Database",
+  "lastReviewed": "2026-12-18",
+  "status": "initial-catalog",
+  "compatibilityLabels": [
+    "supported",
+    "partial",
+    "planned",
+    "unsupported",
+    "context-restricted",
+    "deprecated"
+  ],
+  "entries": [
+    {
+      "name": "Players",
+      "kind": "service",
+      "clientContext": [
+        "LocalScript",
+        "ModuleScript required by LocalScript"
+      ],
+      "members": [
+        "LocalPlayer",
+        "GetPlayers",
+        "PlayerAdded",
+        "PlayerRemoving"
+      ],
+      "purpose": "Local player and connected-player access",
+      "fairwellStatus": "planned",
+      "officialReference": "https://create.roblox.com/docs/reference/engine/classes/Players"
+    },
+    {
+      "name": "RunService",
+      "kind": "service",
+      "clientContext": [
+        "client"
+      ],
+      "members": [
+        "IsClient",
+        "IsServer",
+        "IsStudio",
+        "PreRender",
+        "PreAnimation",
+        "PreSimulation",
+        "PostSimulation",
+        "Heartbeat",
+        "BindToRenderStep"
+      ],
+      "purpose": "Runtime context and frame scheduling",
+      "fairwellStatus": "planned",
+      "officialReference": "https://create.roblox.com/docs/reference/engine/classes/RunService"
+    },
+    {
+      "name": "UserInputService",
+      "kind": "service",
+      "clientContext": [
+        "client-only"
+      ],
+      "members": [
+        "InputBegan",
+        "InputChanged",
+        "InputEnded",
+        "PreferredInput",
+        "TouchEnabled",
+        "KeyboardEnabled",
+        "GamepadEnabled"
+      ],
+      "purpose": "Input and device capability detection",
+      "fairwellStatus": "planned",
+      "officialReference": "https://create.roblox.com/docs/reference/engine/classes/UserInputService"
+    },
+    {
+      "name": "ContextActionService",
+      "kind": "service",
+      "clientContext": [
+        "LocalScript"
+      ],
+      "members": [
+        "BindAction",
+        "BindActionAtPriority",
+        "UnbindAction",
+        "GetButton"
+      ],
+      "purpose": "Contextual input bindings",
+      "fairwellStatus": "planned",
+      "officialReference": "https://create.roblox.com/docs/reference/engine/classes/ContextActionService"
+    },
+    {
+      "name": "TweenService",
+      "kind": "service",
+      "clientContext": [
+        "client"
+      ],
+      "members": [
+        "Create"
+      ],
+      "purpose": "Property interpolation and visual animation",
+      "fairwellStatus": "planned",
+      "officialReference": "https://create.roblox.com/docs/reference/engine/classes/TweenService"
+    },
+    {
+      "name": "Workspace",
+      "kind": "service",
+      "clientContext": [
+        "client; member-specific restrictions apply"
+      ],
+      "members": [
+        "CurrentCamera"
+      ],
+      "purpose": "World access and local camera reference",
+      "fairwellStatus": "planned",
+      "officialReference": "https://create.roblox.com/docs/reference/engine/classes/Workspace"
+    },
+    {
+      "name": "GuiService",
+      "kind": "service",
+      "clientContext": [
+        "client-facing UI"
+      ],
+      "members": [],
+      "purpose": "Core UI and navigation integration",
+      "fairwellStatus": "planned",
+      "officialReference": "https://create.roblox.com/docs/reference/engine/classes/GuiService"
+    },
+    {
+      "name": "HttpService",
+      "kind": "service",
+      "clientContext": [
+        "member and permission dependent"
+      ],
+      "members": [
+        "JSONEncode",
+        "JSONDecode"
+      ],
+      "purpose": "JSON utilities; HTTP requests are separately restricted",
+      "fairwellStatus": "partial",
+      "officialReference": "https://create.roblox.com/docs/reference/engine/classes/HttpService"
+    },
+    {
+      "name": "SoundService",
+      "kind": "service",
+      "clientContext": [
+        "client"
+      ],
+      "members": [],
+      "purpose": "Audio behavior",
+      "fairwellStatus": "planned",
+      "officialReference": "https://create.roblox.com/docs/reference/engine/classes/SoundService"
+    },
+    {
+      "name": "Lighting",
+      "kind": "service",
+      "clientContext": [
+        "client; visual behavior"
+      ],
+      "members": [],
+      "purpose": "Lighting and atmosphere",
+      "fairwellStatus": "planned",
+      "officialReference": "https://create.roblox.com/docs/reference/engine/classes/Lighting"
+    }
+  ],
+  "nonstandardExecutorNames": {
+    "status": "not-official-roblox-api",
+    "names": [
+      "getgenv",
+      "getrenv",
+      "getrawmetatable",
+      "identifyexecutor",
+      "gethui",
+      "saveinstance"
+    ],
+    "handling": "Detect as unsupported dependencies; do not emulate injection or security bypass."
+  }
+}
