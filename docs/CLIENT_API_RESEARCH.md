@@ -62,7 +62,7 @@ Confirmed member detail:
 - `RunService:IsClient(): boolean` returns whether the current environment is client context.
 - Documented true cases include LocalScripts, ModuleScripts required by LocalScripts, and Scripts with RunContext Client.
 
-Confirmed `BindToRenderStep(name: string, priority: int, function: Function): ()` is client-only; lower numeric priorities execute earlier, and equal-priority ordering is not guaranteed. Roblox's default player input and camera control priorities are 100 and 200 respectively. Unbind by the exact name with `UnbindFromRenderStep(name)`. `PreRender(deltaTimeRender: double)` fires before rendering with delta time in seconds. The catalog also tracks PreAnimation, PreSimulation, PostSimulation, and Heartbeat; consult Task Scheduler for the appropriate frame phase before implementing timing behavior.
+Confirmed `BindToRenderStep(name: string, priority: int, function: Function): ()` is client-only; lower numeric priorities execute earlier, and equal-priority ordering is not guaranteed. Roblox's default player input and camera control priorities are 100 and 200 respectively. Unbind by the exact name with `UnbindFromRenderStep(name)`. `PreRender(deltaTimeRender: double)` fires before rendering with delta time in seconds. PreRender and BindToRenderStep are client-only. PreAnimation, PreSimulation, PostSimulation, and Heartbeat are separate frame phases and should not be blanket-classified as client-only; consult Task Scheduler for the appropriate phase and execution context. RenderStepped is superseded by PreRender, and Stepped is superseded by PreSimulation.
 
 **Fairwell implications**
 - Implement IsClient as a query of the runtime context, not a heuristic.
