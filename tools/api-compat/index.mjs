@@ -242,6 +242,8 @@ export function analyze(source, options = {}) {
     const separator = tokens[i + 1]?.value;
     const member = tokens[i + 2];
     if ((separator !== "." && separator !== ":") || member?.type !== "identifier") continue;
+    // A colon followed by a type name and equals sign is a Luau annotation, not a method call.
+    if (separator === ":" && tokens[i + 3]?.value === "=") continue;
     const service = aliases.get(owner.value) ?? (owner.value === "workspace" ? "Workspace" : null);
     if (!service) continue;
     const ruleClass = GUI_OBJECT_CLASSES.has(service) ? "GuiObject" : service;
