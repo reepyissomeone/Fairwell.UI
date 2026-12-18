@@ -7,7 +7,7 @@ A reusable UI library for Fairwell projects, with an initial focus on Roblox-sty
 - [Fairwell Client API Database](docs/CLIENT_API_DATABASE.md) — catalog of official Roblox client APIs, execution contexts, compatibility labels, and security boundaries.
 - [Client API Research Notes](docs/CLIENT_API_RESEARCH.md) — deeper research findings, behavior details, design implications, and a compatibility test matrix.
 - [Machine-readable API index](data/client-api-index.json) — structured starter index for tooling.
-- [API Compatibility Engine](docs/API_COMPATIBILITY_ENGINE.md) — dependency-free Luau source checker, CLI, rule catalog, and tests.
+- [API Compatibility Engine](docs/API_COMPATIBILITY_ENGINE.md) — dependency-free Luau source checker, CLI, rule catalog, and tests.\n- [Full Roblox Engine API Inventory](docs/ROBLOX_API_COVERAGE.md) — full Studio API dump, public reference index, query tool, and coverage notes.\n- [Full API dump](data/roblox-engine-full-api-dump.json) — structured classes, members, enums, signatures, security, capabilities, and thread-safety metadata.\n- [API manifest](data/roblox-engine-api-manifest.json) — class/enum indexes, public reference category names, and provenance.
 
 ## Run the compatibility checker
 
