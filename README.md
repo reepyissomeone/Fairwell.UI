@@ -4,7 +4,8 @@ A reusable UI library for Fairwell projects, with an initial focus on Roblox-sty
 
 ## Documentation
 
-- [Fairwell Client API Database](docs/CLIENT_API_DATABASE.md) — initial catalog of official Roblox client APIs, execution contexts, compatibility labels, and security boundaries.
+- [Fairwell Client API Database](docs/CLIENT_API_DATABASE.md) — catalog of official Roblox client APIs, execution contexts, compatibility labels, and security boundaries.
+- [Client API Research Notes](docs/CLIENT_API_RESEARCH.md) — deeper research findings, behavior details, design implications, and a compatibility test matrix.
 - [Machine-readable API index](data/client-api-index.json) — structured starter index for tooling.
 
 ## Status
