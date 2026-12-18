@@ -2,6 +2,7 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { getApiSnapshot, hasClass, resolveMember, getMemberAccess, getClassAccess } from "./api-database.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const GUI_OBJECT_CLASSES = new Set(["Frame", "TextLabel", "TextButton", "ImageLabel", "ImageButton", "ScrollingFrame", "ViewportFrame", "CanvasGroup"]);
@@ -109,6 +110,7 @@ export function analyze(source, options = {}) {
   const diagnostics = [];
   const aliases = new Map();
   const detectedServices = new Set();
+  const detectedClasses = new Set();
   const add = (code, severity, message, token, extra = {}) => diagnostics.push({
     code, severity, message, line: token?.line ?? 1, column: token?.column ?? 1, ...extra
   });
@@ -132,11 +134,28 @@ export function analyze(source, options = {}) {
         tokens[i + 4]?.value === "new" && tokens[i + 5]?.value === "(" &&
         tokens[i + 6]?.type === "string") {
       aliases.set(tokens[i].value, tokens[i + 6].value);
+      detectedClasses.add(tokens[i + 6].value);
     }
     if (tokens[i].type === "identifier" && tokens[i + 1]?.value === ":" &&
         ["RemoteEvent", "RemoteFunction"].includes(tokens[i + 2]?.value) &&
         tokens[i + 3]?.value === "=") {
       aliases.set(tokens[i].value, tokens[i + 2].value);
+      detectedClasses.add(tokens[i + 2].value);
+    }
+  }
+
+  // Validate statically named Instance.new() classes against the pinned Studio API snapshot.
+  for (let i = 0; i < tokens.length - 6; i++) {
+    if (tokens[i].value === "Instance" && tokens[i + 1]?.value === "." &&
+        tokens[i + 2]?.value === "new" && tokens[i + 3]?.value === "(" &&
+        tokens[i + 4]?.type === "string") {
+      const className = tokens[i + 4].value;
+      if (!hasClass(className)) {
+        add("FWAPI104", "error", `Instance.new() references unknown Roblox class "${className}".`, tokens[i + 4], { className });
+      } else {
+        const access = getClassAccess(className, context);
+        if (!access.allowed) add("FWAPI104", "error", `Instance.new("${className}") is not available: ${access.reason}`, tokens[i + 4], { className, tags: access.tags });
+      }
     }
   }
 
@@ -162,6 +181,26 @@ export function analyze(source, options = {}) {
     const service = aliases.get(owner.value) ?? (owner.value === "workspace" ? "Workspace" : null);
     if (!service) continue;
     const apiClass = GUI_OBJECT_CLASSES.has(service) ? "GuiObject" : service;
+
+    // Resolve members against the full class hierarchy. This is intentionally limited
+    // to variables whose type is statically known from GetService(), Instance.new(), or
+    // an explicit RemoteEvent/RemoteFunction annotation.
+    const apiClass = service;
+    const resolved = resolveMember(apiClass, member.value);
+    if (!resolved) {
+      add("FWAPI101", "warning", `"${member.value}" is not a member of Roblox class ${apiClass} in the pinned API snapshot. Dynamic types and custom tables are not inferred.`, member, { className: apiClass, member: member.value });
+    } else {
+      const access = getMemberAccess(resolved, context);
+      if (!access.allowed) {
+        const severity = context === "unknown" && /PluginSecurity/.test(access.reason) ? "warning" : "error";
+        add("FWAPI102", severity, `${apiClass}.${member.value} is not available in ${context} context: ${access.reason}`, member, { className: apiClass, member: member.value, security: access.security, tags: access.tags });
+      } else if (access.tags.includes("Hidden")) {
+        add("FWAPI102", "warning", `${apiClass}.${member.value} is tagged Hidden in the Studio API dump; do not treat it as a supported public API.`, member, { className: apiClass, member: member.value, tags: access.tags });
+      }
+      if (access.tags.includes("Deprecated")) {
+        add("FWAPI103", "warning", `${apiClass}.${member.value} is deprecated in the pinned Studio API snapshot.`, member, { className: apiClass, member: member.value, tags: access.tags });
+      }
+    }
 
     for (const rule of rules.rules) {
       if (rule.service !== apiClass && rule.service !== "*") continue;
@@ -206,6 +245,8 @@ export function analyze(source, options = {}) {
     analyzer: "Fairwell Client API Compatibility Engine",
     context,
     detectedServices: [...detectedServices].sort(),
+    detectedClasses: [...detectedClasses].sort(),
+    apiSnapshot: getApiSnapshot(),
     summary: { total: diagnostics.length, errors: counts.error ?? 0, warnings: counts.warning ?? 0, info: counts.info ?? 0 },
     diagnostics
   };
