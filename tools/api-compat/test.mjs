@@ -186,4 +186,5 @@ const nonCreatableClass = analyze(`
 local image = Instance.new("EditableImage")
 `);
 assert.equal(nonCreatableClass.diagnostics.filter(d => d.code === "FWAPI104").length, 1);
-\nconsole.log("Fairwell API compatibility engine tests passed.");
+
+console.log("Fairwell API compatibility engine tests passed.");
