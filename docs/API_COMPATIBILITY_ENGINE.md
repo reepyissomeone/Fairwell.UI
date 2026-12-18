@@ -22,9 +22,9 @@ Contexts: `client`, `server`, `plugin`, or `unknown` (default). The process exit
 
 | Code | Severity | Detection |
 |---|---|---|
-| FWAPI001 | Error | `Players.LocalPlayer` used in server context |
-| FWAPI002 | Error | `UserInputService` or `ContextActionService` used in server context |
-| FWAPI003 | Error | Client-only RunService render/frame APIs used in server context |
+| FWAPI001 | Error | `Players.LocalPlayer` used outside client context |
+| FWAPI002 | Error | `UserInputService` or `ContextActionService` used outside client context |
+| FWAPI003 | Error | Client-only RunService render/frame APIs used outside client context |
 | FWAPI004 | Warning | Deprecated GuiObject tween methods; suggests TweenService |
 | FWAPI005 | Warning | Function literal passed to a remote method, where the remote service type is known |
 | FWAPI006 | Error | Attempt to construct Tween with `Instance.new("Tween")` |
