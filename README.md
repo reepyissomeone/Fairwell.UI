@@ -11,6 +11,8 @@ A reusable UI library for Fairwell projects, with an initial focus on Roblox-sty
 - [Full Roblox Engine API Inventory](docs/ROBLOX_API_COVERAGE.md) — full Studio API dump, public reference index, query tool, and coverage notes.
 - [Full API dump](data/roblox-engine-full-api-dump.json) — structured classes, members, enums, signatures, security, capabilities, and thread-safety metadata.
 - [API manifest](data/roblox-engine-api-manifest.json) — class/enum indexes, public reference category names, and provenance.
+- [Roblox Open Cloud OpenAPI specification](data/roblox-open-cloud-openapi.json) — 1,184 documented operations and 2,063 schemas.
+- [Open Cloud endpoint manifest](data/roblox-open-cloud-api-manifest.json) and [query tool](tools/api-compat/query-open-cloud.mjs).
 - [Official data type references](data/roblox-datatypes-reference-01.json) (parts [2](data/roblox-datatypes-reference-02.json), [3](data/roblox-datatypes-reference-03.json), and [remaining types/globals/libraries](data/roblox-datatypes-globals-libraries-reference-01.json), [libraries](data/roblox-libraries-reference-02.json)).
 
 ## Run the compatibility checker
@@ -21,6 +23,7 @@ Requires Node.js 18 or newer. From the repository root:
 node tools/api-compat/test.mjs
 node tools/api-compat/validate-api-dump.mjs
 node tools/api-compat/query-api.mjs class UserInputService --inherited
+node tools/api-compat/query-open-cloud.mjs search "data store"
 node tools/api-compat/index.mjs path/to/script.lua --context client
 ```
 
