@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { analyze } from "./index.mjs";
+import { suggestMembers, suggestEnumItems, getMemberType } from "./api-database.mjs";
 
 const clientScript = `
 local Players = game:GetService("Players")
@@ -101,5 +102,99 @@ local Input = game:GetService("UserInputService")
 Input.InputBegan:Connect(function() end)
 `, { context: "plugin" });
 assert.equal(pluginContext.summary.errors, 1);
+
+
+const databaseKnownMembers = analyze(`
+local panel = Instance.new("Frame")
+panel.Visible = true
+panel.Name = "Main"
+`);
+assert.equal(databaseKnownMembers.summary.errors, 0);
+assert.equal(databaseKnownMembers.detectedClasses.includes("Frame"), true);
+assert.equal(databaseKnownMembers.apiSnapshot.classes, 983);
+
+const databaseUnknownMember = analyze(`
+local panel = Instance.new("TextLabel")
+panel.NotARealRobloxMember = true
+`);
+assert.equal(databaseUnknownMember.diagnostics.filter(d => d.code === "FWAPI101").length, 1);
+assert.equal(databaseUnknownMember.diagnostics[0].className, "TextLabel");
+
+const databaseUnknownClass = analyze(`
+local panel = Instance.new("FairwellImaginaryClass")
+`);
+assert.equal(databaseUnknownClass.diagnostics.filter(d => d.code === "FWAPI104").length, 1);
+
+const inheritedMember = analyze(`
+local panel = Instance.new("Frame")
+panel.AnchorPoint = Vector2.new(0.5, 0.5)
+`);
+assert.equal(inheritedMember.diagnostics.filter(d => d.code === "FWAPI101").length, 0);
+
+const annotatedType = analyze(`
+local frame: Frame = Instance.new("Frame")
+frame.NotARealProperty = true
+`);
+assert.equal(annotatedType.diagnostics.filter(d => d.code === "FWAPI101").length, 1);
+assert.ok(annotatedType.detectedClasses.includes("Frame"));
+
+const inferredPropertyType = analyze(`
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+player.NotARealPlayerMember = true
+`);
+assert.equal(inferredPropertyType.diagnostics.filter(d => d.code === "FWAPI101").length, 1);
+assert.equal(inferredPropertyType.diagnostics.find(d => d.code === "FWAPI101").className, "Player");
+assert.ok(inferredPropertyType.detectedClasses.includes("Player"));
+
+const autocompleteMembers = suggestMembers("Frame", "an");
+assert.ok(autocompleteMembers.some(item => item.name === "AnchorPoint"));
+assert.ok(autocompleteMembers.some(item => item.name === "AnchorPoint" && item.valueType?.Name === "Vector2"));
+
+const autocompleteEnums = suggestEnumItems("UserInputType", "Mouse");
+assert.ok(autocompleteEnums.some(item => item.Name === "MouseButton1"));
+assert.equal(getMemberType("Players", "LocalPlayer")?.Name, "Player");
+
+
+const missingArguments = analyze(`
+local TweenService = game:GetService("TweenService")
+local frame = Instance.new("Frame")
+TweenService:Create(frame)
+`);
+assert.equal(missingArguments.diagnostics.filter(d => d.code === "FWAPI105").length, 1);
+
+const wrongLiteralArgument = analyze(`
+local Players = game:GetService("Players")
+Players:GetUserIdFromNameAsync(123)
+`);
+assert.equal(wrongLiteralArgument.diagnostics.filter(d => d.code === "FWAPI106").length, 1);
+assert.equal(wrongLiteralArgument.diagnostics.find(d => d.code === "FWAPI106").expectedType, "string");
+
+const correctLiteralArgument = analyze(`
+local Players = game:GetService("Players")
+Players:GetUserIdFromNameAsync("Fairwell")
+`);
+assert.equal(correctLiteralArgument.diagnostics.filter(d => d.code === "FWAPI106").length, 0);
+
+
+const notReplicatedClass = analyze(`
+local camera = Instance.new("Camera")
+`);
+assert.equal(notReplicatedClass.diagnostics.filter(d => d.code === "FWAPI104").length, 0);
+
+const nonCreatableClass = analyze(`
+local image = Instance.new("EditableImage")
+`);
+assert.equal(nonCreatableClass.diagnostics.filter(d => d.code === "FWAPI104").length, 1);
+
+
+const inferredMethodReturn = analyze(`
+local TweenService = game:GetService("TweenService")
+local frame = Instance.new("Frame")
+local tween = TweenService:Create(frame, TweenInfo.new(1), {})
+tween.NotARealTweenMember = true
+`);
+assert.equal(inferredMethodReturn.diagnostics.filter(d => d.code === "FWAPI101").length, 1);
+assert.equal(inferredMethodReturn.diagnostics.find(d => d.code === "FWAPI101").className, "Tween");
 
 console.log("Fairwell API compatibility engine tests passed.");

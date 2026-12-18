@@ -2,6 +2,7 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { getApiSnapshot, hasClass, resolveMember, getMemberAccess, getClassAccess, getMemberType } from "./api-database.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const GUI_OBJECT_CLASSES = new Set(["Frame", "TextLabel", "TextButton", "ImageLabel", "ImageButton", "ScrollingFrame", "ViewportFrame", "CanvasGroup"]);
@@ -94,6 +95,36 @@ function lex(source) {
   return tokens;
 }
 
+function countCallArguments(tokens, openIndex) {
+  let parens = 0, braces = 0, brackets = 0, count = 0, hasValue = false;
+  for (let i = openIndex + 1; i < tokens.length; i++) {
+    const value = tokens[i].value;
+    if (value === "(") parens++;
+    else if (value === ")") {
+      if (parens === 0 && braces === 0 && brackets === 0) return hasValue ? count + 1 : count;
+      parens--;
+    } else if (value === "{") braces++;
+    else if (value === "}") braces--;
+    else if (value === "[") brackets++;
+    else if (value === "]") brackets--;
+    else if (value === "," && parens === 0 && braces === 0 && brackets === 0) {
+      count++;
+      hasValue = false;
+      continue;
+    }
+    hasValue = true;
+  }
+  return hasValue ? count + 1 : count;
+}
+
+function primitiveArgumentType(token) {
+  if (!token) return null;
+  if (token.type === "string") return "string";
+  if (token.type === "number") return "number";
+  if (token.type === "identifier" && (token.value === "true" || token.value === "false")) return "bool";
+  return null;
+}
+
 function matchingParen(tokens, openIndex) {
   let depth = 0;
   for (let i = openIndex; i < tokens.length; i++) {
@@ -109,6 +140,7 @@ export function analyze(source, options = {}) {
   const diagnostics = [];
   const aliases = new Map();
   const detectedServices = new Set();
+  const detectedClasses = new Set();
   const add = (code, severity, message, token, extra = {}) => diagnostics.push({
     code, severity, message, line: token?.line ?? 1, column: token?.column ?? 1, ...extra
   });
@@ -132,11 +164,62 @@ export function analyze(source, options = {}) {
         tokens[i + 4]?.value === "new" && tokens[i + 5]?.value === "(" &&
         tokens[i + 6]?.type === "string") {
       aliases.set(tokens[i].value, tokens[i + 6].value);
+      detectedClasses.add(tokens[i + 6].value);
     }
     if (tokens[i].type === "identifier" && tokens[i + 1]?.value === ":" &&
         ["RemoteEvent", "RemoteFunction"].includes(tokens[i + 2]?.value) &&
         tokens[i + 3]?.value === "=") {
       aliases.set(tokens[i].value, tokens[i + 2].value);
+      detectedClasses.add(tokens[i + 2].value);
+    }
+  }
+
+  // Recognize explicit Luau class annotations: local frame: Frame = ...
+  for (let i = 0; i < tokens.length - 3; i++) {
+    if (tokens[i].type === "identifier" && tokens[i + 1]?.value === ":" &&
+        tokens[i + 2]?.type === "identifier" && tokens[i + 3]?.value === "=" &&
+        hasClass(tokens[i + 2].value)) {
+      aliases.set(tokens[i].value, tokens[i + 2].value);
+      detectedClasses.add(tokens[i + 2].value);
+    }
+  }
+
+  // Propagate class types through simple property and method return expressions.
+  // Iterate to support short chains such as local character = player.Character.
+  for (let pass = 0; pass < 4; pass++) {
+    let changed = false;
+    for (let i = 0; i < tokens.length - 4; i++) {
+      if (tokens[i].type !== "identifier" || tokens[i + 1]?.value !== "=") continue;
+      const receiver = tokens[i + 2];
+      const separator = tokens[i + 3]?.value;
+      const member = tokens[i + 4];
+      if (receiver?.type !== "identifier" || (separator !== "." && separator !== ":") || member?.type !== "identifier") continue;
+      const receiverClass = aliases.get(receiver.value);
+      if (!receiverClass) continue;
+      const valueType = getMemberType(receiverClass, member.value);
+      if (valueType?.Category === "Class" && hasClass(valueType.Name) && aliases.get(tokens[i].value) !== valueType.Name) {
+        aliases.set(tokens[i].value, valueType.Name);
+        detectedClasses.add(valueType.Name);
+        changed = true;
+      }
+    }
+    if (!changed) break;
+  }
+
+  // Validate statically named Instance.new() classes against the pinned Studio API snapshot.
+  for (let i = 0; i < tokens.length - 4; i++) {
+    if (tokens[i].value === "Instance" && tokens[i + 1]?.value === "." &&
+        tokens[i + 2]?.value === "new" && tokens[i + 3]?.value === "(" &&
+        tokens[i + 4]?.type === "string") {
+      const className = tokens[i + 4].value;
+      if (className === "Tween") continue;
+      if (!hasClass(className)) {
+        add("FWAPI104", "error", `Instance.new() references unknown Roblox class "${className}".`, tokens[i + 4], { className });
+      } else {
+        const access = getClassAccess(className, context);
+        if (!access.allowed) add("FWAPI104", "error", `Instance.new("${className}") is not available: ${access.reason}`, tokens[i + 4], { className, tags: access.tags });
+        else if (access.tags.includes("Hidden")) add("FWAPI104", "warning", `Instance.new("${className}") uses a class tagged Hidden in the Studio API dump.`, tokens[i + 4], { className, tags: access.tags });
+      }
     }
   }
 
@@ -159,12 +242,66 @@ export function analyze(source, options = {}) {
     const separator = tokens[i + 1]?.value;
     const member = tokens[i + 2];
     if ((separator !== "." && separator !== ":") || member?.type !== "identifier") continue;
+    // A colon followed by a type name and equals sign is a Luau annotation, not a method call.
+    if (separator === ":" && tokens[i + 3]?.value === "=") continue;
     const service = aliases.get(owner.value) ?? (owner.value === "workspace" ? "Workspace" : null);
     if (!service) continue;
-    const apiClass = GUI_OBJECT_CLASSES.has(service) ? "GuiObject" : service;
+    const ruleClass = GUI_OBJECT_CLASSES.has(service) ? "GuiObject" : service;
+
+    // Resolve members against the full class hierarchy. This is intentionally limited
+    // to variables whose type is statically known from GetService(), Instance.new(), or
+    // an explicit RemoteEvent/RemoteFunction annotation.
+    const apiClass = service;
+    const resolved = resolveMember(apiClass, member.value);
+    if (!resolved) {
+      add("FWAPI101", "warning", `"${member.value}" is not a member of Roblox class ${apiClass} in the pinned API snapshot. Dynamic types and custom tables are not inferred.`, member, { className: apiClass, member: member.value });
+    } else {
+      const access = getMemberAccess(resolved, context);
+      if (!access.allowed) {
+        const severity = context === "unknown" && /PluginSecurity/.test(access.reason) ? "warning" : "error";
+        add("FWAPI102", severity, `${apiClass}.${member.value} is not available in ${context} context: ${access.reason}`, member, { className: apiClass, member: member.value, security: access.security, tags: access.tags });
+      } else if (access.tags.includes("Hidden")) {
+        add("FWAPI102", "warning", `${apiClass}.${member.value} is tagged Hidden in the Studio API dump; do not treat it as a supported public API.`, member, { className: apiClass, member: member.value, tags: access.tags });
+      }
+      const hasDedicatedDeprecationRule = rules.rules.some(rule => (rule.service === ruleClass || rule.service === "*") && (rule.member === "*" || rule.member === member.value) && ["FWAPI004", "FWAPI008"].includes(rule.code));
+      if (access.tags.includes("Deprecated") && !hasDedicatedDeprecationRule) {
+        add("FWAPI103", "warning", `${apiClass}.${member.value} is deprecated in the pinned Studio API snapshot.`, member, { className: apiClass, member: member.value, tags: access.tags });
+      }
+    }
+
+    if (resolved?.MemberType === "Function" && tokens[i + 3]?.value === "(") {
+      const openIndex = i + 3;
+      const actualCount = countCallArguments(tokens, openIndex);
+      const parameters = resolved.Parameters ?? [];
+      const optionalVariadicTail = parameters.length > 0 && parameters.at(-1)?.Type?.Category === "Group" && ["Variant", "Tuple"].includes(parameters.at(-1)?.Type?.Name);
+      const requiredParameters = optionalVariadicTail ? parameters.slice(0, -1) : parameters;
+      const requiredCount = requiredParameters.filter(parameter => !Object.prototype.hasOwnProperty.call(parameter, "Default")).length;
+      if (actualCount < requiredCount) {
+        add("FWAPI105", "error", `${apiClass}:${member.value}() requires at least ${requiredCount} argument(s), but ${actualCount} supplied.`, member, { className: apiClass, member: member.value, expected: parameters, actualCount });
+      }
+      let argumentIndex = 0, depth = 0, argumentStart = openIndex + 1;
+      for (let cursor = openIndex + 1; cursor <= tokens.length; cursor++) {
+        const value = tokens[cursor]?.value;
+        if (cursor === tokens.length || (value === "," && depth === 0) || (value === ")" && depth === 0)) {
+          const parameter = parameters[argumentIndex];
+          const actualType = primitiveArgumentType(tokens[argumentStart]);
+          const expectedType = parameter?.Type?.Category === "Primitive" ? parameter.Type.Name : null;
+          if (parameter && actualType && expectedType && actualType !== expectedType &&
+              !(actualType === "number" && ["double", "float", "int", "int64", "int32"].includes(expectedType))) {
+            add("FWAPI106", "error", `${apiClass}:${member.value}() argument ${argumentIndex + 1} (${parameter.Name}) expects ${expectedType}, received ${actualType}.`, tokens[argumentStart], { className: apiClass, member: member.value, parameter: parameter.Name, expectedType, actualType });
+          }
+          argumentIndex++;
+          argumentStart = cursor + 1;
+          if (value === ")" || cursor === tokens.length) break;
+          continue;
+        }
+        if (value === "(" || value === "{" || value === "[") depth++;
+        else if (value === ")" || value === "}" || value === "]") depth--;
+      }
+    }
 
     for (const rule of rules.rules) {
-      if (rule.service !== apiClass && rule.service !== "*") continue;
+      if (rule.service !== ruleClass && rule.service !== "*") continue;
       if (rule.member !== "*" && rule.member !== member.value) continue;
       if (rule.kind === "method" && separator !== ":") continue;
       if (rule.kind === "property" && separator !== ".") continue;
@@ -206,6 +343,8 @@ export function analyze(source, options = {}) {
     analyzer: "Fairwell Client API Compatibility Engine",
     context,
     detectedServices: [...detectedServices].sort(),
+    detectedClasses: [...new Set([...detectedClasses, ...aliases.values()].filter(value => hasClass(value)))].sort(),
+    apiSnapshot: getApiSnapshot(),
     summary: { total: diagnostics.length, errors: counts.error ?? 0, warnings: counts.warning ?? 0, info: counts.info ?? 0 },
     diagnostics
   };
