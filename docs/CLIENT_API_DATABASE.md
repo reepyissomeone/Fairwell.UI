@@ -57,7 +57,7 @@ Client availability is not equivalent to permission to change server-owned state
 - **Type:** Service
 - **Client context:** Client-side LocalScripts.
 - **Purpose:** Bind input to contextual actions and optionally create touch buttons.
-- **Important members:** `BindAction()`, `BindActionAtPriority()`, `UnbindAction()`, `GetButton()`.
+- **Important members:** `BindAction()`, `BindActionAtPriority()`, `UnbindAction()`, `GetButton()`, `SetImage()`, `SetTitle()`, `SetDescription()`, `SetPosition()`. The newer Input Action System is recommended for many cross-platform action-mapping use cases.
 - **Fairwell status:** Planned API surface.
 - **Notes:** Roblox recommends considering the newer Input Action System for cross-platform action mapping.
 
