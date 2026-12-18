@@ -5,7 +5,9 @@ on:
     paths:
       - "tools/api-compat/**"
       - "data/roblox-*.json"
-      - "docs/ROBLOX_API_COVERAGE.md"\n      - "docs/API_COMPATIBILITY_ENGINE.md"\n      - "README.md"
+      - "docs/ROBLOX_API_COVERAGE.md"
+      - "docs/API_COMPATIBILITY_ENGINE.md"
+      - "README.md"
       - ".github/workflows/api-compat.yml"
   pull_request:
     paths:
@@ -30,16 +32,24 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run compatibility engine regression tests
+      - name: Check JavaScript syntax
         run: |
-          node --check tools/api-compat/api-database.mjs\n          node --check tools/api-compat/index.mjs\n          node --check tools/api-compat/api-database.mjs
+          node --check tools/api-compat/api-database.mjs
           node --check tools/api-compat/index.mjs
           node --check tools/api-compat/autocomplete.mjs
-          node tools/api-compat/test.mjs
-          node tools/api-compat/validate-api-dump.mjs
+      - name: Run compatibility engine regression tests
+        run: node tools/api-compat/test.mjs
+      - name: Validate API snapshot
+        run: node tools/api-compat/validate-api-dump.mjs
+      - name: Smoke test API query tools
+        run: |
           node tools/api-compat/query-open-cloud.mjs search universes --limit 1
           node tools/api-compat/query-api.mjs datatype CFrame
           node tools/api-compat/query-api.mjs library task
           node tools/api-compat/query-api.mjs global LuaGlobals
           node tools/api-compat/query-api.mjs class ScreenGui --inherited
           node tools/api-compat/query-api.mjs enum UserInputType
+      - name: Smoke test autocomplete
+        run: |
+          node tools/api-compat/autocomplete.mjs members Frame an
+          node tools/api-compat/autocomplete.mjs enum UserInputType Mouse
