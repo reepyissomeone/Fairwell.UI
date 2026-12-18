@@ -126,14 +126,21 @@
       "name": "HttpService",
       "kind": "service",
       "clientContext": [
-        "member and permission dependent"
+        "JSON utility methods: client use is separate from network access",
+        "GetAsync/PostAsync/RequestAsync: experience server or Studio plugin; not LocalScript",
+        "HTTP request permission/configuration required"
       ],
       "members": [
         "JSONEncode",
-        "JSONDecode"
+        "JSONDecode",
+        "GenerateGUID",
+        "UrlEncode",
+        "GetAsync",
+        "PostAsync",
+        "RequestAsync"
       ],
       "purpose": "JSON utilities; HTTP requests are separately restricted",
-      "fairwellStatus": "partial",
+      "fairwellStatus": "planned",
       "officialReference": "https://create.roblox.com/docs/reference/engine/classes/HttpService"
     },
     {
