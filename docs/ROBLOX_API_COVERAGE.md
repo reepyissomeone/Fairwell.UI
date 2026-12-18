@@ -44,6 +44,26 @@ The Roblox Creator Hub Engine API reference currently lists:
 
 The exact names for each category are in the manifest. Full official YAML reference pages for all 49 data types, both global reference files, and all 11 libraries are preserved in the linked data bundles. The public reference is the documentation baseline. The Studio Full API Dump is broader and includes additional internal, hidden, deprecated, non-scriptable, and otherwise undocumented entries. These two counts are intentionally not treated as contradictory: they describe different scopes.
 
+## Open Cloud and documented web API reference
+
+The official Roblox OpenAPI document is also stored separately:
+
+- [OpenAPI 3.0.4 specification](../data/roblox-open-cloud-openapi.json)
+- [Open Cloud endpoint manifest](../data/roblox-open-cloud-api-manifest.json)
+- [Open Cloud query tool](../tools/api-compat/query-open-cloud.mjs)
+
+This snapshot contains **1,010 paths, 1,184 operations, 2,063 schemas, 49 distinct scopes, and 35 operations marked deprecated**. The specification describes API-key, OAuth 2.0, and legacy cookie authentication schemes. Do not assume all endpoints accept every authentication method; inspect each operation's `security` declaration and required scopes.
+
+Search examples:
+
+```sh
+node tools/api-compat/query-open-cloud.mjs search "data store"
+node tools/api-compat/query-open-cloud.mjs tag Assets
+node tools/api-compat/query-open-cloud.mjs path "/cloud/v2/universes"
+```
+
+Open Cloud is a separate family from in-experience Engine APIs. It is generally used by external tools and authorized backend services, not as a replacement for LocalScript APIs.
+
 ## Query examples
 
 Run from the repository root with Node.js 18 or newer:
@@ -73,4 +93,4 @@ Do not turn restricted or hidden engine members into Fairwell-exposed APIs just 
 
 The dump file is the `Full-API-Dump.json` output mirrored by [MaximumADHD/Roblox-Client-Tracker](https://github.com/MaximumADHD/Roblox-Client-Tracker), pinned to commit `ddcf74d555ced9240abd534f421ea8d9449a86e2`. The tracker is a third-party automated mirror, not a Roblox-operated repository; it describes the Studio API dump output. The official documentation index is from [Roblox/creator-docs](https://github.com/Roblox/creator-docs), pinned to commit `e41b664146e83b096baa73e93625817208c64295`.
 
-This is an engine API inventory, not proof of runtime implementation. It does not include every Roblox web endpoint, Open Cloud REST endpoint, private backend endpoint, or every platform-internal protocol. Open Cloud is a separate API family and must be cataloged separately. The stored snapshot is pinned, not live; update it when Roblox publishes a new Studio API dump and refresh the manifest and validator counts together.
+This is an engine API inventory, not proof of runtime implementation. It does not include undocumented private backend endpoints or every platform-internal protocol. The official documented OpenAPI specification is separately included for Roblox's Cloud API, but undocumented legacy web endpoints may exist outside that published contract. The stored snapshot is pinned, not live; update it when Roblox publishes a new Studio API dump and refresh the manifest and validator counts together.
