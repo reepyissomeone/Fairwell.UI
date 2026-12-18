@@ -58,4 +58,16 @@ Http:GetAsync("https://example.com")
 assert.equal(clientHttp.summary.errors, 1);
 assert.equal(clientHttp.diagnostics[0].code, "FWAPI007");
 
+const serverHttp = analyze(`
+local Http = game:GetService("HttpService")
+Http:GetAsync("https://example.com")
+`, { context: "server" });
+assert.equal(serverHttp.summary.errors, 0);
+
+const pluginContext = analyze(`
+local Input = game:GetService("UserInputService")
+Input.InputBegan:Connect(function() end)
+`, { context: "plugin" });
+assert.equal(pluginContext.summary.errors, 1);
+
 console.log("Fairwell API compatibility engine tests passed.");
