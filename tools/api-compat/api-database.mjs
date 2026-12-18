@@ -91,3 +91,45 @@ export function getClassAccess(className, context = "unknown") {
 export function listClasses() {
   return [...classes.keys()].sort();
 }
+
+export function getMemberType(className, memberName) {
+  const member = resolveMember(className, memberName);
+  if (!member) return null;
+  if (member.MemberType === "Property") return member.ValueType ?? null;
+  if (member.MemberType === "Function") return member.ReturnType ?? null;
+  return null;
+}
+
+export function suggestMembers(className, prefix = "", options = {}) {
+  const result = getClassMembers(className);
+  if (!result) return null;
+  const query = prefix.toLowerCase();
+  const limit = Math.max(1, Math.min(200, options.limit ?? 50));
+  return [...result.members.values()]
+    .filter(member => member.Name.toLowerCase().startsWith(query))
+    .sort((a, b) => a.Name.localeCompare(b.Name))
+    .slice(0, limit)
+    .map(member => ({
+      name: member.Name,
+      kind: member.MemberType,
+      definedOn: member.DefinedOn,
+      valueType: member.ValueType ?? null,
+      returnType: member.ReturnType ?? null,
+      parameters: member.Parameters ?? [],
+      tags: tagsOf(member),
+      security: securityOf(member)
+    }));
+}
+
+export function getEnum(name) {
+  return dump.Enums.find(item => item.Name === name) ?? null;
+}
+
+export function suggestEnumItems(enumName, prefix = "", limit = 50) {
+  const target = getEnum(enumName);
+  if (!target) return null;
+  const query = prefix.toLowerCase();
+  return (target.Items ?? [])
+    .filter(item => item.Name.toLowerCase().startsWith(query))
+    .slice(0, Math.max(1, Math.min(200, limit)));
+}
