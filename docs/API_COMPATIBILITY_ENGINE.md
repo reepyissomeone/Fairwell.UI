@@ -32,7 +32,7 @@ Contexts: `client`, `server`, `plugin`, or `unknown` (default). The process exit
 | FWAPI008 | Warning | Superseded RunService frame event used instead of its current replacement |
 | FWAPI100 | Error | Known nonstandard executor global used as a global identifier |
 
-The engine currently resolves simple service aliases declared with `game:GetService("ServiceName")`, a limited set of `Instance.new("ClassName")` aliases, explicit RemoteEvent/RemoteFunction type annotations, plus the `workspace` global. GUI class aliases created with `Instance.new()` are mapped to the `GuiObject` base class for deprecation checks. It ignores comments and quoted strings so examples and text do not trigger symbol checks.
+The engine currently resolves simple service aliases declared with `game:GetService("ServiceName")`, a limited set of `Instance.new("ClassName")` aliases, explicit RemoteEvent/RemoteFunction type annotations, plus the `workspace` global. GUI class aliases created with `Instance.new()` are mapped to the `GuiObject` base class for deprecation checks. It ignores line comments, long-bracket comments, quoted strings, long-bracket strings, and backtick strings so embedded examples and text do not trigger symbol checks.
 
 ## Output contract
 
