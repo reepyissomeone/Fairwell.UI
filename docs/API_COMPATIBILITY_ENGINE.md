@@ -67,9 +67,6 @@ The CLI supports human-readable output and `--json` for editor/build integration
 - [RemoteEvent](https://create.roblox.com/docs/reference/engine/classes/RemoteEvent)
 - [RemoteFunction](https://create.roblox.com/docs/reference/engine/classes/RemoteFunction)
 - [RunService](https://create.roblox.com/docs/reference/engine/classes/RunService)
-
-
-- [RunService](https://create.roblox.com/docs/reference/engine/classes/RunService)
 - [UserInputService](https://create.roblox.com/docs/reference/engine/classes/UserInputService)
 - [ContextActionService](https://create.roblox.com/docs/reference/engine/classes/ContextActionService)
 - [TweenService](https://create.roblox.com/docs/reference/engine/classes/TweenService)
