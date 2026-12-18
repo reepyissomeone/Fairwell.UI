@@ -94,7 +94,12 @@ Reference: [UserInputService](https://create.roblox.com/docs/reference/engine/cl
 
 ### ContextActionService
 
-Confirmed signatures and behavior:\n- `BindAction(actionName: string, functionToBind: Function, createTouchButton: boolean, inputTypes: Tuple): ()`.\n- `BindActionAtPriority()` adds a priority argument after `createTouchButton`; higher priorities run before lower priorities.\n- The callback receives `(actionName: string, inputState: Enum.UserInputState, inputObject: InputObject)`. Returning `ContextActionResult.Pass` lets the next matching action handler run; sinking the input stops propagation.\n- `UnbindAction(actionName)` removes the named binding. `GetButton(actionName)` returns the generated touch ImageButton only when one exists; otherwise it returns nil. `SetImage`, `SetTitle`, `SetDescription`, and `SetPosition` customize the generated touch button.\n- The documented BindAction touch-button path has a maximum of seven buttons. Roblox currently recommends considering the newer Input Action System for cross-platform action mapping.
+Confirmed signatures and behavior:
+- `BindAction(actionName: string, functionToBind: Function, createTouchButton: boolean, inputTypes: Tuple): ()`.
+- `BindActionAtPriority()` adds a priority argument after `createTouchButton`; higher priorities run before lower priorities.
+- The callback receives `(actionName: string, inputState: Enum.UserInputState, inputObject: InputObject)`. Returning `ContextActionResult.Pass` lets the next matching action handler run; sinking the input stops propagation.
+- `UnbindAction(actionName)` removes the named binding. `GetButton(actionName)` returns the generated touch ImageButton only when one exists; otherwise it returns nil. `SetImage`, `SetTitle`, `SetDescription`, and `SetPosition` customize the generated touch button.
+- The documented BindAction touch-button path has a maximum of seven buttons. Roblox currently recommends considering the newer Input Action System for cross-platform action mapping.
 
 **Fairwell implications**
 - A preview runtime should model action binding and unbinding, including callback state.
