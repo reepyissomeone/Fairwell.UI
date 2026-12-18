@@ -12,6 +12,20 @@ assert.equal(dump.Classes.reduce((n, c) => n + c.Members.length, 0), 9294, "Unex
 assert.equal(dump.Enums.reduce((n, e) => n + e.Items.length, 0), 3877, "Unexpected enum item count.");
 assert.equal(new Set(dump.Classes.map(c => c.Name)).size, dump.Classes.length, "Duplicate class names.");
 assert.equal(new Set(dump.Enums.map(e => e.Name)).size, dump.Enums.length, "Duplicate enum names.");
+const classMap = new Map(dump.Classes.map(c => [c.Name, c]));
+const missingSuperclasses = new Set();
+for (const cls of dump.Classes) {
+  if (cls.Superclass && !classMap.has(cls.Superclass) && cls.Superclass !== "<<<ROOT>>>") missingSuperclasses.add(cls.Superclass);
+  const seen = new Set();
+  let current = cls;
+  while (current?.Superclass && current.Superclass !== "<<<ROOT>>>") {
+    assert.ok(!seen.has(current.Name), `Inheritance cycle detected from ${cls.Name}`);
+    seen.add(current.Name);
+    current = classMap.get(current.Superclass);
+    if (!current) break;
+  }
+}
+assert.equal(missingSuperclasses.size, 0, "Unresolved class superclass references.");
 for (const cls of dump.Classes) {
   assert.ok(cls.Name && Array.isArray(cls.Members), "Malformed class entry.");
   for (const member of cls.Members) {
