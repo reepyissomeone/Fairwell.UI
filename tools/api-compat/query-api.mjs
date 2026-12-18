@@ -19,8 +19,9 @@ const usage = () => {
 if (!command || command === "--help") { usage(); process.exit(0); }
 const classes = new Map(dump.Classes.map(c => [c.Name, c]));
 const enums = new Map(dump.Enums.map(e => [e.Name, e]));
+const nameArg = args.find(a => !a.startsWith("--"));
 if (command === "class") {
-  const name = args.find(a => !a.startsWith("--"));
+  const name = nameArg;
   const target = classes.get(name);
   if (!target) { console.error("Class not found:", name); process.exit(1); }
   const inherited = args.includes("--inherited");
@@ -40,7 +41,7 @@ if (command === "class") {
     members: chain.flatMap(c => (c.Members ?? []).map(m => ({ definedOn: c.Name, ...m })))
   }, null, 2));
 } else if (command === "enum") {
-  const name = args.find(a => !a.startsWith("--"));
+  const name = nameArg;
   const target = enums.get(name);
   if (!target) { console.error("Enum not found:", name); process.exit(1); }
   console.log(JSON.stringify(target, null, 2));
@@ -56,9 +57,9 @@ if (command === "class") {
   let found = null;
   for (const file of files) {
     const bundle = JSON.parse(fs.readFileSync(path.join(root, "data", file), "utf8"));
-    found ??= bundle.items[category + "/" + name + ".yaml"] ?? null;
+    found ??= bundle.items[category + "/" + nameArg + ".yaml"] ?? null;
   }
-  if (!found) { console.error(category + " reference not found:", name); process.exit(1); }
+  if (!found) { console.error(category + " reference not found:", nameArg); process.exit(1); }
   console.log(found);
 } else if (command === "search") {
   const term = args.find(a => !a.startsWith("--"));
