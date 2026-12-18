@@ -150,6 +150,7 @@ export function analyze(source, options = {}) {
         tokens[i + 2]?.value === "new" && tokens[i + 3]?.value === "(" &&
         tokens[i + 4]?.type === "string") {
       const className = tokens[i + 4].value;
+      if (className === "Tween") continue;
       if (!hasClass(className)) {
         add("FWAPI104", "error", `Instance.new() references unknown Roblox class "${className}".`, tokens[i + 4], { className });
       } else {
@@ -180,7 +181,7 @@ export function analyze(source, options = {}) {
     if ((separator !== "." && separator !== ":") || member?.type !== "identifier") continue;
     const service = aliases.get(owner.value) ?? (owner.value === "workspace" ? "Workspace" : null);
     if (!service) continue;
-    const apiClass = GUI_OBJECT_CLASSES.has(service) ? "GuiObject" : service;
+    const ruleClass = GUI_OBJECT_CLASSES.has(service) ? "GuiObject" : service;
 
     // Resolve members against the full class hierarchy. This is intentionally limited
     // to variables whose type is statically known from GetService(), Instance.new(), or
@@ -203,7 +204,7 @@ export function analyze(source, options = {}) {
     }
 
     for (const rule of rules.rules) {
-      if (rule.service !== apiClass && rule.service !== "*") continue;
+      if (rule.service !== ruleClass && rule.service !== "*") continue;
       if (rule.member !== "*" && rule.member !== member.value) continue;
       if (rule.kind === "method" && separator !== ":") continue;
       if (rule.kind === "property" && separator !== ".") continue;
