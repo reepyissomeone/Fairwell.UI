@@ -218,6 +218,7 @@ export function analyze(source, options = {}) {
       } else {
         const access = getClassAccess(className, context);
         if (!access.allowed) add("FWAPI104", "error", `Instance.new("${className}") is not available: ${access.reason}`, tokens[i + 4], { className, tags: access.tags });
+        else if (access.tags.includes("Hidden")) add("FWAPI104", "warning", `Instance.new("${className}") uses a class tagged Hidden in the Studio API dump.`, tokens[i + 4], { className, tags: access.tags });
       }
     }
   }
