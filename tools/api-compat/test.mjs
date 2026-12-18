@@ -60,14 +60,14 @@ local label = "Instance.new('Tween')"
 `, { context: "server" });
 assert.equal(cleanText.summary.total, 0);
 
-const longStrings = analyze(`
-local text = [[
-getgenv()
-UserInputService.TouchEnabled
-]]
---[=[ identifyexecutor() and saveinstance() ]=]
-local interpolated = `gethui()`
-`, { context: "server" });
+const longStrings = analyze([
+  "local text = [[",
+  "getgenv()",
+  "UserInputService.TouchEnabled",
+  "]]",
+  "--[=[ identifyexecutor() and saveinstance() ]=]",
+  "local interpolated = `gethui()`"
+].join("\n"), { context: "server" });
 assert.equal(longStrings.summary.total, 0);
 
 const guiTween = analyze(`
