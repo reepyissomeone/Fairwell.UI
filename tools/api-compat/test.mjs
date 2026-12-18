@@ -155,4 +155,24 @@ const autocompleteEnums = suggestEnumItems("UserInputType", "Mouse");
 assert.ok(autocompleteEnums.some(item => item.Name === "MouseButton1"));
 assert.equal(getMemberType("Players", "LocalPlayer")?.Name, "Player");
 
-console.log("Fairwell API compatibility engine tests passed.");
+
+const missingArguments = analyze(`
+local TweenService = game:GetService("TweenService")
+local frame = Instance.new("Frame")
+TweenService:Create(frame)
+`);
+assert.equal(missingArguments.diagnostics.filter(d => d.code === "FWAPI105").length, 1);
+
+const wrongLiteralArgument = analyze(`
+local Players = game:GetService("Players")
+Players:GetUserIdFromNameAsync(123)
+`);
+assert.equal(wrongLiteralArgument.diagnostics.filter(d => d.code === "FWAPI106").length, 1);
+assert.equal(wrongLiteralArgument.diagnostics.find(d => d.code === "FWAPI106").expectedType, "string");
+
+const correctLiteralArgument = analyze(`
+local Players = game:GetService("Players")
+Players:GetUserIdFromNameAsync("Fairwell")
+`);
+assert.equal(correctLiteralArgument.diagnostics.filter(d => d.code === "FWAPI106").length, 0);
+\nconsole.log("Fairwell API compatibility engine tests passed.");
