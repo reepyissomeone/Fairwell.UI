@@ -176,4 +176,14 @@ Players:GetUserIdFromNameAsync("Fairwell")
 `);
 assert.equal(correctLiteralArgument.diagnostics.filter(d => d.code === "FWAPI106").length, 0);
 
-console.log("Fairwell API compatibility engine tests passed.");
+
+const notReplicatedClass = analyze(`
+local camera = Instance.new("Camera")
+`);
+assert.equal(notReplicatedClass.diagnostics.filter(d => d.code === "FWAPI104").length, 0);
+
+const nonCreatableClass = analyze(`
+local image = Instance.new("EditableImage")
+`);
+assert.equal(nonCreatableClass.diagnostics.filter(d => d.code === "FWAPI104").length, 1);
+\nconsole.log("Fairwell API compatibility engine tests passed.");
