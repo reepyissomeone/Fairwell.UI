@@ -16,16 +16,29 @@ function lex(source) {
     if (ch === "\n") { line++; column = 1; } else column++;
     return ch;
   };
+  const longBracket = () => {
+    if (source[i] !== "[") return null;
+    let j = i + 1;
+    while (source[j] === "=") j++;
+    if (source[j] !== "[") return null;
+    return { openerLength: j - i + 1, closer: "]" + source.slice(i + 1, j) + "]" };
+  };
+  const consumeLongBracket = closer => {
+    let value = "";
+    while (i < source.length && !source.startsWith(closer, i)) value += advance();
+    if (source.startsWith(closer, i)) for (let n = 0; n < closer.length; n++) advance();
+    return value;
+  };
   while (i < source.length) {
     const ch = source[i], next = source[i + 1];
     if (/\s/.test(ch)) { advance(); continue; }
     const startLine = line, startColumn = column;
     if (ch === "-" && next === "-") {
       advance(); advance();
-      if (source[i] === "[" && source[i + 1] === "[") {
-        advance(); advance();
-        while (i < source.length && !(source[i] === "]" && source[i + 1] === "]")) advance();
-        if (i < source.length) { advance(); advance(); }
+      const long = longBracket();
+      if (long) {
+        for (let n = 0; n < long.openerLength; n++) advance();
+        consumeLongBracket(long.closer);
       } else {
         while (i < source.length && source[i] !== "\n") advance();
       }
@@ -42,6 +55,26 @@ function lex(source) {
         } else value += c;
       }
       push(closed ? "string" : "invalid-string", value, startLine, startColumn);
+      continue;
+    }
+    if (ch === "[") {
+      const long = longBracket();
+      if (long) {
+        for (let n = 0; n < long.openerLength; n++) advance();
+        const value = consumeLongBracket(long.closer);
+        push("string", value, startLine, startColumn);
+        continue;
+      }
+    }
+    if (ch === "`") {
+      advance(); let value = "";
+      while (i < source.length) {
+        const c = advance();
+        if (c === "`") break;
+        if (c === "\\" && i < source.length) value += advance();
+        else value += c;
+      }
+      push("string", value, startLine, startColumn);
       continue;
     }
     if (/[A-Za-z_]/.test(ch)) {
