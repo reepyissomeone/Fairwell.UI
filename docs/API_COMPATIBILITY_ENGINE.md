@@ -34,7 +34,7 @@ Contexts: `client`, `server`, `plugin`, or `unknown` (default). The process exit
 | FWAPI101 | Warning | Member not found on a statically inferred Roblox class in the pinned API dump |
 | FWAPI102 | Error / warning | Member is restricted by security, NotScriptable, or Hidden metadata |
 | FWAPI103 | Warning | Member is tagged Deprecated in the pinned API dump |
-| FWAPI104 | Error | `Instance.new()` names an unknown or non-creatable class |
+| FWAPI104 | Error | `Instance.new()` names an unknown or NotCreatable class |
 | FWAPI105 | Error | Known API method called with fewer than its required arguments |
 | FWAPI106 | Error | Obvious primitive literal argument type conflicts with the documented signature |
 
