@@ -1,4 +1,4 @@
-# Roblox Engine API — Full Inventory
+# Roblox API — Full Published Inventory
 
 **Snapshot date:** 2026-12-18  
 **Roblox Studio build represented by the dump:** 0.751.0.7511587  
@@ -52,7 +52,7 @@ The official Roblox OpenAPI document is also stored separately:
 - [Open Cloud endpoint manifest](../data/roblox-open-cloud-api-manifest.json)
 - [Open Cloud query tool](../tools/api-compat/query-open-cloud.mjs)
 
-This snapshot contains **1,010 paths, 1,184 operations, 2,063 schemas, 49 distinct scopes, and 35 operations marked deprecated**. The specification describes API-key, OAuth 2.0, and legacy cookie authentication schemes. Do not assume all endpoints accept every authentication method; inspect each operation's `security` declaration and required scopes.
+This snapshot (official Creator Docs commit dated 2026-12-18) contains **1,010 paths, 1,184 operations, 2,063 schemas, 49 distinct scopes, 40 API categories, and 35 operations marked deprecated**. Its operations reference API-key authentication (676 operation declarations), OAuth 2.0 (281), and legacy cookie authentication (886); these counts overlap because an operation can support more than one scheme. Do not assume all endpoints accept every authentication method; inspect each operation's `security` declaration and required scopes.
 
 Search examples:
 
