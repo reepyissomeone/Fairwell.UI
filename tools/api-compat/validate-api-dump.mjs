@@ -25,4 +25,20 @@ for (const en of dump.Enums) {
 }
 assert.equal(manifest.counts.fullDump.classes, dump.Classes.length);
 assert.equal(manifest.counts.fullDump.enums, dump.Enums.length);
+const referenceFiles = [
+  "roblox-datatypes-reference-01.json",
+  "roblox-datatypes-reference-02.json",
+  "roblox-datatypes-reference-03.json",
+  "roblox-datatypes-globals-libraries-reference-01.json",
+  "roblox-libraries-reference-02.json"
+];
+const referenceItems = {};
+for (const file of referenceFiles) {
+  const data = JSON.parse(fs.readFileSync(path.join(root, "data", file), "utf8"));
+  Object.assign(referenceItems, data.items);
+}
+assert.equal(Object.keys(referenceItems).filter(k => k.startsWith("datatypes/")).length, 49, "Missing official datatype references.");
+assert.equal(Object.keys(referenceItems).filter(k => k.startsWith("globals/")).length, 2, "Missing official global references.");
+assert.equal(Object.keys(referenceItems).filter(k => k.startsWith("libraries/")).length, 11, "Missing official library references.");
+assert.ok(referenceItems["datatypes/CFrame.yaml"].includes("CFrame"), "CFrame reference missing.");
 console.log("Roblox Full Engine API database validation passed.");
