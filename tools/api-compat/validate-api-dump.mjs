@@ -35,7 +35,10 @@ const referenceFiles = [
 const referenceItems = {};
 for (const file of referenceFiles) {
   const data = JSON.parse(fs.readFileSync(path.join(root, "data", file), "utf8"));
-  for (const [key, value] of Object.entries(data.items)) {\n    const normalizedKey = key.includes("/") ? key : "datatypes/" + key;\n    referenceItems[normalizedKey] = value;\n  }
+  for (const [key, value] of Object.entries(data.items)) {
+    const normalizedKey = key.includes("/") ? key : "datatypes/" + key;
+    referenceItems[normalizedKey] = value;
+  }
 }
 assert.equal(Object.keys(referenceItems).filter(k => k.startsWith("datatypes/")).length, 49, "Missing official datatype references.");
 assert.equal(Object.keys(referenceItems).filter(k => k.startsWith("globals/")).length, 2, "Missing official global references.");
