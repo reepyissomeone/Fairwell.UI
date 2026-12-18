@@ -24,11 +24,12 @@ Contexts: `client`, `server`, `plugin`, or `unknown` (default). The process exit
 |---|---|---|
 | FWAPI001 | Error | `Players.LocalPlayer` used outside client context |
 | FWAPI002 | Error | `UserInputService` or `ContextActionService` used outside client context |
-| FWAPI003 | Error | Client-only RunService render/frame APIs used outside client context |
+| FWAPI003 | Error | Client-only RunService PreRender/BindToRenderStep APIs used outside client context |
 | FWAPI004 | Warning | Deprecated GuiObject tween methods; suggests TweenService |
 | FWAPI005 | Warning | Function literal passed to a remote method, where the remote service type is known |
 | FWAPI006 | Error | Attempt to construct Tween with `Instance.new("Tween")` |
 | FWAPI007 | Error | Server-only HttpService network request method used from client context |
+| FWAPI008 | Warning | Superseded RunService frame event used instead of its current replacement |
 | FWAPI100 | Error | Known nonstandard executor global used as a global identifier |
 
 The engine currently resolves simple service aliases declared with `game:GetService("ServiceName")`, a limited set of `Instance.new("ClassName")` aliases, explicit RemoteEvent/RemoteFunction type annotations, plus the `workspace` global. GUI class aliases created with `Instance.new()` are mapped to the `GuiObject` base class for deprecation checks. It ignores comments and quoted strings so examples and text do not trigger symbol checks.
