@@ -137,7 +137,7 @@ export function analyze(source, options = {}) {
       if (rule.kind === "property" && separator !== ".") continue;
       if ((rule.contexts.includes("client") && context !== "unknown" && context !== "client") ||
           (rule.contexts.includes("server") && context !== "unknown" && context !== "server" && context !== "plugin")) {
-        add(rule.code, rule.severity, rule.message + " Current analysis context is server.", member, { service, member: member.value });
+        add(rule.code, rule.severity, rule.message + ` Current analysis context is ${context}.`, member, { service, member: member.value });
       } else if (rule.severity === "warning" && rule.code === "FWAPI004") {
         add(rule.code, "warning", rule.message, member, { service, member: member.value, suggestion: "TweenService:Create(instance, tweenInfo, goals)" });
       } else if (rule.code === "FWAPI002" && context === "server") {
