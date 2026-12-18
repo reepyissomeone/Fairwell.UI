@@ -6,7 +6,7 @@ A reusable UI library for Fairwell projects, with an initial focus on Roblox-sty
 
 - [Fairwell Client API Database](docs/CLIENT_API_DATABASE.md) — catalog of official Roblox client APIs, execution contexts, compatibility labels, and security boundaries.
 - [Client API Research Notes](docs/CLIENT_API_RESEARCH.md) — deeper research findings, behavior details, design implications, and a compatibility test matrix.
-- [Machine-readable API index](data/client-api-index.json) — structured starter index for tooling.
+- [Machine-readable API index](data/client-api-index.json) — structured starter index for tooling.\n- [API Compatibility Engine](docs/API_COMPATIBILITY_ENGINE.md) — dependency-free Luau source checker, CLI, rule catalog, and tests.\n\n## Run the compatibility checker\n\nRequires Node.js 18 or newer. From the repository root:\n\n```sh\nnode tools/api-compat/test.mjs\nnode tools/api-compat/index.mjs path/to/script.lua --context client\n```
 
 ## Status
 
