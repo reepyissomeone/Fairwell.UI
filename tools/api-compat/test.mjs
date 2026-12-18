@@ -23,6 +23,14 @@ const server = analyze(serverScript, { context: "server" });
 assert.equal(server.summary.errors, 3);
 assert.ok(server.diagnostics.every(d => d.code === "FWAPI001" || d.code === "FWAPI002"));
 
+const runPhases = analyze(`
+local RunService = game:GetService("RunService")
+RunService.PreSimulation:Connect(function() end)
+RunService.PreRender:Connect(function() end)
+`, { context: "server" });
+assert.equal(runPhases.summary.errors, 1);
+assert.equal(runPhases.diagnostics[0].code, "FWAPI003");
+
 const unsafe = analyze(`
 local env = getgenv()
 local object = Instance.new("Tween")
