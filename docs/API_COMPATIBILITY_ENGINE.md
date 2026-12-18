@@ -1,10 +1,10 @@
 # Fairwell API Compatibility Engine
 
-**Status:** Initial static-analysis implementation  
+**Status:** Database-backed static-analysis implementation (first milestone)  
 **Reviewed:** 2026-12-18  
 **Runtime:** Node.js 18+; zero third-party dependencies
 
-The compatibility engine is a conservative, source-level Luau/Roblox API checker. It is designed to identify a small set of high-confidence API/context mistakes before a script is run. It is not a Luau compiler, Roblox emulator, security scanner, or proof that a script will behave correctly in Studio.
+The compatibility engine is a conservative, source-level Luau/Roblox API checker backed by the repository’s pinned Full API Dump. It is designed to identify API/context mistakes before a script is run. It is not a Luau compiler, Roblox emulator, security scanner, or proof that a script will behave correctly in Studio.
 
 ## Run it
 
@@ -30,9 +30,9 @@ Contexts: `client`, `server`, `plugin`, or `unknown` (default). The process exit
 | FWAPI006 | Error | Attempt to construct Tween with `Instance.new("Tween")` |
 | FWAPI007 | Error | Server-only HttpService network request method used from client context |
 | FWAPI008 | Warning | Superseded RunService frame event used instead of its current replacement |
-| FWAPI100 | Error | Known nonstandard executor global used as a global identifier |
+| FWAPI100 | Error | Known nonstandard executor global used as a global identifier |\n| FWAPI101 | Warning | Member not found on a statically inferred Roblox class in the pinned API dump |\n| FWAPI102 | Error / warning | Member is restricted by security, NotScriptable, or Hidden metadata |\n| FWAPI103 | Warning | Member is tagged Deprecated in the pinned API dump |\n| FWAPI104 | Error | `Instance.new()` names an unknown or non-creatable class |
 
-The engine currently resolves simple service aliases declared with `game:GetService("ServiceName")`, a limited set of `Instance.new("ClassName")` aliases, explicit RemoteEvent/RemoteFunction type annotations, plus the `workspace` global. GUI class aliases created with `Instance.new()` are mapped to the `GuiObject` base class for deprecation checks. It ignores line comments, long-bracket comments, quoted strings, long-bracket strings, and backtick strings so embedded examples and text do not trigger symbol checks.
+The engine now loads the pinned Full API Dump through `api-database.mjs`. It resolves inherited members across the class hierarchy and checks metadata for security, Hidden, Deprecated, NotScriptable, and class creation restrictions. The analyzer resolves simple service aliases declared with `game:GetService("ServiceName")`, `Instance.new("ClassName")` aliases, explicit RemoteEvent/RemoteFunction type annotations, plus the `workspace` global. The output includes the API snapshot counts and statically detected classes. GUI class aliases created with `Instance.new()` are mapped to the `GuiObject` base class for deprecation checks. It ignores line comments, long-bracket comments, quoted strings, long-bracket strings, and backtick strings so embedded examples and text do not trigger symbol checks.
 
 ## Output contract
 
@@ -49,7 +49,7 @@ The CLI supports human-readable output and `--json` for editor/build integration
 - This is a lexical, pattern-based analyzer, not a full Luau parser or type checker.
 - Service alias inference is intentionally narrow. Aliases created through helper functions, reassignment, dynamic service names, table indirection, or complex expressions may not be recognized.
 - Remote serialization checks require a receiver recognized through `Instance.new("RemoteEvent"|"RemoteFunction")` or an explicit local type annotation. It does not infer types through arbitrary Instance paths such as `WaitForChild()` or complex container traversal.
-- It does not resolve arbitrary class inheritance, property types, method overloads, capabilities, security tags, or all execution-context restrictions.
+- Inheritance and member metadata are now resolved for statically typed aliases, but arbitrary Luau type flow is not inferred. Variables assigned through helper functions, `WaitForChild()`, dynamic names, table indirection, reassignment, or complex expressions are not reliably typed.\n- Member existence checks are warnings because a lexical analyzer cannot prove the receiver type in every dynamic Luau program. A warning can be a false positive when a value is a custom table or dynamically typed object.\n- Security checks use the metadata in the pinned Studio dump and are conservative; they are not a substitute for testing in the target Roblox execution context. Capabilities, overload resolution, argument/return type checking, and full client/server replication semantics are not yet implemented.\n- The database is a pinned snapshot, not a live Roblox API feed. Refresh the dump and run the validator when Roblox publishes changes.
 - No diagnostic means only that none of the implemented rules matched. It does not mean Roblox compatibility.
 - The analyzer never executes user code and never attempts executor injection, exploit APIs, or security bypasses.
 
