@@ -145,6 +145,42 @@
       "severity": "warning",
       "code": "FWAPI005",
       "message": "Function values do not replicate through remotes; the receiver gets nil for that argument."
+    },
+    {
+      "service": "HttpService",
+      "member": "GetAsync",
+      "kind": "method",
+      "contexts": [
+        "server",
+        "plugin"
+      ],
+      "severity": "error",
+      "code": "FWAPI007",
+      "message": "HttpService:GetAsync is available to experience servers and Studio plugins, not client LocalScripts. HTTP permission/configuration is also required."
+    },
+    {
+      "service": "HttpService",
+      "member": "PostAsync",
+      "kind": "method",
+      "contexts": [
+        "server",
+        "plugin"
+      ],
+      "severity": "error",
+      "code": "FWAPI007",
+      "message": "HttpService:PostAsync is available to experience servers and Studio plugins, not client LocalScripts. HTTP permission/configuration is also required."
+    },
+    {
+      "service": "HttpService",
+      "member": "RequestAsync",
+      "kind": "method",
+      "contexts": [
+        "server",
+        "plugin"
+      ],
+      "severity": "error",
+      "code": "FWAPI007",
+      "message": "HttpService:RequestAsync is available to experience servers and Studio plugins, not client LocalScripts. HTTP permission/configuration is also required."
     }
   ],
   "unsupportedGlobals": [
@@ -173,4 +209,4 @@
     "MarketplaceService",
     "ProximityPromptService"
   ]
-}
+}\n
