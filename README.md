@@ -30,5 +30,5 @@ node tools/api-compat/index.mjs path/to/script.lua --context client
 
 ## Status
 
-The API catalog remains a research baseline. The compatibility engine is a first-pass lexical checker with regression tests and CI configuration; it is not a Luau parser or Roblox emulator. Entries marked `planned` are not implemented or tested runtime features. Only mark an API `supported` after adding a working implementation and Roblox-side tests.
+The API catalog is a pinned research baseline. The compatibility checker now resolves inherited class members and inspects security, Hidden, Deprecated, NotScriptable, and class-creation metadata for statically inferred types. It remains a lexical analyzer, not a Luau parser, type checker, or Roblox emulator. Dynamic type flow is intentionally limited. Entries marked `planned` are not implemented or tested runtime features. Only mark an API `supported` after adding a working implementation and Roblox-side tests.
 
