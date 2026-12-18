@@ -271,7 +271,9 @@ export function analyze(source, options = {}) {
       const openIndex = i + 3;
       const actualCount = countCallArguments(tokens, openIndex);
       const parameters = resolved.Parameters ?? [];
-      const requiredCount = parameters.filter(parameter => !Object.prototype.hasOwnProperty.call(parameter, "Default")).length;
+      const optionalVariadicTail = parameters.length > 0 && parameters.at(-1)?.Type?.Category === "Group" && ["Variant", "Tuple"].includes(parameters.at(-1)?.Type?.Name);
+      const requiredParameters = optionalVariadicTail ? parameters.slice(0, -1) : parameters;
+      const requiredCount = requiredParameters.filter(parameter => !Object.prototype.hasOwnProperty.call(parameter, "Default")).length;
       if (actualCount < requiredCount) {
         add("FWAPI105", "error", `${apiClass}:${member.value}() requires at least ${requiredCount} argument(s), but ${actualCount} supplied.`, member, { className: apiClass, member: member.value, expected: parameters, actualCount });
       }
