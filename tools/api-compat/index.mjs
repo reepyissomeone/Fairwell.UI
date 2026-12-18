@@ -198,7 +198,8 @@ export function analyze(source, options = {}) {
       } else if (access.tags.includes("Hidden")) {
         add("FWAPI102", "warning", `${apiClass}.${member.value} is tagged Hidden in the Studio API dump; do not treat it as a supported public API.`, member, { className: apiClass, member: member.value, tags: access.tags });
       }
-      if (access.tags.includes("Deprecated")) {
+      const hasDedicatedDeprecationRule = rules.rules.some(rule => (rule.service === ruleClass || rule.service === "*") && (rule.member === "*" || rule.member === member.value) && ["FWAPI004", "FWAPI008"].includes(rule.code));
+      if (access.tags.includes("Deprecated") && !hasDedicatedDeprecationRule) {
         add("FWAPI103", "warning", `${apiClass}.${member.value} is deprecated in the pinned Studio API snapshot.`, member, { className: apiClass, member: member.value, tags: access.tags });
       }
     }
