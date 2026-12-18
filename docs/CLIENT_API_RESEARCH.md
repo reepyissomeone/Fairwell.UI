@@ -62,7 +62,7 @@ Confirmed member detail:
 - `RunService:IsClient(): boolean` returns whether the current environment is client context.
 - Documented true cases include LocalScripts, ModuleScripts required by LocalScripts, and Scripts with RunContext Client.
 
-The initial catalog also tracks frame lifecycle members such as PreRender, PreAnimation, PreSimulation, PostSimulation, and Heartbeat. Their exact scheduling order and suitability should be verified against the current RunService and task-scheduler reference before implementing timing behavior.
+Confirmed `BindToRenderStep(name: string, priority: int, function: Function): ()` is client-only; lower numeric priorities execute earlier, and equal-priority ordering is not guaranteed. Roblox's default player input and camera control priorities are 100 and 200 respectively. Unbind by the exact name with `UnbindFromRenderStep(name)`. `PreRender(deltaTimeRender: double)` fires before rendering with delta time in seconds. The catalog also tracks PreAnimation, PreSimulation, PostSimulation, and Heartbeat; consult Task Scheduler for the appropriate frame phase before implementing timing behavior.
 
 **Fairwell implications**
 - Implement IsClient as a query of the runtime context, not a heuristic.
@@ -94,7 +94,7 @@ Reference: [UserInputService](https://create.roblox.com/docs/reference/engine/cl
 
 ### ContextActionService
 
-The initial API catalog lists BindAction, BindActionAtPriority, UnbindAction, and GetButton as key members. Treat action binding as a client input feature and verify exact callback signature, priority behavior, touch-button options, and cleanup semantics against the current class reference before implementation.
+Confirmed signatures and behavior:\n- `BindAction(actionName: string, functionToBind: Function, createTouchButton: boolean, inputTypes: Tuple): ()`.\n- `BindActionAtPriority()` adds a priority argument after `createTouchButton`; higher priorities run before lower priorities.\n- The callback receives `(actionName: string, inputState: Enum.UserInputState, inputObject: InputObject)`. Returning `ContextActionResult.Pass` lets the next matching action handler run; sinking the input stops propagation.\n- `UnbindAction(actionName)` removes the named binding. `GetButton(actionName)` returns the generated touch ImageButton only when one exists; otherwise it returns nil. `SetImage`, `SetTitle`, `SetDescription`, and `SetPosition` customize the generated touch button.\n- The documented BindAction touch-button path has a maximum of seven buttons. Roblox currently recommends considering the newer Input Action System for cross-platform action mapping.
 
 **Fairwell implications**
 - A preview runtime should model action binding and unbinding, including callback state.
@@ -105,7 +105,7 @@ Reference: [ContextActionService](https://create.roblox.com/docs/reference/engin
 
 ### TweenService and Camera animation
 
-Roblox's Camera reference demonstrates using TweenService:Create to animate a Scriptable camera, with TweenInfo specifying duration, easing style, and easing direction. The example uses a property-goal table for CFrame and Focus. Roblox presents this as the recommended alternative to Camera:Interpolate.
+Confirmed signature: `TweenService:Create(instance: Instance, tweenInfo: TweenInfo, propertyTable: Dictionary): Tween`. The returned Tween must be played with `:Play()`, and a Tween is unique to its target instance. If two active tweens target the same property on the same instance, the newer tween cancels/overwrites the earlier one for that property. TweenInfo with RepeatCount below zero (use `-1`) creates an indefinite loop. Roblox's Camera reference demonstrates using TweenService:Create to animate a Scriptable camera, with a property-goal table for CFrame and Focus. Roblox presents this as the recommended alternative to Camera:Interpolate.
 
 **Fairwell implications**
 - TweenService needs generic property interpolation, not just UI-specific animation.
