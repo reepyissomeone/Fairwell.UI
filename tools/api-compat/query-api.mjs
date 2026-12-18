@@ -84,7 +84,7 @@ if (command === "class") {
     const bundle = JSON.parse(fs.readFileSync(path.join(root, "data", file), "utf8"));
     for (const key of Object.keys(bundle.items)) {
       const [category, filename] = key.split("/");
-      const entryName = filename.replace(/\\.yaml$/, "");
+      const entryName = filename.endsWith(".yaml") ? filename.slice(0, -5) : filename;
       if (entryName.toLowerCase().includes(q)) matches.push({ kind: category, name: entryName, sourceFile: file });
     }
   }
