@@ -163,14 +163,14 @@ Reference: [SoundService](https://create.roblox.com/docs/reference/engine/classe
 
 ### HttpService
 
-The catalog intentionally distinguishes JSON utility methods from HTTP networking. Do not assume arbitrary HTTP requests are available to a live client LocalScript. Verify the specific method, execution context, Studio configuration, and experience permissions before marking it available.
+The catalog intentionally distinguishes JSON utility methods from HTTP networking. Roblox documents GetAsync(), PostAsync(), and RequestAsync() as experience-server HTTP request methods; they cannot be used from LocalScripts. Studio plugins can use HttpService for network access, subject to plugin network permission prompts. Experience HTTP requests must be enabled in the experience's security settings. JSONEncode(), JSONDecode(), and GenerateGUID() are separate utility methods and should not be conflated with network access.
 
 **Fairwell implications**
 - JSONEncode/JSONDecode can be separate compatibility targets from network requests.
 - Represent network availability as capability- and context-dependent.
 - Never silently provide a broad unrestricted HTTP implementation as if it were Roblox client behavior.
 
-Reference: [HttpService](https://create.roblox.com/docs/reference/engine/classes/HttpService).
+Reference: [HttpService](https://create.roblox.com/docs/reference/engine/classes/HttpService), [In-game HTTP requests](https://create.roblox.com/docs/cloud-services/http-service).
 
 ### RemoteEvent and RemoteFunction
 
