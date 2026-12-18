@@ -49,39 +49,6 @@
     },
     {
       "service": "RunService",
-      "member": "PreAnimation",
-      "kind": "event",
-      "contexts": [
-        "client"
-      ],
-      "severity": "error",
-      "code": "FWAPI003",
-      "message": "RunService.PreAnimation is client-only."
-    },
-    {
-      "service": "RunService",
-      "member": "PreSimulation",
-      "kind": "event",
-      "contexts": [
-        "client"
-      ],
-      "severity": "error",
-      "code": "FWAPI003",
-      "message": "RunService.PreSimulation is client-only."
-    },
-    {
-      "service": "RunService",
-      "member": "PostSimulation",
-      "kind": "event",
-      "contexts": [
-        "client"
-      ],
-      "severity": "error",
-      "code": "FWAPI003",
-      "message": "RunService.PostSimulation is client-only."
-    },
-    {
-      "service": "RunService",
       "member": "BindToRenderStep",
       "kind": "method",
       "contexts": [
@@ -181,6 +148,28 @@
       "severity": "error",
       "code": "FWAPI007",
       "message": "HttpService:RequestAsync is available to experience servers and Studio plugins, not client LocalScripts. HTTP permission/configuration is also required."
+    },
+    {
+      "service": "RunService",
+      "member": "RenderStepped",
+      "kind": "event",
+      "contexts": [
+        "any"
+      ],
+      "severity": "warning",
+      "code": "FWAPI008",
+      "message": "RunService.RenderStepped is superseded by PreRender; prefer PreRender for new client-side code."
+    },
+    {
+      "service": "RunService",
+      "member": "Stepped",
+      "kind": "event",
+      "contexts": [
+        "any"
+      ],
+      "severity": "warning",
+      "code": "FWAPI008",
+      "message": "RunService.Stepped is superseded by PreSimulation; prefer PreSimulation for new code."
     }
   ],
   "unsupportedGlobals": [
