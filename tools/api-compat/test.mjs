@@ -32,5 +32,5 @@ const remote = analyze(`
 local Remote = game:GetService("ReplicatedStorage"):WaitForChild("Remote")
 Remote:FireServer(function() return true end)
 `);
-assert.equal(remote.summary.warnings, 0); // No typed RemoteEvent binding: analyzer must not guess.
+assert.equal(remote.summary.warnings, 1);\nassert.equal(remote.diagnostics[0].code, "FWAPI005");
 console.log("Fairwell API compatibility engine tests passed.");
