@@ -207,7 +207,7 @@ export function analyze(source, options = {}) {
   }
 
   // Validate statically named Instance.new() classes against the pinned Studio API snapshot.
-  for (let i = 0; i < tokens.length - 6; i++) {
+  for (let i = 0; i < tokens.length - 4; i++) {
     if (tokens[i].value === "Instance" && tokens[i + 1]?.value === "." &&
         tokens[i + 2]?.value === "new" && tokens[i + 3]?.value === "(" &&
         tokens[i + 4]?.type === "string") {
