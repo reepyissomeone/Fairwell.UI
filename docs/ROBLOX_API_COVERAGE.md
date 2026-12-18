@@ -28,7 +28,7 @@ This inventory is the broadest engine-level API snapshot currently stored in Fai
 | Enums | 682 |
 | Enum items | 3,877 |
 
-The dump preserves class inheritance, class tags, member parameter and return types, read/write security, capabilities, thread-safety, serialization metadata, and member tags where provided.
+The dump preserves class inheritance, class tags, member parameter and return types, read/write security, capabilities, thread-safety, serialization metadata, and member tags where provided. Validation also checks that every superclass reference resolves and that the inheritance graph has no cycles.
 
 ## Official public reference index
 
