@@ -44,7 +44,8 @@
         "PreSimulation",
         "PostSimulation",
         "Heartbeat",
-        "BindToRenderStep"
+        "BindToRenderStep",
+        "UnbindFromRenderStep"
       ],
       "purpose": "Runtime context and frame scheduling",
       "fairwellStatus": "planned",
@@ -79,7 +80,11 @@
         "BindAction",
         "BindActionAtPriority",
         "UnbindAction",
-        "GetButton"
+        "GetButton",
+        "SetImage",
+        "SetTitle",
+        "SetDescription",
+        "SetPosition"
       ],
       "purpose": "Contextual input bindings",
       "fairwellStatus": "planned",
@@ -92,7 +97,9 @@
         "client"
       ],
       "members": [
-        "Create"
+        "Create",
+        "GetValue",
+        "SmoothDamp"
       ],
       "purpose": "Property interpolation and visual animation",
       "fairwellStatus": "planned",
@@ -164,6 +171,39 @@
       "purpose": "Lighting and atmosphere",
       "fairwellStatus": "planned",
       "officialReference": "https://create.roblox.com/docs/reference/engine/classes/Lighting"
+    },
+    {
+      "name": "RemoteEvent",
+      "kind": "class",
+      "clientContext": [
+        "client and server endpoints; each side has distinct receive/send members"
+      ],
+      "members": [
+        "FireServer",
+        "FireClient",
+        "FireAllClients",
+        "OnServerEvent",
+        "OnClientEvent"
+      ],
+      "purpose": "Asynchronous client-server messaging",
+      "fairwellStatus": "planned",
+      "officialReference": "https://create.roblox.com/docs/reference/engine/classes/RemoteEvent"
+    },
+    {
+      "name": "RemoteFunction",
+      "kind": "class",
+      "clientContext": [
+        "client and server endpoints; each side has distinct invoke/callback members"
+      ],
+      "members": [
+        "InvokeServer",
+        "InvokeClient",
+        "OnServerInvoke",
+        "OnClientInvoke"
+      ],
+      "purpose": "Synchronous client-server request/response messaging",
+      "fairwellStatus": "planned",
+      "officialReference": "https://create.roblox.com/docs/reference/engine/classes/RemoteFunction"
     }
   ],
   "nonstandardExecutorNames": {
