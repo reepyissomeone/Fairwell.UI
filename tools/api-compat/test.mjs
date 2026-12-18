@@ -31,6 +31,14 @@ RunService.PreRender:Connect(function() end)
 assert.equal(runPhases.summary.errors, 1);
 assert.equal(runPhases.diagnostics[0].code, "FWAPI003");
 
+const oldFrameEvents = analyze(`
+local RunService = game:GetService("RunService")
+RunService.RenderStepped:Connect(function() end)
+RunService.Stepped:Connect(function() end)
+`);
+assert.equal(oldFrameEvents.summary.warnings, 2);
+assert.ok(oldFrameEvents.diagnostics.every(d => d.code === "FWAPI008"));
+
 const unsafe = analyze(`
 local env = getgenv()
 local object = Instance.new("Tween")
