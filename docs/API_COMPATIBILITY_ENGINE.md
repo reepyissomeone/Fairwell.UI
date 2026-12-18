@@ -1,6 +1,6 @@
 # Fairwell API Compatibility Engine
 
-**Status:** Database-backed static-analysis implementation (first milestone)  
+**Status:** Database-backed API analysis with bounded Luau type inference and autocomplete  
 **Reviewed:** 2026-12-18  
 **Runtime:** Node.js 18+; zero third-party dependencies
 
@@ -32,7 +32,7 @@ Contexts: `client`, `server`, `plugin`, or `unknown` (default). The process exit
 | FWAPI008 | Warning | Superseded RunService frame event used instead of its current replacement |
 | FWAPI100 | Error | Known nonstandard executor global used as a global identifier |\n| FWAPI101 | Warning | Member not found on a statically inferred Roblox class in the pinned API dump |\n| FWAPI102 | Error / warning | Member is restricted by security, NotScriptable, or Hidden metadata |\n| FWAPI103 | Warning | Member is tagged Deprecated in the pinned API dump |\n| FWAPI104 | Error | `Instance.new()` names an unknown or non-creatable class |
 
-The engine now loads the pinned Full API Dump through `api-database.mjs`. It resolves inherited members across the class hierarchy and checks metadata for security, Hidden, Deprecated, NotScriptable, and class creation restrictions. The analyzer resolves simple service aliases declared with `game:GetService("ServiceName")`, `Instance.new("ClassName")` aliases, explicit RemoteEvent/RemoteFunction type annotations, plus the `workspace` global. The output includes the API snapshot counts and statically detected classes. GUI class aliases created with `Instance.new()` are mapped to the `GuiObject` base class for deprecation checks. It ignores line comments, long-bracket comments, quoted strings, long-bracket strings, and backtick strings so embedded examples and text do not trigger symbol checks.
+The engine now loads the pinned Full API Dump through `api-database.mjs`. It resolves inherited members across the class hierarchy and checks metadata for security, Hidden, Deprecated, NotScriptable, and class creation restrictions. The analyzer resolves simple service aliases declared with `game:GetService("ServiceName")`, `Instance.new("ClassName")` aliases, explicit RemoteEvent/RemoteFunction type annotations, plus the `workspace` global. The output includes the API snapshot counts and statically detected classes. The analyzer also recognizes explicit class annotations (`local item: Frame`) and propagates class types through simple property-return expressions such as `Players.LocalPlayer`. The exported database helpers expose property value types, method return types, parameter metadata, and prefix-filtered class/enum suggestions. `autocomplete.mjs` provides a CLI for editor integrations. GUI class aliases created with `Instance.new()` are mapped to the `GuiObject` base class for deprecation checks. It ignores line comments, long-bracket comments, quoted strings, long-bracket strings, and backtick strings so embedded examples and text do not trigger symbol checks.
 
 ## Output contract
 
@@ -42,14 +42,14 @@ The exported `analyze(source, { context })` function returns a JSON-serializable
 - summary counts for errors, warnings, and informational diagnostics;
 - diagnostics with stable rule code, severity, message, and 1-based line/column.
 
-The CLI supports human-readable output and `--json` for editor/build integrations.
+The analyzer CLI supports human-readable output and `--json` for editor/build integrations. Autocomplete commands:\n\n```sh\nnode tools/api-compat/autocomplete.mjs members Frame an\nnode tools/api-compat/autocomplete.mjs enum UserInputType Mouse\n```
 
 ## Important limitations
 
 - This is a lexical, pattern-based analyzer, not a full Luau parser or type checker.
 - Service alias inference is intentionally narrow. Aliases created through helper functions, reassignment, dynamic service names, table indirection, or complex expressions may not be recognized.
 - Remote serialization checks require a receiver recognized through `Instance.new("RemoteEvent"|"RemoteFunction")` or an explicit local type annotation. It does not infer types through arbitrary Instance paths such as `WaitForChild()` or complex container traversal.
-- Inheritance and member metadata are now resolved for statically typed aliases, but arbitrary Luau type flow is not inferred. Variables assigned through helper functions, `WaitForChild()`, dynamic names, table indirection, reassignment, or complex expressions are not reliably typed.\n- Member existence checks are warnings because a lexical analyzer cannot prove the receiver type in every dynamic Luau program. A warning can be a false positive when a value is a custom table or dynamically typed object.\n- Security checks use the metadata in the pinned Studio dump and are conservative; they are not a substitute for testing in the target Roblox execution context. Capabilities, overload resolution, argument/return type checking, and full client/server replication semantics are not yet implemented.\n- The database is a pinned snapshot, not a live Roblox API feed. Refresh the dump and run the validator when Roblox publishes changes.
+- Inheritance and member metadata are resolved for statically typed aliases. Type inference currently covers explicit class annotations, `Instance.new()`, service aliases, and short property-return chains; it is not a full Luau type checker. Variables assigned through helper functions, `WaitForChild()`, dynamic names, table indirection, reassignment, or complex expressions are not reliably typed.\n- Member existence checks are warnings because a lexical analyzer cannot prove the receiver type in every dynamic Luau program. A warning can be a false positive when a value is a custom table or dynamically typed object.\n- Security checks use the metadata in the pinned Studio dump and are conservative; they are not a substitute for testing in the target Roblox execution context. Capabilities, overload resolution, expression-level argument type checking, and full client/server replication semantics are not yet implemented. Parameter and return type metadata is available to editor tooling.\n- The database is a pinned snapshot, not a live Roblox API feed. Refresh the dump and run the validator when Roblox publishes changes.
 - No diagnostic means only that none of the implemented rules matched. It does not mean Roblox compatibility.
 - The analyzer never executes user code and never attempts executor injection, exploit APIs, or security bypasses.
 
