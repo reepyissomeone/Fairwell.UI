@@ -1,0 +1,28 @@
+name: API Compatibility Engine
+
+on:
+  push:
+    paths:
+      - "tools/api-compat/**"
+      - ".github/workflows/api-compat.yml"
+  pull_request:
+    paths:
+      - "tools/api-compat/**"
+      - ".github/workflows/api-compat.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run compatibility engine regression tests
+        run: node tools/api-compat/test.mjs
