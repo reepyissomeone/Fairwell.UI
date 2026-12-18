@@ -31,6 +31,7 @@ jobs:
       - name: Run compatibility engine regression tests
         run: |
           node tools/api-compat/test.mjs
-          node tools/api-compat/validate-api-dump.mjs\n          node tools/api-compat/query-open-cloud.mjs search universes --limit 1
+          node tools/api-compat/validate-api-dump.mjs
+          node tools/api-compat/query-open-cloud.mjs search universes --limit 1
           node tools/api-compat/query-api.mjs datatype CFrame
           node tools/api-compat/query-api.mjs library task
