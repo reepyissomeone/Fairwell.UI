@@ -108,3 +108,11 @@ document.querySelector("#copy-output").addEventListener("click", async () => {
     setStatus("Copy unavailable", "error");
   }
 });
+
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register(new URL("../sw.js", import.meta.url)).catch(() => {
+      setStatus("Offline install unavailable");
+    });
+  });
+}
