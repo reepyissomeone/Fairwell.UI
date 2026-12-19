@@ -201,6 +201,9 @@ function Instance.new(className, parent)
         _destroyed = false
     }, instanceMetatable)
     rawset(instance, "ClassName", className)
+    if className == "ScreenGui" then
+        instance._props.Enabled = true
+    end
     if className == "GuiObject" or classParents[className] == "GuiObject" or classParents[className] == "GuiButton" then
         instance._props.Visible = true
         instance._props.Active = false
@@ -373,7 +376,7 @@ local encodeJson
 local function encodeInstance(instance)
     local properties = {}
     local propertyNames = {
-        "Name", "Position", "Size", "AnchorPoint", "Visible", "ZIndex",
+        "Name", "Enabled", "Position", "Size", "AnchorPoint", "Visible", "ZIndex",
         "ClipsDescendants", "Text", "TextColor3", "BackgroundColor3",
         "TextSize", "Font", "BackgroundTransparency", "TextTransparency",
         "Image", "ImageColor3", "ImageTransparency", "Rotation",
