@@ -41,6 +41,8 @@ Contexts: `client`, `server`, `plugin`, or `unknown` (default). The process exit
 
 Severity is rule-defined and may be downgraded for some context-sensitive metadata checks. A diagnostic is emitted only when the analyzer has enough evidence for the implemented rule.
 
+The file `tools/api-compat/rules.json` stores the declarative service/member context rules, unsupported-global names, and known-service list used by the analyzer. It is not the complete diagnostic catalog: rules that require token parsing, API metadata, argument inference, or class assignability are implemented in `index.mjs`. Keep this distinction clear when extending the rule set.
+
 ## Type and receiver inference
 
 The analyzer uses token-based patterns and the API database. Current inference includes:
