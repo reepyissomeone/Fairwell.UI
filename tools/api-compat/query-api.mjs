@@ -26,6 +26,7 @@ const usage = () => {
   console.log("  node tools/api-compat/query-api.mjs search <text> [--limit 50]");
   console.log("  node tools/api-compat/query-api.mjs differences [ClassName[.MemberName]] [--limit 50]");
   console.log("  node tools/api-compat/query-api.mjs coverage [--missing|--services] [--limit 50]");
+  console.log("  node tools/api-compat/query-api.mjs members [--class Name] [--security Level] [--tag Tag] [--capability Name] [--thread-safety Level] [--release-state State] [--not-scriptable] [--limit 50]");
 };
 if (!command || command === "--help") { usage(); process.exit(0); }
 
@@ -95,6 +96,45 @@ if (command === "class") {
   const found = getReference(category, name);
   if (!found) { console.error(category + " reference not found:", name); process.exit(1); }
   console.log(found);
+} else if (command === "members") {
+  const valueAfter = flag => {
+    const index = args.indexOf(flag);
+    return index >= 0 ? args[index + 1] : null;
+  };
+  const classFilter = valueAfter("--class")?.toLowerCase();
+  const securityFilter = valueAfter("--security")?.toLowerCase();
+  const tagFilter = valueAfter("--tag")?.toLowerCase();
+  const capabilityFilter = valueAfter("--capability")?.toLowerCase();
+  const threadFilter = valueAfter("--thread-safety")?.toLowerCase();
+  const releaseFilter = valueAfter("--release-state")?.toLowerCase();
+  const limit = Math.max(1, Number(valueAfter("--limit")) || 50);
+  const results = [];
+  for (const cls of dump.Classes) {
+    if (classFilter && !cls.Name.toLowerCase().includes(classFilter)) continue;
+    for (const member of cls.Members ?? []) {
+      const security = member.Security ?? null;
+      const securityText = JSON.stringify(security ?? "").toLowerCase();
+      const tags = member.Tags ?? [];
+      const capabilities = member.Capabilities ?? [];
+      if (securityFilter && !securityText.includes(securityFilter)) continue;
+      if (tagFilter && !tags.some(tag => tag.toLowerCase() === tagFilter)) continue;
+      if (capabilityFilter && !capabilities.some(capability => String(capability).toLowerCase() === capabilityFilter)) continue;
+      if (threadFilter && String(member.ThreadSafety ?? "").toLowerCase() !== threadFilter) continue;
+      if (releaseFilter && String(member.ReleaseState ?? "").toLowerCase() !== releaseFilter) continue;
+      if (args.includes("--not-scriptable") && member.IsScriptable !== false && !tags.includes("NotScriptable")) continue;
+      results.push({
+        class: cls.Name, name: member.Name, memberType: member.MemberType,
+        security, tags, capabilities, writeCapabilities: member.WriteCapabilities ?? [],
+        isScriptable: member.IsScriptable ?? null, releaseState: member.ReleaseState ?? null,
+        replacedWith: member.ReplacedWith ?? null, threadSafety: member.ThreadSafety ?? null,
+        parameters: member.Parameters ?? [], returnType: member.ReturnType ?? null
+      });
+    }
+  }
+  console.log(JSON.stringify({ filters: {
+    class: classFilter, security: securityFilter, tag: tagFilter, capability: capabilityFilter,
+    threadSafety: threadFilter, releaseState: releaseFilter, notScriptable: args.includes("--not-scriptable")
+  }, totalMatches: results.length, results: results.slice(0, limit) }, null, 2));
 } else if (command === "coverage") {
   const documented = new Set(manifest.publicDocumentationNames?.classes ?? []);
   const services = dump.Classes.filter(cls => (cls.Tags ?? []).includes("Service"));
