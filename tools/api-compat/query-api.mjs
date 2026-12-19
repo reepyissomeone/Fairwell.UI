@@ -24,6 +24,7 @@ const usage = () => {
   console.log("  node tools/api-compat/query-api.mjs library <LibraryName>");
   console.log("  node tools/api-compat/query-api.mjs reference <class|enum|datatype|global|library> <Name>");
   console.log("  node tools/api-compat/query-api.mjs search <text> [--limit 50]");
+  console.log("  node tools/api-compat/query-api.mjs differences [ClassName[.MemberName]] [--limit 50]");
 };
 if (!command || command === "--help") { usage(); process.exit(0); }
 
@@ -93,6 +94,23 @@ if (command === "class") {
   const found = getReference(category, name);
   if (!found) { console.error(category + " reference not found:", name); process.exit(1); }
   console.log(found);
+} else if (command === "differences") {
+  const filter = args.find(a => !a.startsWith("--"));
+  const [className, memberName] = (filter ?? "").split(".");
+  const limitIndex = args.indexOf("--limit");
+  const limit = limitIndex >= 0 ? Math.max(1, Number(args[limitIndex + 1]) || 50) : 50;
+  const report = JSON.parse(fs.readFileSync(path.join(dataDir, "roblox-engine-type-differences.json"), "utf8"));
+  const matches = list => list.filter(item =>
+    (!className || item.class === className) && (!memberName || item.member === memberName)
+  );
+  const primary = matches(report.primaryTypeDifferences);
+  const parameters = matches(report.parameterTypeDifferences);
+  console.log(JSON.stringify({
+    filter: filter ?? null,
+    totals: { primaryTypeDifferences: primary.length, parameterTypeDifferences: parameters.length },
+    primaryTypeDifferences: primary.slice(0, limit),
+    parameterTypeDifferences: parameters.slice(0, limit)
+  }, null, 2));
 } else if (command === "search") {
   const term = args.find(a => !a.startsWith("--"));
   if (!term) { usage(); process.exit(2); }
