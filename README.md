@@ -6,6 +6,7 @@ A reusable UI library and Roblox API tooling foundation for Fairwell projects. T
 
 - [Full Roblox API inventory](docs/ROBLOX_API_COVERAGE.md) — dataset scope, source provenance, coverage counts, restrictions, and refresh process.
 - [API reference guide](docs/API_REFERENCE_GUIDE.md) — how the stored Engine, datatype, global, library, and Open Cloud references fit together.
+- [Reference data schema](docs/REFERENCE_DATA_SCHEMA.md) — JSON dataset structures, metadata fields, and consumer requirements.
 - [Client API database](docs/CLIENT_API_DATABASE.md) — client/server/plugin context, security boundaries, and compatibility labels.
 - [Client API research notes](docs/CLIENT_API_RESEARCH.md) — behavior findings and implementation implications.
 - [API compatibility engine](docs/API_COMPATIBILITY_ENGINE.md) — diagnostic rules, inference behavior, CLI, output contract, and limitations.
