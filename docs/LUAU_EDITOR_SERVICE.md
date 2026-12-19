@@ -62,7 +62,7 @@ const result = getHoverInfo(source, cursorOffset, { context: "client" });
 Hover information resolves a statically inferred receiver and returns:
 - receiver and class name;
 - member name, kind, and declaring class;
-- property value type or method return type;
+- property value type or method return type, including the complete available return-type list for multi-value methods;
 - method parameters, optional/default metadata;
 - API tags and access/security metadata.
 
