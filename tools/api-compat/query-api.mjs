@@ -26,7 +26,7 @@ const usage = () => {
   console.log("  node tools/api-compat/query-api.mjs reference <class|enum|datatype|global|library> <Name>");
   console.log("  node tools/api-compat/query-api.mjs search <text> [--limit 50]");
   console.log("  node tools/api-compat/query-api.mjs differences [ClassName[.MemberName]] [--limit 50]");
-  console.log("  node tools/api-compat/query-api.mjs coverage [--missing|--missing-details|--services] [--limit 50]");
+  console.log("  node tools/api-compat/query-api.mjs coverage [--missing|--missing-details|--missing-enums|--missing-enum-details|--services] [--limit 50]");
   console.log("  node tools/api-compat/query-api.mjs members [--class Name] [--class-public true|false|unknown] [--class-user-facing true|false|unknown] [--class-creatable true|false|unknown] [--security Level] [--tag Tag] [--capability Name] [--write-capability Name] [--scriptable true|false|unknown] [--thread-safety Level] [--release-state State] [--not-scriptable] [--multi-return] [--context client|server|plugin|unknown] [--accessible-only] [--limit 50]");
 };
 if (!command || command === "--help") { usage(); process.exit(0); }
@@ -170,6 +170,25 @@ if (command === "class") {
   const services = dump.Classes.filter(cls => (cls.Tags ?? []).includes("Service"));
   const undocumented = dump.Classes.filter(cls => !documented.has(cls.Name));
   const undocumentedEnums = dump.Enums.filter(en => !documentedEnums.has(en.Name));
+  const enumReferences = new Map(undocumentedEnums.map(en => [en.Name, []]));
+  const collectEnumReferences = (value, location) => {
+    if (!value || typeof value !== "object") return;
+    if (value.Category === "Enum" && enumReferences.has(value.Name)) {
+      enumReferences.get(value.Name).push(location);
+    }
+    for (const nested of Object.values(value)) {
+      if (nested && typeof nested === "object") collectEnumReferences(nested, location);
+    }
+  };
+  for (const cls of dump.Classes) {
+    for (const member of cls.Members ?? []) {
+      collectEnumReferences(member.ValueType, `${cls.Name}.${member.Name}`);
+      collectEnumReferences(member.ReturnType, `${cls.Name}.${member.Name} return`);
+      for (const parameter of member.Parameters ?? []) {
+        collectEnumReferences(parameter.Type, `${cls.Name}.${member.Name}(${parameter.Name})`);
+      }
+    }
+  }
   const documentationOnlyEnums = [...documentedEnums].filter(name => !dumpEnumNames.has(name)).sort();
   const allMembers = dump.Classes.flatMap(cls => cls.Members ?? []);
   const memberMetadata = {
@@ -233,6 +252,12 @@ if (command === "class") {
     })).slice(0, limit) : undefined,
     undocumentedServiceNames: args.includes("--services") ? undocumentedServices.map(cls => cls.Name).slice(0, limit) : undefined,
     undocumentedEnumNames: args.includes("--missing-enums") ? undocumentedEnums.map(en => en.Name).slice(0, limit) : undefined,
+    undocumentedEnumDetails: args.includes("--missing-enum-details") ? undocumentedEnums.map(en => ({
+      name: en.Name,
+      items: (en.Items ?? []).map(item => ({ name: item.Name, value: item.Value, tags: item.Tags ?? [] })),
+      referenceCount: enumReferences.get(en.Name)?.length ?? 0,
+      referencedBy: (enumReferences.get(en.Name) ?? []).slice(0, 10)
+    })).slice(0, limit) : undefined,
     documentationOnlyEnumNames: args.includes("--docs-only-enums") ? documentationOnlyEnums.slice(0, limit) : undefined,
     returnedLimit: limit
   };
