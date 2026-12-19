@@ -2,8 +2,8 @@ import { analyze } from "./index.mjs";
 import { hasClass, getMemberType, suggestMembers, getEnum, suggestEnumItems } from "./api-database.mjs";
 
 function maskComments(source) {
-  return source.replace(/--\\[(=*)\\[[\\s\\S]*?\\]\\1\\]/g, match => match.replace(/[^\\r\\n]/g, " "))
-    .replace(/--[^\\r\\n]*/g, match => " ".repeat(match.length));
+  return source.replace(/--\[(=*)\[[\s\S]*?\]\1\]/g, match => match.replace(/[^\r\n]/g, " "))
+    .replace(/--[^\r\n]*/g, match => " ".repeat(match.length));
 }
 
 function inferBindings(source) {
@@ -56,7 +56,8 @@ export function getCompletions(source, cursorOffset = source.length, options = {
   const before = source.slice(0, offset);
   if (isCommentOrString(source, offset)) return { kind: "none", prefix: "", results: [] };
   const limit = Math.max(1, Math.min(100, options.limit ?? 50));
-  const lineBefore = before.slice(before.lastIndexOf("\n") + 1);
+  const maskedBefore = maskComments(before);
+  const lineBefore = maskedBefore.slice(maskedBefore.lastIndexOf("\n") + 1);
 
   const enumMatch = lineBefore.match(/\bEnum\.([A-Za-z_]\w*)\.([A-Za-z_]\w*)?$/);
   if (enumMatch) {
@@ -65,7 +66,7 @@ export function getCompletions(source, cursorOffset = source.length, options = {
     return { kind: "enum", enumName, prefix, results: suggestEnumItems(enumName, prefix, limit) };
   }
 
-  const memberMatch = lineBefore.match(/\b([A-Za-z_]\w*)\s*\.\s*([A-Za-z_]\w*)?$/);
+  const memberMatch = lineBefore.match(/\b([A-Za-z_]\w*)\s*([.:])\s*([A-Za-z_]\w*)?$/);
   if (!memberMatch) return { kind: "none", prefix: "", results: [] };
   const [, receiver, separator, prefix = ""] = memberMatch;
   const bindings = inferBindings(source.slice(0, offset));
