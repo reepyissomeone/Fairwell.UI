@@ -1,6 +1,6 @@
 # Fairwell.UI
 
-A reusable UI library and Roblox API tooling foundation for Fairwell projects. The current repository focuses on a pinned Roblox API knowledge base, Luau editor assistance, and conservative API compatibility analysis. It is not a Roblox executor or a complete Roblox runtime.
+A standalone Luau development client foundation for Fairwell projects: isolated script execution, Roblox API-aware editor tooling, and a Roblox-style UI preview. It does not inject into or modify the official Roblox client.
 
 ## Start here
 
@@ -21,7 +21,7 @@ A reusable UI library and Roblox API tooling foundation for Fairwell projects. T
 - [Studio Engine API sync](tools/api-compat/sync-engine-api.mjs) — merges current visibility, scriptability, capability, and release-state metadata without losing precise typed signatures.
 - [Official Engine reference sync](tools/api-compat/sync-engine-reference.mjs) — bundles every public class, datatype, enum, global, and library reference page from Creator Docs.
 
-## UI runtime foundation
+## Luau execution foundation\n\n- [Client architecture and compatibility boundaries](docs/FAIRWELL_CLIENT_ARCHITECTURE.md)\n- [Worker-isolated Luau runner](runtime/luau/runner.mjs)\n- [Luau runner tests](runtime/luau/runner.test.mjs)\n\nThe first runner executes base Luau in a fresh worker, captures print/warn output, bounds output size, and terminates scripts that exceed the wall-clock limit. Roblox engine globals and services are not implemented yet.\n\n## UI runtime foundation
 
 - [UI runtime geometry and layout](docs/UI_RUNTIME_GEOMETRY.md) — UDim/UDim2/Vector2, GUI tree, clipping, UIPadding, and UIListLayout calculations.
 - [Geometry module](runtime/ui/geometry.mjs)
@@ -43,10 +43,10 @@ The Studio dump and official public Creator Hub reference are different scopes. 
 
 ## Run the tools
 
-Requires Node.js 18 or newer. Run commands from the repository root.
+Requires Node.js 20 or newer. Run commands from the repository root. Install dependencies with `npm install`.
 
 ```sh
-node tools/api-compat/test.mjs
+npm run test:luau\nnode tools/api-compat/test.mjs
 node tools/api-compat/editor-service.test.mjs
 node runtime/ui/geometry.test.mjs
 node runtime/ui/tree.test.mjs
