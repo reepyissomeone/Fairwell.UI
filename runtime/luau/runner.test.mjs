@@ -89,6 +89,25 @@ assert.equal(screenGuiOrder.ok, true, screenGuiOrder.error);
 assert.equal(screenGuiOrder.preview.roots[0].properties.DisplayOrder, 1, JSON.stringify(screenGuiOrder.preview));
 assert.equal(screenGuiOrder.preview.roots[1].properties.DisplayOrder, 10);
 
+
+const gridSnapshot = await runLuau(`
+local gui = Instance.new("ScreenGui")
+gui.Parent = game:GetService("Players").LocalPlayer.PlayerGui
+local panel = Instance.new("Frame")
+panel.Size = UDim2.fromOffset(220, 140)
+panel.Parent = gui
+local grid = Instance.new("UIGridLayout")
+grid.CellSize = UDim2.fromOffset(100, 50)
+grid.CellPadding = UDim2.fromOffset(10, 10)
+grid.Parent = panel
+`);
+assert.equal(gridSnapshot.ok, true, gridSnapshot.error);
+const gridProps = gridSnapshot.preview.roots[0].children[0].children[0].properties;
+assert.equal(gridProps.CellSize.X.Offset, 100);
+assert.equal(gridProps.CellSize.Y.Offset, 50);
+assert.equal(gridProps.CellPadding.X.Offset, 10);
+assert.equal(gridProps.StartCorner.Name, "TopLeft");
+
 const syntax = await runLuau("local =");
 assert.equal(syntax.ok, false);
 assert.match(syntax.error, /syntax|expected|local/i);
