@@ -318,38 +318,35 @@ export function getSignatureHelp(source, cursorOffset = source.length, options =
     if (tokens[i].value === "(") stack.push(i);
     else if (tokens[i].value === ")") stack.pop();
   }
-  let openIndex = -1, receiverIndex = -1, separatorIndex = -1, memberIndex = -1;
+  const bindings = inferVisibleBindings(source, offset);
+  let selected = null;
   for (let s = stack.length - 1; s >= 0; s--) {
-    const candidate = stack[s];
-    const member = tokens[candidate - 1];
-    const separator = tokens[candidate - 2];
-    const receiver = tokens[candidate - 3];
-    if (member?.kind === "identifier" && (separator?.value === "." || separator?.value === ":") &&
-        receiver?.kind === "identifier") {
-      openIndex = candidate;
-      receiverIndex = candidate - 3;
-      separatorIndex = candidate - 2;
-      memberIndex = candidate - 1;
-      break;
-    }
+    const openIndex = stack[s];
+    const memberToken = tokens[openIndex - 1];
+    const separatorToken = tokens[openIndex - 2];
+    const receiverToken = tokens[openIndex - 3];
+    if (memberToken?.kind !== "identifier" ||
+        (separatorToken?.value !== "." && separatorToken?.value !== ":") ||
+        receiverToken?.kind !== "identifier") continue;
+    const receiver = receiverToken.value;
+    const className = bindings.get(receiver)?.type ?? (receiver === "workspace" ? "Workspace" : null);
+    if (!className) continue;
+    const member = resolveMember(className, memberToken.value);
+    if (!member || member.MemberType !== "Function") continue;
+    selected = { openIndex, className, memberName: memberToken.value, separator: separatorToken.value, member };
+    break;
   }
-  if (openIndex < 0) return { kind: "none", signatures: [] };
+  if (!selected) return { kind: "none", signatures: [] };
 
   let activeParameter = 0, depth = 0;
-  for (let i = openIndex + 1; i < tokens.length; i++) {
+  for (let i = selected.openIndex + 1; i < tokens.length; i++) {
     const value = tokens[i].value;
     if (value === "(" || value === "{" || value === "[") depth++;
     else if (value === ")" || value === "}" || value === "]") depth--;
     else if (value === "," && depth === 0) activeParameter++;
   }
 
-  const receiver = tokens[receiverIndex].value;
-  const bindings = inferVisibleBindings(source, offset);
-  const className = bindings.get(receiver)?.type ?? (receiver === "workspace" ? "Workspace" : null);
-  if (!className) return { kind: "none", signatures: [] };
-  const memberName = tokens[memberIndex].value;
-  const member = resolveMember(className, memberName);
-  if (!member || member.MemberType !== "Function") return { kind: "none", signatures: [] };
+  const { className, memberName, separator, member } = selected;
   const access = getMemberAccess(member, options.context ?? "unknown");
   const parameters = (member.Parameters ?? []).map((parameter, index) => ({
     index,
@@ -359,25 +356,21 @@ export function getSignatureHelp(source, cursorOffset = source.length, options =
     defaultValue: parameter.Default ?? null,
     description: parameter.Description ?? null
   }));
+  const signature = {
+    label: `${className}${separator}${memberName}(${parameters.map(parameter => `${parameter.name}: ${parameter.type}${parameter.optional ? "?" : ""}`).join(", ")})`,
+    parameters,
+    returnType: member.ReturnType?.Name ?? member.ReturnType?.Category ?? "unknown",
+    tags: tagsOf(member)
+  };
   return {
     kind: "signature",
     className,
     member: memberName,
-    separator: tokens[separatorIndex].value,
+    separator,
     activeParameter: Math.min(activeParameter, Math.max(0, parameters.length - 1)),
     accessible: access.allowed,
     accessReason: access.reason,
-    signature: {
-      label: `${className}${tokens[separatorIndex].value}${memberName}(${parameters.map(parameter => `${parameter.name}: ${parameter.type}${parameter.optional ? "?" : ""}`).join(", ")})`,
-      parameters,
-      returnType: member.ReturnType?.Name ?? member.ReturnType?.Category ?? "unknown",
-      tags: tagsOf(member)
-    },
-    signatures: [{
-      label: `${className}${tokens[separatorIndex].value}${memberName}(${parameters.map(parameter => `${parameter.name}: ${parameter.type}${parameter.optional ? "?" : ""}`).join(", ")})`,
-      parameters,
-      returnType: member.ReturnType?.Name ?? member.ReturnType?.Category ?? "unknown",
-      tags: tagsOf(member)
-    }]
+    signature,
+    signatures: [signature]
   };
 }
