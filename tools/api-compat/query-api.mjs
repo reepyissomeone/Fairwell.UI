@@ -26,7 +26,7 @@ const usage = () => {
   console.log("  node tools/api-compat/query-api.mjs search <text> [--limit 50]");
   console.log("  node tools/api-compat/query-api.mjs differences [ClassName[.MemberName]] [--limit 50]");
   console.log("  node tools/api-compat/query-api.mjs coverage [--missing|--services] [--limit 50]");
-  console.log("  node tools/api-compat/query-api.mjs members [--class Name] [--security Level] [--tag Tag] [--capability Name] [--thread-safety Level] [--release-state State] [--not-scriptable] [--limit 50]");
+  console.log("  node tools/api-compat/query-api.mjs members [--class Name] [--security Level] [--tag Tag] [--capability Name] [--write-capability Name] [--scriptable true|false|unknown] [--thread-safety Level] [--release-state State] [--not-scriptable] [--limit 50]");
 };
 if (!command || command === "--help") { usage(); process.exit(0); }
 
@@ -105,8 +105,11 @@ if (command === "class") {
   const securityFilter = valueAfter("--security")?.toLowerCase();
   const tagFilter = valueAfter("--tag")?.toLowerCase();
   const capabilityFilter = valueAfter("--capability")?.toLowerCase();
+  const writeCapabilityFilter = valueAfter("--write-capability")?.toLowerCase();
+  const scriptabilityFilter = valueAfter("--scriptable")?.toLowerCase();
   const threadFilter = valueAfter("--thread-safety")?.toLowerCase();
   const releaseFilter = valueAfter("--release-state")?.toLowerCase();
+  if (scriptabilityFilter && !["true", "false", "unknown"].includes(scriptabilityFilter)) { usage(); process.exit(2); }
   const limit = Math.max(1, Number(valueAfter("--limit")) || 50);
   const results = [];
   for (const cls of dump.Classes) {
@@ -116,15 +119,20 @@ if (command === "class") {
       const securityText = JSON.stringify(security ?? "").toLowerCase();
       const tags = member.Tags ?? [];
       const capabilities = member.Capabilities ?? [];
+      const writeCapabilities = member.WriteCapabilities ?? [];
       if (securityFilter && !securityText.includes(securityFilter)) continue;
       if (tagFilter && !tags.some(tag => tag.toLowerCase() === tagFilter)) continue;
       if (capabilityFilter && !capabilities.some(capability => String(capability).toLowerCase() === capabilityFilter)) continue;
+      if (writeCapabilityFilter && !writeCapabilities.some(capability => String(capability).toLowerCase() === writeCapabilityFilter)) continue;
+      if (scriptabilityFilter === "true" && member.IsScriptable !== true) continue;
+      if (scriptabilityFilter === "false" && member.IsScriptable !== false) continue;
+      if (scriptabilityFilter === "unknown" && member.IsScriptable != null) continue;
       if (threadFilter && String(member.ThreadSafety ?? "").toLowerCase() !== threadFilter) continue;
       if (releaseFilter && String(member.ReleaseState ?? "").toLowerCase() !== releaseFilter) continue;
       if (args.includes("--not-scriptable") && member.IsScriptable !== false && !tags.includes("NotScriptable")) continue;
       results.push({
-        class: cls.Name, name: member.Name, memberType: member.MemberType,
-        security, tags, capabilities, writeCapabilities: member.WriteCapabilities ?? [],
+        class: cls.Name, classTags: cls.Tags ?? [], name: member.Name, memberType: member.MemberType,
+        security, tags, capabilities, writeCapabilities,
         isScriptable: member.IsScriptable ?? null, releaseState: member.ReleaseState ?? null,
         replacedWith: member.ReplacedWith ?? null, threadSafety: member.ThreadSafety ?? null,
         parameters: member.Parameters ?? [], returnType: member.ReturnType ?? null
