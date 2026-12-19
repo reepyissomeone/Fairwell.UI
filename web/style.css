@@ -36,3 +36,10 @@
   .output-actions{gap:5px}
   .output-actions button{min-height:40px;padding:7px 9px}
 }
+
+.editor-mobile-tools{display:none}
+@media(max-width:820px){
+  .editor-mobile-tools{display:flex;flex:0 0 44px;align-items:center;gap:6px;padding:4px 8px;background:#0a1429;border-bottom:1px solid #1a2a49}
+  .editor-mobile-tools button{min-width:44px;min-height:36px;padding:5px 10px;border:1px solid #294268;background:#10213d;color:#c1d9f5;font:600 12px "SFMono-Regular",Consolas,monospace}
+  .editor-mobile-tools button:active{background:#17416a}
+}
