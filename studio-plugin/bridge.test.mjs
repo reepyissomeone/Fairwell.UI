@@ -9,7 +9,7 @@ const [plugin, page, client, guide] = await Promise.all([
 ]);
 
 assert.match(plugin, /CreateToolbar\(["']Fairwell["']\)/);
-assert.match(plugin, /CreateDockWidgetPluginGui/);
+assert.match(plugin, /CreateDockWidgetPluginGuiAsync/);
 assert.match(plugin, /StarterPlayerScripts/);
 assert.match(plugin, /Instance\.new\(["']LocalScript["']\)/);
 assert.match(plugin, /ScriptEditorService/);
