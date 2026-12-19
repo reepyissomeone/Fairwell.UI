@@ -2,8 +2,53 @@ import { analyze } from "./index.mjs";
 import { hasClass, getMemberType, suggestMembers, getEnum, suggestEnumItems } from "./api-database.mjs";
 
 function maskComments(source) {
-  return source.replace(/--\[(=*)\[[\s\S]*?\]\1\]/g, match => match.replace(/[^\r\n]/g, " "))
-    .replace(/--[^\r\n]*/g, match => " ".repeat(match.length));
+  const chars = source.split("");
+  const blank = (start, end) => {
+    for (let p = start; p < end; p++) if (chars[p] !== "\n" && chars[p] !== "\r") chars[p] = " ";
+  };
+  const longBracket = at => {
+    if (source[at] !== "[") return null;
+    let p = at + 1;
+    while (source[p] === "=") p++;
+    return source[p] === "[" ? { end: p + 1, close: "]" + source.slice(at + 1, p) + "]" } : null;
+  };
+  let i = 0;
+  while (i < source.length) {
+    const ch = source[i];
+    if (ch === "'" || ch === '"' || ch === "\`") {
+      const quote = ch;
+      i++;
+      while (i < source.length) {
+        if (source[i] === "\\") { i += Math.min(2, source.length - i); continue; }
+        if (source[i++] === quote) break;
+      }
+      continue;
+    }
+    if (ch === "[") {
+      const long = longBracket(i);
+      if (long) {
+        const close = source.indexOf(long.close, long.end);
+        i = close < 0 ? source.length : close + long.close.length;
+        continue;
+      }
+    }
+    if (source.startsWith("--", i)) {
+      const start = i;
+      i += 2;
+      const long = longBracket(i);
+      if (long) {
+        i = long.end;
+        const close = source.indexOf(long.close, i);
+        i = close < 0 ? source.length : close + long.close.length;
+      } else {
+        while (i < source.length && source[i] !== "\n") i++;
+      }
+      blank(start, i);
+      continue;
+    }
+    i++;
+  }
+  return chars.join("");
 }
 
 function inferBindings(source) {
