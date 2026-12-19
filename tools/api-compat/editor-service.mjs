@@ -13,6 +13,7 @@ function maskComments(source) {
     return source[p] === "[" ? { end: p + 1, close: "]" + source.slice(at + 1, p) + "]" } : null;
   };
   let i = 0;
+  let line = 1;
   while (i < source.length) {
     const ch = source[i];
     if (ch === "'" || ch === '"' || ch === "\`") {
@@ -56,7 +57,8 @@ function tokenize(source) {
   let i = 0;
   while (i < source.length) {
     const ch = source[i];
-    if (/\s/.test(ch)) { i++; continue; }
+    if (ch === "\\n") { line++; i++; continue; }
+    if (/\\s/.test(ch)) { i++; continue; }
     if (ch === "'" || ch === '"' || ch === "\`") {
       const quote = ch;
       const start = i++;
@@ -68,22 +70,22 @@ function tokenize(source) {
         } else value += source[i++];
       }
       if (source[i] === quote) i++;
-      tokens.push({ kind: "string", value, start, end: i });
+      tokens.push({ kind: "string", value, start, end: i, line });
       continue;
     }
     if (/[A-Za-z_]/.test(ch)) {
       const start = i++;
       while (i < source.length && /[A-Za-z0-9_]/.test(source[i])) i++;
-      tokens.push({ kind: "identifier", value: source.slice(start, i), start, end: i });
+      tokens.push({ kind: "identifier", value: source.slice(start, i), start, end: i, line });
       continue;
     }
     const pair = source.slice(i, i + 2);
     if (["::", "->", "==", "~=", "<=", ">=", ".."].includes(pair)) {
-      tokens.push({ kind: "symbol", value: pair, start: i, end: i + 2 });
+      tokens.push({ kind: "symbol", value: pair, start: i, end: i + 2, line });
       i += 2;
       continue;
     }
-    tokens.push({ kind: "symbol", value: ch, start: i, end: i + 1 });
+    tokens.push({ kind: "symbol", value: ch, start: i, end: i + 1, line });
     i++;
   }
   return tokens;
@@ -144,7 +146,7 @@ function inferVisibleBindings(source, cursorOffset = source.length) {
     return null;
   };
   const addBinding = (scope, name, type, offset) => {
-    if (type && hasClass(type)) scope.bindings.set(name, { type, offset });
+    scope.bindings.set(name, { type: type && hasClass(type) ? type : null, offset });
   };
 
   for (let i = 0; i < tokens.length; i++) {
@@ -199,7 +201,8 @@ function inferVisibleBindings(source, cursorOffset = source.length) {
       if (tokens[p]?.value === "=") {
         const expression = [];
         p++;
-        while (p < tokens.length && tokens[p].value !== ";" &&
+        const expressionLine = tokens[p]?.line;
+        while (p < tokens.length && tokens[p].value !== ";" && tokens[p].line === expressionLine &&
           !(tokens[p].kind === "identifier" && ["end", "then", "else", "elseif", "until"].includes(tokens[p].value))) {
           expression.push(tokens[p++]);
         }
@@ -227,7 +230,8 @@ function inferVisibleBindings(source, cursorOffset = source.length) {
       if (!targetScope) continue;
       const expression = [];
       let p = i + 2;
-      while (p < tokens.length && tokens[p].value !== ";" &&
+      const expressionLine = tokens[p]?.line;
+      while (p < tokens.length && tokens[p].value !== ";" && tokens[p].line === expressionLine &&
         !(tokens[p].kind === "identifier" && ["end", "then", "else", "elseif", "until"].includes(tokens[p].value))) {
         expression.push(tokens[p++]);
       }
