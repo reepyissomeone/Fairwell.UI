@@ -34,6 +34,9 @@ assert.equal(hiddenLayout[1].visible, false);
 assert.equal(hitTestGuiTree(hiddenLayout, new Vector2(100, 80)), null);
 
 panel.setProperty("Visible", true);
+screen.setProperty("Enabled", false);
+assert.equal(layoutGuiTree(screen, new Vector2(400, 300))[0].visible, false);
+screen.setProperty("Enabled", true);
 panel.setProperty("Size", new UDim2(0, 60, 0, 40));
 const clippedLayout = layoutGuiTree(screen, new Vector2(400, 300));
 assert.equal(clippedLayout[1].clippedOut, false);
@@ -48,6 +51,8 @@ assert.equal(screen.removeChild(replacement), true);
 assert.equal(replacement.parent, null);
 
 assert.throws(() => new GuiNode("Players"), /not a ScreenGui or GuiObject/);
+assert.throws(() => panel.setProperty("BackgroundColor3", "blue"), /Unsupported Frame property/);
+assert.equal(Object.isFrozen(panel.properties), true);
 assert.throws(() => screen.addChild(new GuiNode("ScreenGui")), /cannot be parented/);
 assert.throws(() => panel.addChild(screen), /cycle|ScreenGui/);
 
