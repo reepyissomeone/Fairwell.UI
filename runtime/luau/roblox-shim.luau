@@ -221,7 +221,7 @@ function Instance.new(className, parent)
         instance._props.StartCorner = Enum.StartCorner.TopLeft
         instance._props.SortOrder = Enum.SortOrder.LayoutOrder
         instance._props.CellSize = UDim2.new(0, 100, 0, 100)
-        instance._props.CellPadding = UDim2.new(0, 0, 0, 0)
+        instance._props.CellPadding = UDim2.new(0, 5, 0, 5)
     elseif className == "UIListLayout" then
         instance._props.FillDirection = Enum.FillDirection.Vertical
         instance._props.HorizontalAlignment = Enum.HorizontalAlignment.Left
