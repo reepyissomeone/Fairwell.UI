@@ -1,4 +1,21 @@
-import { LuauState } from "luau-web";
+// luau-web 1.5.1 ships its browser WASM host with a guard that rejects
+// WorkerGlobalScope, even though its WEB host branch only needs fetch and has
+// no DOM dependency. Adapt the worker globals before importing the package so
+// it selects that browser host branch while execution remains worker-isolated.
+const workerGlobal = globalThis;
+if (typeof workerGlobal.window === "undefined") {
+  workerGlobal.window = workerGlobal;
+}
+try {
+  Object.defineProperty(workerGlobal, "WorkerGlobalScope", {
+    configurable: true,
+    value: undefined
+  });
+} catch {
+  throw new Error("Unable to configure the Luau WebAssembly host for worker execution.");
+}
+
+const { LuauState } = await import("luau-web");
 import shimSource from "../runtime/luau/roblox-shim.luau?raw";
 
 self.addEventListener("message", async (event) => {
@@ -40,6 +57,7 @@ self.addEventListener("message", async (event) => {
     const snapshotValues = await snapshotChunk();
     const preview = JSON.parse(snapshotValues[0]);
     self.postMessage({ ok: true, output, values, preview, truncated });
+    state.destroy();
   } catch (error) {
     self.postMessage({
       ok: false, output, values: [], preview: { roots: [] }, truncated,
