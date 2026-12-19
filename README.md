@@ -6,6 +6,9 @@ A reusable UI library and Roblox API tooling foundation for Fairwell projects. T
 
 - [Full Roblox API inventory](docs/ROBLOX_API_COVERAGE.md) — dataset scope, source provenance, coverage counts, restrictions, and refresh process.
 - [Engine type-difference report](data/roblox-engine-type-differences.json) — exact signature-label differences between the typed baseline and current Studio metadata.
+- [Engine API query tool](tools/api-compat/query-api.mjs) — inspect classes, inherited members, enums, official reference pages, and documentation coverage.
+- [Open Cloud query tool](tools/api-compat/query-open-cloud.mjs) — search endpoints, inspect security/scopes/stability, and retrieve full operations or schemas.
+- [Signature audit tool](tools/api-compat/audit-engine-signatures.mjs) — compare pinned type signatures against official Creator Docs pages.
 - [API reference guide](docs/API_REFERENCE_GUIDE.md) — how the stored Engine, datatype, global, library, and Open Cloud references fit together.
 - [Reference data schema](docs/REFERENCE_DATA_SCHEMA.md) — JSON dataset structures, metadata fields, and consumer requirements.
 - [Client API database](docs/CLIENT_API_DATABASE.md) — client/server/plugin context, security boundaries, and compatibility labels.
@@ -32,8 +35,7 @@ A reusable UI library and Roblox API tooling foundation for Fairwell projects. T
 |---|---|---|
 | Studio Full API Dump | `data/roblox-engine-full-api-dump.json` | Classes, members, signatures, enums, security, capabilities, and thread-safety metadata |
 | Engine API manifest | `data/roblox-engine-api-manifest.json` | Name indexes, official reference categories, provenance, and counts |
-| Official Engine datatype references | `data/roblox-datatypes-reference-01.json` through `03.json` | Data type reference pages |
-| Official globals and libraries | `data/roblox-datatypes-globals-libraries-reference-01.json`, `data/roblox-libraries-reference-02.json` | Global and library reference pages |
+| Official Creator Docs reference pages | `data/roblox-engine-reference-*.json` | 51 shards containing all published class, datatype, enum, global, and library reference pages |
 | Open Cloud OpenAPI | `data/roblox-open-cloud-openapi.json` | Published Open Cloud paths, operations, schemas, auth declarations, and scopes |
 | Open Cloud manifest | `data/roblox-open-cloud-api-manifest.json` | Searchable operation index with security, scopes, stability, rate limits, Engine usability, and alternatives |
 
