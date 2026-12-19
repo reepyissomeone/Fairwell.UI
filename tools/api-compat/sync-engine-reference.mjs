@@ -57,7 +57,7 @@ if (contents.size !== allFiles.length) throw new Error(`Fetched ${contents.size}
 
 function normalizeDocType(value) {
   if (typeof value !== "string") return null;
-  return value.trim().replace(/^(Class|Datatype|Enum|Global|Library)\\./, "");
+  return value.trim().replace(/^(Class|Datatype|Enum|Global|Library)\./, "");
 }
 function parseClassReference(yaml, className) {
   const members = new Map();
@@ -69,16 +69,25 @@ function parseClassReference(yaml, className) {
     if (!member?.name) return;
     members.set(member.name, member);
   };
-  for (const line of yaml.split(/\\r?\\n/)) {
-    const sectionMatch = line.match(/^(properties|methods|events|callbacks):\\s*$/);
-    if (sectionMatch) { save(); member = null; section = sectionMatch[1]; list = null; parameter = null; continue; }
+  for (const line of yaml.split(/\r?\n/)) {
+    const sectionMatch = line.match(/^(properties|methods|events|callbacks):\s*$/);
+    if (sectionMatch) {
+      save();
+      member = null;
+      section = sectionMatch[1];
+      list = null;
+      parameter = null;
+      continue;
+    }
     const memberMatch = line.match(/^  - name: (.+)$/);
     if (memberMatch && section) {
       save();
       let name = memberMatch[1].trim().replace(/^['"]|['"]$/g, "");
-      name = name.replace(new RegExp("^" + className.replace(/[.*+?^$()|[\\]\\\\]/g, "\\\\if (contents.size !== allFiles.length) throw new Error(`Fetched ${contents.size} of ${allFiles.length} reference pages.`);") + "[:.]"), "");
+      if (name.startsWith(className + ":")) name = name.slice(className.length + 1);
+      else if (name.startsWith(className + ".")) name = name.slice(className.length + 1);
       member = { name, parameters: [], returns: [] };
-      list = null; parameter = null;
+      list = null;
+      parameter = null;
       continue;
     }
     if (!member) continue;
@@ -86,8 +95,8 @@ function parseClassReference(yaml, className) {
       const propertyType = line.match(/^    type: (.+)$/);
       if (propertyType) member.type = propertyType[1].trim();
     }
-    if (/^    parameters:\\s*$/.test(line)) { list = "parameters"; parameter = null; continue; }
-    if (/^    returns:\\s*$/.test(line)) { list = "returns"; parameter = null; continue; }
+    if (/^    parameters:\s*$/.test(line)) { list = "parameters"; parameter = null; continue; }
+    if (/^    returns:\s*$/.test(line)) { list = "returns"; parameter = null; continue; }
     if (list === "parameters") {
       const parameterName = line.match(/^      - name: (.+)$/);
       if (parameterName) {
@@ -110,7 +119,6 @@ for (const item of grouped.classes) {
   const className = path.basename(item.path, ".yaml");
   classReferenceIndex.set(className, parseClassReference(contents.get(item.path), className));
 }
-
 
 const dataDir = path.join(root, "data");
 const referenceFiles = [];
