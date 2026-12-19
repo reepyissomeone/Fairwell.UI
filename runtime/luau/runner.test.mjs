@@ -231,3 +231,31 @@ await assert.rejects(
   runLuau("return true", { inputCapabilities: { TouchEnabled: "yes" } }),
   TypeError
 );
+
+
+const worldSnapshot = await runLuau(`
+local model = Instance.new("Model")
+model.Name = "Building"
+model.Parent = workspace
+local part = Instance.new("Part")
+part.Name = "Wall"
+part.Size = Vector3.new(8, 5, 1)
+part.Position = Vector3.new(0, 2.5, -4)
+part.Color = Color3.fromRGB(20, 80, 160)
+part.Anchored = true
+part.Parent = model
+local spawn = Instance.new("Part")
+spawn.Name = "Spawn"
+spawn.Parent = workspace
+assert(part:IsA("BasePart"))
+assert(model:FindFirstChild("Wall") == part)
+`);
+assert.equal(worldSnapshot.ok, true, worldSnapshot.error);
+assert.equal(worldSnapshot.world.roots.length, 2);
+assert.equal(worldSnapshot.world.roots[0].className, "Model");
+assert.equal(worldSnapshot.world.roots[0].properties.Name, "Building");
+assert.equal(worldSnapshot.world.roots[0].children[0].properties.Name, "Wall");
+assert.equal(worldSnapshot.world.roots[0].children[0].properties.Size.Z, 1);
+assert.equal(worldSnapshot.world.roots[0].children[0].properties.Anchored, true);
+assert.equal(worldSnapshot.world.roots[1].properties.Name, "Spawn");
+assert.equal(worldSnapshot.world.roots[1].properties.Size.X, 4);
