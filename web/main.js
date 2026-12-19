@@ -198,6 +198,8 @@ runButton.addEventListener("click", () => {
     const count = renderPreview(latestPreview, stage);
     previewCount.textContent = count ? `${count} UI roots` : "No UI yet";
     const worldSnapshot = result.world ?? { roots: [] };
+    worldRenderer?.dispose();
+    worldRenderer = null;
     let partCount = 0;
     try {
       partCount = collectWorldParts(worldSnapshot).length;
@@ -210,7 +212,6 @@ runButton.addEventListener("click", () => {
       worldEmpty.querySelector("span").textContent = error instanceof Error ? error.message : String(error);
     }
     try {
-      worldRenderer?.dispose();
       worldRenderer = renderWorld(worldSnapshot, worldCanvas);
     } catch (error) {
       worldEmpty.hidden = false;
