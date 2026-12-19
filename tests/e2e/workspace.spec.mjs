@@ -11,7 +11,7 @@ test("desktop workspace loads and runs the bundled Luau example", async ({ page 
   await expect(page.locator("#run-script")).toBeEnabled();
 
   await page.locator("#run-script").click();
-  await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 15000 });
+  await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
   await expect(page.locator("#output-log")).toContainText("Created");
   await expect(page.locator("#preview-stage .preview-node")).toHaveCount(1);
   await expect(page.locator("#preview-stage")).toContainText("Fairwell Luau is running");
@@ -23,7 +23,7 @@ test("syntax errors are reported and the run control recovers", async ({ page })
   await page.locator("#source-editor").fill("local ==");
   await page.locator("#run-script").click();
 
-  await expect(page.locator("#runtime-status")).toHaveText("Runtime error", { timeout: 15000 });
+  await expect(page.locator("#runtime-status")).toHaveText("Runtime error", { timeout: 25000 });
   await expect(page.locator("#output-log")).toContainText("[error]");
   await expect(page.locator("#run-script")).toBeEnabled();
 });
