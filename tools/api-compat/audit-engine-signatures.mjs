@@ -7,7 +7,8 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const dataDir = path.join(root, "data");
 const reportPath = path.join(dataDir, "roblox-engine-type-differences.json");
-const manifest = JSON.parse(fs.readFileSync(path.join(dataDir, "roblox-engine-api-manifest.json"), "utf8"));
+const manifestPath = path.join(dataDir, "roblox-engine-api-manifest.json");
+const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 const reportText = fs.readFileSync(reportPath, "utf8");
 const report = JSON.parse(reportText.endsWith("\\n") ? reportText.slice(0, -2) : reportText);
 const referenceByClass = new Map();
@@ -169,5 +170,7 @@ report.referenceAudit = {
   }
 };
 fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + "\n");
+manifest.typeComparison.referenceAudit = report.referenceAudit;
+fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
 console.log("Audited Engine signature differences against " + referenceByClass.size + " official class reference pages.");
 console.log(JSON.stringify(report.referenceAudit, null, 2));
