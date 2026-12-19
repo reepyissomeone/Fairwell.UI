@@ -5,10 +5,10 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "data/roblox-open-cloud-api-manifest.json"), "utf8"));
 const [command, ...args] = process.argv.slice(2);
-const spec = ["operation", "schema"].includes(command)
+const spec = ["operation", "operation-path", "schema"].includes(command)
   ? JSON.parse(fs.readFileSync(path.join(root, "data/roblox-open-cloud-openapi.json"), "utf8"))
   : null;
-const usage = () => console.log("Usage:\n  node tools/api-compat/query-open-cloud.mjs search <text> [--limit 30]\n  node tools/api-compat/query-open-cloud.mjs tag <tag name> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs path <path fragment> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs stability <STABLE|BETA|EXPERIMENTAL> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs scope <permission-scope> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs auth <security-scheme> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs engine-usable <true|false> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs feature <primary-feature> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs operation <operationId>\n  node tools/api-compat/query-open-cloud.mjs schema <schemaName>\n  node tools/api-compat/query-open-cloud.mjs deprecated [--limit 100]");
+const usage = () => console.log("Usage:\n  node tools/api-compat/query-open-cloud.mjs search <text> [--limit 30]\n  node tools/api-compat/query-open-cloud.mjs tag <tag name> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs path <path fragment> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs stability <STABLE|BETA|EXPERIMENTAL> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs scope <permission-scope> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs auth <security-scheme> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs engine-usable <true|false> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs feature <primary-feature> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs operation <operationId>\n  node tools/api-compat/query-open-cloud.mjs operation-path <METHOD> <exact path>\n  node tools/api-compat/query-open-cloud.mjs schema <schemaName>\n  node tools/api-compat/query-open-cloud.mjs deprecated [--limit 100]");
 if (!command || command === "--help") { usage(); process.exit(0); }
 const term = args.find(a => !a.startsWith("--"));
 if (!term && command !== "deprecated") { usage(); process.exit(2); }
@@ -22,6 +22,20 @@ if (command === "operation") {
   const detail = spec.paths[operation.path]?.[operation.method.toLowerCase()];
   if (!detail) { console.error("OpenAPI detail missing for:", operation.operationId); process.exit(1); }
   console.log(JSON.stringify({ metadata: operation, operation: detail }, null, 2));
+} else if (command === "operation-path") {
+  const method = String(args[0] ?? "").toLowerCase();
+  const exactPath = args[1];
+  if (!["get", "post", "put", "patch", "delete"].includes(method) || !exactPath) {
+    console.error("Usage: operation-path <GET|POST|PUT|PATCH|DELETE> <exact path>");
+    process.exit(2);
+  }
+  const metadata = manifest.operations.find(item => item.method.toLowerCase() === method && item.path === exactPath);
+  const detail = spec.paths[exactPath]?.[method];
+  if (!metadata || !detail) {
+    console.error("Operation not found:", method.toUpperCase(), exactPath);
+    process.exit(1);
+  }
+  console.log(JSON.stringify({ metadata, operation: detail }, null, 2));
 } else if (command === "schema") {
   const schemaName = Object.keys(spec.components.schemas).find(name => name.toLowerCase() === q);
   if (!schemaName) { console.error("Schema not found:", term); process.exit(1); }
