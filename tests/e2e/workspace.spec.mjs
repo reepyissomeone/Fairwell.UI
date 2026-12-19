@@ -336,10 +336,33 @@ test("mobile install metadata and service worker support a standalone app shell"
   await page.waitForFunction(async () => {
     const registration = await navigator.serviceWorker.getRegistration();
     return Boolean(registration?.active);
-  }, { timeout: 10000 });
+  }, null, { timeout: 10000 });
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 10000 });
   const worker = await page.evaluate(async () => {
     const registration = await navigator.serviceWorker.getRegistration();
     return registration?.active?.scriptURL ?? "";
   });
   expect(worker).toContain("/sw.js");
+
+  await page.context().setOffline(true);
+  await page.goto("/");
+  await expect(page).toHaveTitle(/Fairwell Luau Studio/);
+  await page.context().setOffline(false);
+});
+
+
+test("mobile workspace tabs respond to touch input", async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true
+  });
+  const page = await context.newPage();
+  await page.goto("/");
+  await page.locator('[data-workspace-panel="preview"]').tap();
+  await expect(page.locator("#preview-panel")).toBeVisible();
+  await page.locator('[data-workspace-panel="output"]').tap();
+  await expect(page.locator("#output-panel")).toBeVisible();
+  await context.close();
 });
