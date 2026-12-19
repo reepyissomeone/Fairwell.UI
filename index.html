@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d22">
+  <title>Fairwell Luau Studio</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">F</div>
+      <div class="brand-copy"><strong>Fairwell</strong><span>Luau Studio</span></div>
+      <div class="topbar-spacer"></div>
+      <span id="runtime-status" class="status-pill">Runtime ready</span>
+      <button id="load-example" class="quiet-button">Load example</button>
+      <button id="run-script" class="run-button">▶ Run</button>
+    </header>
+    <main class="workspace">
+      <section class="editor-pane panel">
+        <div class="panel-heading"><div><span class="eyebrow">EDITOR</span><h1>Script</h1></div><span class="file-label">main.luau</span></div>
+        <textarea id="source-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Luau script editor"></textarea>
+        <div class="editor-footer"><span>Luau · isolated preview runtime</span><span id="source-count">0 chars</span></div>
+      </section>
+      <section class="preview-pane panel">
+        <div class="panel-heading"><div><span class="eyebrow">LIVE OUTPUT</span><h2>UI Preview</h2></div><span id="preview-count" class="file-label">No UI yet</span></div>
+        <div class="preview-frame"><div id="preview-stage" class="preview-stage"><div class="preview-empty"><div class="empty-icon">▧</div><strong>Waiting for a ScreenGui</strong><span>Run a script that creates GUI instances under LocalPlayer.PlayerGui.</span></div></div></div>
+        <div class="preview-footer"><span>Viewport simulation</span><span>Not connected to a live Roblox session</span></div>
+      </section>
+      <section class="output-pane panel">
+        <div class="panel-heading compact"><div><span class="eyebrow">CONSOLE</span><h2>Output</h2></div><div class="output-actions"><button id="copy-output" class="quiet-button">Copy</button><button id="clear-output" class="quiet-button">Clear</button></div></div>
+        <pre id="output-log" aria-live="polite">Fairwell Luau runtime initialized.
+Scripts run in a fresh worker. No Roblox client connection is used.</pre>
+      </section>
+    </main>
+    <footer class="app-footer"><span>Fairwell.UI · Local execution</span><span>Roblox API metadata ≠ implemented runtime support</span></footer>
+  </div>
+  <script type="module" src="/web/main.js"></script>
+</body>
+</html>
