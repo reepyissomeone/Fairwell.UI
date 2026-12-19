@@ -59,28 +59,38 @@ export function resolveMember(className, memberName) {
 export function getMemberAccess(member, context = "unknown") {
   const tags = tagsOf(member);
   const security = securityOf(member);
+  const metadata = {
+    isPublic: member?.IsPublic ?? null,
+    isUserFacing: member?.IsUserFacing ?? null,
+    isScriptable: member?.IsScriptable ?? null,
+    capabilities: member?.Capabilities ?? [],
+    writeCapabilities: member?.WriteCapabilities ?? [],
+    releaseState: member?.ReleaseState ?? null,
+    replacedWith: member?.ReplacedWith ?? null,
+    deprecated: member?.Deprecated === true || tags.includes("Deprecated")
+  };
   const restricted = [security.read, security.write].filter(value =>
     /RobloxSecurity|RobloxScriptSecurity|LocalUserSecurity|NotAccessibleSecurity/.test(value)
   );
   const pluginOnly = [security.read, security.write].some(value => /PluginSecurity/.test(value));
-  if (tags.includes("NotScriptable") || tags.includes("NotAccessible")) {
-    return { allowed: false, reason: "Member is marked NotScriptable or NotAccessible.", security, tags };
+  if (member?.IsScriptable === false || tags.includes("NotScriptable") || tags.includes("NotAccessible")) {
+    return { allowed: false, reason: "Member is marked non-scriptable or inaccessible by the Studio API metadata.", security, tags, ...metadata };
   }
   if (restricted.length) {
-    return { allowed: false, reason: `Member requires restricted engine security (${[...new Set(restricted)].join(", ")}).`, security, tags };
+    return { allowed: false, reason: "Member requires restricted engine security (" + [...new Set(restricted)].join(", ") + ").", security, tags, ...metadata };
   }
   if (pluginOnly && context !== "plugin") {
-    return { allowed: false, reason: "Member requires Studio plugin security.", security, tags };
+    return { allowed: false, reason: "Member requires Studio plugin security.", security, tags, ...metadata };
   }
-  return { allowed: true, reason: null, security, tags };
+  return { allowed: true, reason: null, security, tags, ...metadata };
 }
 
 export function getClassAccess(className, context = "unknown") {
   const cls = classes.get(className);
   if (!cls) return { exists: false, allowed: false, reason: "Class is absent from the stored Studio API dump.", tags: [] };
   const tags = tagsOf(cls);
-  if (tags.includes("NotCreatable")) {
-    return { exists: true, allowed: false, reason: "Class is tagged NotCreatable.", tags };
+  if (cls.IsScriptCreatable === false || tags.includes("NotCreatable")) {
+    return { exists: true, allowed: false, reason: "Class is not script-creatable according to the Studio API metadata.", tags, isPublic: cls.IsPublic ?? null, isUserFacing: cls.IsUserFacing ?? null, capabilities: cls.Capabilities ?? [] };
   }
   if (tags.includes("Service") && context === "unknown") {
     return { exists: true, allowed: true, reason: null, tags };
@@ -117,7 +127,15 @@ export function suggestMembers(className, prefix = "", options = {}) {
       returnType: member.ReturnType ?? null,
       parameters: member.Parameters ?? [],
       tags: tagsOf(member),
-      security: securityOf(member)
+      security: securityOf(member),
+      isPublic: member.IsPublic ?? null,
+      isUserFacing: member.IsUserFacing ?? null,
+      isScriptable: member.IsScriptable ?? null,
+      capabilities: member.Capabilities ?? [],
+      writeCapabilities: member.WriteCapabilities ?? [],
+      releaseState: member.ReleaseState ?? null,
+      replacedWith: member.ReplacedWith ?? null,
+      deprecated: member.Deprecated === true
     }));
 }
 
