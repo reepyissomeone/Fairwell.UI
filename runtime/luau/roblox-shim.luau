@@ -211,6 +211,18 @@ function Instance.new(className, parent)
     if className == "TextLabel" or className == "TextButton" or className == "TextBox" then
         instance._props.Text = ""
     end
+    if className == "UIListLayout" then
+        instance._props.FillDirection = Enum.FillDirection.Vertical
+        instance._props.HorizontalAlignment = Enum.HorizontalAlignment.Left
+        instance._props.VerticalAlignment = Enum.VerticalAlignment.Top
+        instance._props.SortOrder = Enum.SortOrder.LayoutOrder
+        instance._props.Padding = UDim.new(0, 0)
+    elseif className == "UIPadding" then
+        instance._props.PaddingLeft = UDim.new(0, 0)
+        instance._props.PaddingRight = UDim.new(0, 0)
+        instance._props.PaddingTop = UDim.new(0, 0)
+        instance._props.PaddingBottom = UDim.new(0, 0)
+    end
     if parent then instance.Parent = parent end
     return instance
 end
@@ -265,7 +277,9 @@ local enumDefinitions = {
     EasingDirection = { "In", "Out", "InOut" },
     ZIndexBehavior = { "Global", "Sibling" },
     FillDirection = { "Horizontal", "Vertical" },
-    SortOrder = { "Name", "LayoutOrder" },\n    HorizontalAlignment = { "Left", "Center", "Right" },\n    VerticalAlignment = { "Top", "Center", "Bottom" }
+    SortOrder = { "Name", "LayoutOrder" },
+    HorizontalAlignment = { "Left", "Center", "Right" },
+    VerticalAlignment = { "Top", "Center", "Bottom" }
 }
 for enumName, itemNames in pairs(enumDefinitions) do
     local enumType = { Name = enumName }
