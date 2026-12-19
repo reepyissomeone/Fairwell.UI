@@ -53,8 +53,8 @@
 }
 
 .editor-body{display:flex;flex:1;min-height:0;overflow:hidden;background:#080f20}
-.editor-body textarea{width:0;min-width:0;flex:1}
-.line-numbers{flex:0 0 42px;box-sizing:border-box;margin:0;padding:18px 8px 18px 0;overflow:hidden;border-right:1px solid #1a2a49;background:#080f20;color:#405575;text-align:right;font:13px/1.65 "SFMono-Regular",Consolas,"Liberation Mono",monospace;white-space:pre;user-select:none}
+.editor-body textarea{width:0;min-width:0;min-height:0;flex:1;line-height:1.65}
+.line-numbers{flex:0 0 42px;min-height:0;height:100%;box-sizing:border-box;margin:0;padding:18px 8px 18px 0;overflow:hidden;border-right:1px solid #1a2a49;background:#080f20;color:#405575;text-align:right;font:13px/1.65 "SFMono-Regular",Consolas,"Liberation Mono",monospace;white-space:pre;user-select:none}
 @media(max-width:900px), (max-height:520px) and (max-width:1024px){
   .line-numbers{padding-top:14px;font-size:14px;line-height:1.65}
 }
