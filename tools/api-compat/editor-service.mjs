@@ -3,9 +3,9 @@ import { hasClass, getMemberType, suggestMembers, getEnum, suggestEnumItems } fr
 
 function inferBindings(source) {
   const bindings = new Map();
-  const servicePattern = /(?:local|\b)([A-Za-z_]\w*)\s*=\s*game\s*:\s*GetService\s*\(\s*["']([A-Za-z_]\w*)["']\s*\)/g;
-  const instancePattern = /(?:local|\b)([A-Za-z_]\w*)\s*=\s*Instance\s*\.\s*new\s*\(\s*["']([A-Za-z_]\w*)["']/g;
-  const annotationPattern = /(?:local|\b)([A-Za-z_]\w*)\s*:\s*([A-Za-z_]\w*)/g;
+  const servicePattern = /(?:\blocal\s+)?([A-Za-z_]\w*)\s*=\s*game\s*:\s*GetService\s*\(\s*["']([A-Za-z_]\w*)["']\s*\)/g;
+  const instancePattern = /(?:\blocal\s+)?([A-Za-z_]\w*)\s*=\s*Instance\s*\.\s*new\s*\(\s*["']([A-Za-z_]\w*)["']/g;
+  const annotationPattern = /(?:\blocal\s+)?([A-Za-z_]\w*)\s*:\s*([A-Za-z_]\w*)/g;
   for (const [pattern, group] of [[servicePattern, 2], [instancePattern, 2], [annotationPattern, 2]]) {
     for (const match of source.matchAll(pattern)) {
       const name = match[1], type = match[group];
