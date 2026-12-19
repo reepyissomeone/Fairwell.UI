@@ -19,7 +19,7 @@ This file is the source of truth for what the Fairwell preview runtime actually 
 | RunService | Event signal objects exist but do not tick automatically |
 | UserInputService | Static desktop defaults (mouse and keyboard enabled, touch disabled) |
 | TweenService | Create returns a preview tween; Play applies target properties immediately and fires Completed |
-| UI preview | Enabled ScreenGui roots under LocalPlayer.PlayerGui sorted by DisplayOrder; basic Frame, TextLabel, TextButton, TextBox, ImageLabel, ImageButton layout and styling; fixed-cell UIGridLayout, non-wrapping UIListLayout with UIPadding; UIAspectRatioConstraint sizing; UICorner rounded corners and UIStroke outlines |
+| UI preview | Enabled ScreenGui roots under LocalPlayer.PlayerGui sorted by DisplayOrder; basic Frame, TextLabel, TextButton, TextBox, ImageLabel, ImageButton layout and styling; TextWrapped and TextXAlignment/TextYAlignment; fixed-cell UIGridLayout, non-wrapping UIListLayout with UIPadding; UIAspectRatioConstraint sizing; UICorner rounded corners and UIStroke outlines |
 
 ## Instance classes in the preview shim
 
@@ -35,7 +35,7 @@ Recognized does not mean fully simulated. Some classes exist only for inheritanc
 - The task scheduler, yielding, coroutines tied to engine frames, and asynchronous WaitForChild behavior.
 - Full CFrame math, vector arithmetic, full Enum catalogue, or all Roblox datatypes.
 - Actual Tween interpolation, easing, repeats, cancellation semantics, or timing.
-- Full GUI layout semantics: UIListLayout is a limited non-wrapping approximation; UIPadding is applied only with that layout. UIGridLayout is a fixed-cell approximation without flexible sizing or automatic content sizing; UIAspectRatioConstraint uses basic proportional fitting; several other UI components are not rendered. UICorner and UIStroke are basic CSS approximations, not pixel-identical Roblox rendering.
+- Full GUI layout semantics: UIListLayout is a limited non-wrapping approximation; UIPadding is applied only with that layout. UIGridLayout is a fixed-cell approximation without flexible sizing or automatic content sizing; UIAspectRatioConstraint uses basic proportional fitting; several other UI components are not rendered. UICorner and UIStroke are basic CSS approximations, not pixel-identical Roblox rendering. Text wrapping and alignment map to CSS flex/text layout and do not reproduce Roblox font metrics; TextScaled, rich-text markup, grapheme clipping, and full text measurement remain unsupported.
 - Asset loading, image/audio playback, text measurement, rich text, and full clipping/ZIndex parity.
 - Any member marked hidden, non-scriptable, security-restricted, deprecated, or unavailable in the selected Roblox context unless separately and explicitly implemented.
 
