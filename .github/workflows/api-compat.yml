@@ -6,6 +6,8 @@ on:
       - "tools/api-compat/**"
       - "runtime/**"
       - "web/**"
+      - "tests/e2e/**"
+      - "playwright.config.mjs"
       - "index.html"
       - "vite.config.mjs"
       - "data/roblox-*.json"
@@ -30,7 +32,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
