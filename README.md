@@ -67,7 +67,7 @@ The Studio dump and official public Creator Hub reference are different scopes. 
 
 The browser client now has the first world-simulation layer alongside the existing GUI preview. Luau scripts can create Parts and Models under Workspace; completed runs return a separate bounded world snapshot and the World preview renders Part boxes in a WebGL scene. Drag the scene to orbit and use the wheel or a touch gesture to zoom. The UI tab keeps the existing ScreenGui preview separate from the 3D world.
 
-The current world renderer supports Part and MeshPart boxes, basic size, position, orientation, color, and transparency. Model is currently a hierarchy container. This is a rendering and object-model foundation, not yet a complete Roblox physics engine: collision response, gravity, Humanoid movement, animation, networking, replication, and automatic RunService stepping remain unsupported. The compatibility status document remains the source of truth for implemented behavior.
+The current world renderer supports Part and MeshPart boxes, basic size, position, orientation, color, and transparency. Unanchored Parts receive a local gravity simulation and can land on the ground plane or anchored axis-aligned Parts. This is a deliberately simplified physics approximation: dynamic-vs-dynamic collisions, rotated collision shapes, friction, elasticity, constraints, forces, Humanoid movement, animation, networking, replication, and automatic RunService stepping remain unsupported. The compatibility status document remains the source of truth for implemented behavior.
 
 ## Run the tools
 
