@@ -19,7 +19,7 @@ This file is the source of truth for what the Fairwell preview runtime actually 
 | RunService | Event signal objects exist but do not tick automatically |
 | UserInputService | Static desktop defaults (mouse and keyboard enabled, touch disabled) |
 | TweenService | Create returns a preview tween; Play applies target properties immediately and fires Completed |
-| UI preview | ScreenGui roots under LocalPlayer.PlayerGui; basic Frame, TextLabel, TextButton, TextBox, ImageLabel, ImageButton layout and styling |
+| UI preview | ScreenGui roots under LocalPlayer.PlayerGui; basic Frame, TextLabel, TextButton, TextBox, ImageLabel, ImageButton layout and styling; non-wrapping UIListLayout with UIPadding |
 
 ## Instance classes in the preview shim
 
@@ -35,7 +35,7 @@ Recognized does not mean fully simulated. Some classes exist only for inheritanc
 - The task scheduler, yielding, coroutines tied to engine frames, and asynchronous WaitForChild behavior.
 - Full CFrame math, vector arithmetic, full Enum catalogue, or all Roblox datatypes.
 - Actual Tween interpolation, easing, repeats, cancellation semantics, or timing.
-- Full GUI layout semantics: UIListLayout/UIGridLayout/UIPadding/UICorner/UIStroke are not yet rendered as Roblox would render them.
+- Full GUI layout semantics: UIListLayout is a limited non-wrapping approximation; UIPadding is applied only with that layout. UIGridLayout, UICorner, UIStroke, and several other UI components are not rendered.
 - Asset loading, image/audio playback, text measurement, rich text, and full clipping/ZIndex parity.
 - Any member marked hidden, non-scriptable, security-restricted, deprecated, or unavailable in the selected Roblox context unless separately and explicitly implemented.
 
