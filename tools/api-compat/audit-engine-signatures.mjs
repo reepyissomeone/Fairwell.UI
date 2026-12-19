@@ -63,15 +63,15 @@ function documentedReturnType(yaml, className, memberName) {
 function documentedParameterType(yaml, className, memberName, parameterName) {
   const item = findItem(yaml, "methods", className + ":" + memberName);
   if (!item) return null;
-  const match = /^    parameters:\s*\n([\s\S]*?)(?=^    [a-z_]+:|\s*$)/m.exec(item);
-  const parameters = match?.[1] ?? "";
-  const entries = [...parameters.matchAll(/^      - name: (.+)$/gm)];
-  for (let i = 0; i < entries.length; i++) {
-    const name = entries[i][1].trim().replace(/^["']|["']$/g, "");
-    if (name !== parameterName) continue;
-    const start = entries[i].index;
-    const end = entries[i + 1]?.index ?? parameters.length;
-    return firstType(parameters.slice(start, end), /^        type:\s*(.+)$/m);
+  const lines = item.split(/\\r?\\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const entry = /^      - name: (.+)$/.exec(lines[i]);
+    if (!entry || entry[1].trim().replace(/^["']|["']$/g, "") !== parameterName) continue;
+    for (let j = i + 1; j < lines.length; j++) {
+      if (/^      - name: /.test(lines[j]) || /^    [a-z_]+:/.test(lines[j])) break;
+      const type = /^        type:\\s*(.+)$/.exec(lines[j]);
+      if (type) return type[1].trim().replace(/^["']|["']$/g, "");
+    }
   }
   return null;
 }
