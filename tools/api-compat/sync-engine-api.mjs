@@ -27,10 +27,8 @@ if (!Array.isArray(source.classes) || !Array.isArray(source.enums)) {
 
 const classNames = new Set(source.classes.map(item => item.name));
 const enumNames = new Set(source.enums.map(item => item.name));
-const primitives = new Set([
-  "bool", "buffer", "double", "float", "int", "int64", "null", "string",
-  "BinaryString", "ProtectedString", "SharedString", "ContentId", "Variant"
-]);
+const primitives = new Set(["bool", "buffer", "double", "float", "int", "int64", "null", "string"]);
+const groups = new Set(["Array", "Dictionary", "Map", "Tuple", "Variant"]);
 const normalizeSecurity = value => ({
   None: "None",
   Plugin: "PluginSecurity",
@@ -46,6 +44,7 @@ function normalizeType(raw) {
   const baseName = name.endsWith("?") ? name.slice(0, -1) : name;
   const category = raw.isEnum || enumNames.has(baseName) ? "Enum"
     : classNames.has(baseName) ? "Class"
+    : groups.has(baseName) ? "Group"
     : primitives.has(baseName) ? "Primitive"
     : "DataType";
   return {
