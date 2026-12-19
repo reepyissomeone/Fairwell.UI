@@ -59,6 +59,11 @@ function setStatus(text, kind = "") {
 runButton.addEventListener("click", () => {
   if (runButton.disabled) return;
   const source = editor.value;
+  if (new TextEncoder().encode(source).length > 1_000_000) {
+    setStatus("Script is over 1 MB", "error");
+    output.textContent = "This preview client accepts scripts up to 1 MB per run.";
+    return;
+  }
   runButton.disabled = true;
   setStatus("Running…", "busy");
   output.textContent = "Starting isolated Luau worker…";
@@ -106,7 +111,12 @@ document.querySelector("#open-file").addEventListener("click", () => fileInput.c
 fileInput.addEventListener("change", async () => {
   const file = fileInput.files?.[0];
   if (!file) return;
+  if (file.size > 1_000_000) {
+    setStatus("File is over 1 MB", "error");
+    return;
+  }
   editor.value = await file.text();
+  fileInput.value = "";
   currentFilename = file.name.endsWith(".luau") || file.name.endsWith(".lua") ? file.name : `${file.name}.luau`;
   filenameLabel.textContent = currentFilename;
   updateCount();
