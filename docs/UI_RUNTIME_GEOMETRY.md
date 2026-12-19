@@ -66,6 +66,7 @@ The `runtime/ui/tree.mjs` module exports `GuiNode`, `layoutGuiTree`, and `hitTes
 
 - `GuiNode` accepts a known Roblox `ScreenGui` or a class inheriting from `GuiObject`. It uses the stored Studio API class hierarchy to reject unrelated classes.
 - Nodes own children and have one parent. Reparenting detaches the old parent; cycles and nested ScreenGui nodes are rejected.
+- The initial property subset is validated and immutable from outside the node. ScreenGui exposes `Enabled`; GuiObject nodes expose `Position`, `Size`, `AnchorPoint`, `Visible`, `ZIndex`, and `ClipsDescendants`. Other properties are rejected until implemented.
 - `destroy()` recursively destroys descendants and detaches the node. Operations on destroyed nodes fail.
 - `layoutGuiTree(screenGui, viewportSize)` resolves descendants in preorder using the geometry primitives. It propagates visibility and ancestor clipping, and reports each node's absolute geometry, depth, and ZIndex value.
 - `ClipsDescendants` clips descendants to the node's visible intersection; a node itself remains clipped by its ancestors.
