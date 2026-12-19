@@ -12,6 +12,7 @@ test("desktop workspace loads and runs the bundled Luau example", async ({ page 
 
   await page.locator("#run-script").click();
   await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
+  await page.locator("#ui-mode-tab").click();
   await expect(page.locator("#output-log")).toContainText("Created");
   await expect(page.locator("#preview-stage .preview-node")).toHaveCount(3);
   await expect(page.locator("#preview-stage")).toContainText("Fairwell Luau is running");
@@ -42,6 +43,7 @@ frame.Parent = gui
   await page.locator("#run-script").click();
 
   await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
+  await page.locator("#ui-mode-tab").click();
   await expect(page.locator("#preview-stage .preview-node")).toHaveCount(0);
   await expect(page.locator("#preview-stage")).toContainText("No supported GUI objects");
 });
@@ -67,6 +69,7 @@ stroke.Parent = panel
 `);
   await page.locator("#run-script").click();
   await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
+  await page.locator("#ui-mode-tab").click();
   const panel = page.locator('#preview-stage .preview-node[data-class-name="Frame"]');
   await expect(panel).toHaveCount(1);
   await expect(panel).toHaveCSS("border-radius", "12px");
@@ -93,6 +96,7 @@ lowLabel.Parent = low
 `);
   await page.locator("#run-script").click();
   await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
+  await page.locator("#ui-mode-tab").click();
   const labels = page.locator("#preview-stage .preview-node");
   await expect(labels).toHaveCount(2);
   await expect(labels.nth(0)).toContainText("Lower layer");
@@ -122,6 +126,7 @@ end
 `);
   await page.locator("#run-script").click();
   await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
+  await page.locator("#ui-mode-tab").click();
   const items = page.locator('#preview-stage .preview-node[data-class-name="Frame"] .preview-node');
   await expect(items).toHaveCount(3);
   await expect(items.nth(0)).toHaveCSS("width", "100px");
@@ -158,6 +163,7 @@ scaleConstraint.Parent = scaled
 `);
   await page.locator("#run-script").click();
   await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
+  await page.locator("#ui-mode-tab").click();
   const frames = page.locator('#preview-stage .preview-node[data-class-name="Frame"]');
   await expect(frames).toHaveCount(3);
   await expect(frames.nth(0)).toHaveCSS("width", "200px");
@@ -184,6 +190,7 @@ label.Parent = gui
 `);
   await page.locator("#run-script").click();
   await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
+  await page.locator("#ui-mode-tab").click();
   const label = page.locator('#preview-stage .preview-node[data-class-name="TextLabel"]');
   await expect(label).toHaveCount(1);
   await expect(label).toHaveCSS("white-space", "pre-wrap");
@@ -212,6 +219,7 @@ item.Parent = scroll
 `);
   await page.locator("#run-script").click();
   await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
+  await page.locator("#ui-mode-tab").click();
   const scroll = page.locator('#preview-stage .preview-node[data-class-name="ScrollingFrame"]');
   await expect(scroll).toHaveCount(1);
   await expect(scroll).toHaveCSS("overflow-y", "auto");
@@ -252,6 +260,7 @@ minimumConstraint.Parent = minimum
 `);
   await page.locator("#run-script").click();
   await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
+  await page.locator("#ui-mode-tab").click();
   const frames = page.locator('#preview-stage .preview-node[data-class-name="Frame"]');
   await expect(frames).toHaveCount(2);
   await expect(frames.nth(0)).toHaveCSS("width", "240px");
@@ -283,6 +292,7 @@ test("mobile workspace switches between full-height Code, Preview, and Output pa
   await page.locator("#run-script").click();
   await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
   await previewTab.click();
+  await page.locator("#ui-mode-tab").click();
   await expect(previewTab).toHaveAttribute("aria-selected", "true");
   await expect(previewPanel).toBeVisible();
   await expect(editorPanel).toBeHidden();
@@ -471,4 +481,20 @@ test("Luau editor outdents block closers and supports Shift+Tab", async ({ page 
   await editor.evaluate(element => element.setSelectionRange(element.value.length, element.value.length));
   await editor.press("Shift+Tab");
   await expect(editor).toHaveValue("print('inside')");
+});
+
+
+test("starter example creates a 3D world snapshot and keeps the GUI preview separate", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  await page.locator("#run-script").click();
+  await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
+  await expect(page.locator("#world-count")).toHaveText("3 world parts");
+  await expect(page.locator("#world-stage")).toBeVisible();
+  await expect(page.locator("#world-canvas")).toBeVisible();
+  await page.locator("#ui-mode-tab").click();
+  await expect(page.locator("#preview-stage")).toBeVisible();
+  await expect(page.locator("#preview-stage")).toContainText("Fairwell Luau is running");
+  await page.locator("#world-mode-tab").click();
+  await expect(page.locator("#world-stage")).toBeVisible();
 });
