@@ -1,22 +1,31 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-12-19",
-  "description": "Roblox Engine API catalog using the current Studio API-Dump-2 snapshot plus the separately pinned official Creator Hub reference index.",
+  "description": "Roblox Engine API catalog combining precise typed signatures from the pinned Full-API-Dump with current scriptability, visibility, capabilities, replication, and release-state metadata from API-Dump-2.",
   "sources": {
     "fullApiDump": {
-      "url": "https://raw.githubusercontent.com/MaximumADHD/Roblox-Client-Tracker/roblox/API-Dump-2.json",
+      "url": "https://raw.githubusercontent.com/MaximumADHD/Roblox-Client-Tracker/ddcf74d555ced9240abd534f421ea8d9449a86e2/Full-API-Dump.json",
       "repository": "MaximumADHD/Roblox-Client-Tracker",
-      "commit": "b044d34a6e6a5e39fc524ae7ced86f0786fc6311",
-      "commitDate": "2026-12-18T18:11:52Z",
-      "build": "0.751.0.7511598",
-      "path": "API-Dump-2.json",
-      "note": "Third-party automated mirror of Roblox Studio's API-Dump-2 output; not a Roblox-operated repository. This source adds explicit public, user-facing, scriptable, replication, serialization, capability, and release-state metadata."
+      "commit": "ddcf74d555ced9240abd534f421ea8d9449a86e2",
+      "commitDate": "2026-12-14T22:05:49Z",
+      "build": "0.751.0.7511587",
+      "path": "Full-API-Dump.json",
+      "note": "Third-party automated mirror of the Roblox Studio Full-API-Dump output; not a Roblox-operated repository. Retained as the precise signature/type baseline."
     },
     "officialCreatorDocs": {
       "repository": "Roblox/creator-docs",
       "commit": "e41b664146e83b096baa73e93625817208c64295",
       "commitDate": "2026-12-18T10:08:02Z",
       "root": "https://create.roblox.com/docs/reference/engine"
+    },
+    "currentMetadataOverlay": {
+      "url": "https://raw.githubusercontent.com/MaximumADHD/Roblox-Client-Tracker/roblox/API-Dump-2.json",
+      "repository": "MaximumADHD/Roblox-Client-Tracker",
+      "commit": "b044d34a6e6a5e39fc524ae7ced86f0786fc6311",
+      "commitDate": "2026-12-18T18:11:52Z",
+      "build": "0.751.0.7511598",
+      "path": "API-Dump-2.json",
+      "note": "Current API-Dump-2 metadata overlay. This source has the latest visibility, scriptability, capability, replication, serialization, deprecation, and ephemeral-release flags, but generalizes return/parameter types for 364 members; precise types are retained from Full-API-Dump."
     }
   },
   "counts": {
@@ -25,7 +34,7 @@
       "enums": 682,
       "members": 9294,
       "enumItems": 3952,
-      "services": 5,
+      "services": 363,
       "memberTypes": {
         "Property": 4433,
         "Function": 3674,
@@ -34,40 +43,51 @@
       },
       "threadSafety": {
         "ReadSafe": 4411,
-        "Unsafe": 3499,
+        "Unsafe": 4686,
         "Safe": 197
       },
       "security": {
-        "{\"Read\":\"None\",\"Write\":\"None\"}": 3129,
+        "{\"Read\":\"None\",\"Write\":\"None\"}": 3128,
         "None": 2268,
+        "{\"Read\":\"RobloxScriptSecurity\",\"Write\":\"RobloxScriptSecurity\"}": 693,
+        "{\"Read\":\"RobloxSecurity\",\"Write\":\"RobloxSecurity\"}": 309,
         "RobloxScriptSecurity": 2013,
-        "RobloxSecurity": 264,
-        "{\"Read\":\"RobloxScriptSecurity\",\"Write\":\"None\"}": 146,
-        "{\"Read\":\"LocalUserSecurity\",\"Write\":\"LocalUserSecurity\"}": 13,
-        "{\"Read\":\"RobloxScriptSecurity\",\"Write\":\"RobloxScriptSecurity\"}": 547,
-        "PluginSecurity": 230,
-        "{\"Read\":\"RobloxSecurity\",\"Write\":\"RobloxSecurity\"}": 295,
-        "{\"Read\":\"None\",\"Write\":\"RobloxScriptSecurity\"}": 13,
-        "{\"Read\":\"None\",\"Write\":\"RobloxSecurity\"}": 9,
+        "{\"Read\":\"None\",\"Write\":\"RobloxSecurity\"}": 10,
+        "{\"Read\":\"LocalUserSecurity\",\"Write\":\"LocalUserSecurity\"}": 14,
+        "{\"Read\":\"PluginSecurity\",\"Write\":\"PluginSecurity\"}": 213,
         "{\"Read\":\"RobloxScriptSecurity\",\"Write\":\"RobloxSecurity\"}": 7,
+        "PluginSecurity": 230,
+        "RobloxSecurity": 264,
+        "{\"Read\":\"None\",\"Write\":\"RobloxScriptSecurity\"}": 13,
         "{\"Read\":\"RobloxScriptSecurity\",\"Write\":\"NotAccessibleSecurity\"}": 5,
-        "LocalUserSecurity": 86,
-        "{\"Read\":\"PluginSecurity\",\"Write\":\"None\"}": 19,
-        "{\"Read\":\"PluginSecurity\",\"Write\":\"PluginSecurity\"}": 194,
-        "{\"Read\":\"RobloxSecurity\",\"Write\":\"None\"}": 29,
-        "{\"Read\":\"None\",\"Write\":\"LocalUserSecurity\"}": 1,
         "{\"Read\":\"None\",\"Write\":\"PluginSecurity\"}": 14,
+        "LocalUserSecurity": 86,
+        "{\"Read\":\"RobloxSecurity\",\"Write\":\"None\"}": 15,
+        "{\"Read\":\"None\",\"Write\":\"LocalUserSecurity\"}": 1,
         "{\"Read\":\"None\",\"Write\":\"NotAccessibleSecurity\"}": 10,
-        "{\"Read\":\"LocalUserSecurity\",\"Write\":\"None\"}": 1,
         "{\"Read\":\"NotAccessibleSecurity\",\"Write\":\"NotAccessibleSecurity\"}": 1
       },
       "memberTags": {
-        "Deprecated": 574,
+        "ReadOnly": 570,
+        "NotReplicated": 1215,
+        "Deprecated": 586,
+        "CustomLuaState": 126,
+        "Hidden": 1275,
         "NotScriptable": 589,
-        "Ephemeral": 79
+        "NotBrowsable": 27,
+        "CanYield": 1,
+        "Yields": 739,
+        "NoYield": 4,
+        "Ephemeral": 79,
+        "WriteOnly": 7
       },
       "classTags": {
-        "NotCreatable": 459
+        "NotCreatable": 599,
+        "NotReplicated": 381,
+        "NotBrowsable": 41,
+        "Service": 363,
+        "Deprecated": 48,
+        "PlayerReplicated": 1
       },
       "publicClasses": 926,
       "userFacingClasses": 737,
@@ -3007,12 +3027,13 @@
     "ZIndexBehavior"
   ],
   "interpretation": {
-    "publicDocsVsDump": "The public Creator Hub index lists documented APIs. The Studio API-Dump-2 includes additional internal, hidden, deprecated, non-scriptable, or otherwise undocumented engine entries. Presence in the dump does not imply availability to ordinary experience scripts.",
-    "security": "Preserve read/write security and member scriptability. Plugin, RobloxScript, RobloxEngine, LocalUser, and NotAccessible security levels are not ordinary public script permissions.",
-    "capabilities": "Capabilities and writeCapabilities can further restrict sandboxed script operations and must not be discarded.",
+    "publicDocsVsDump": "The public Creator Hub index lists documented APIs. The Studio Full-API-Dump includes additional internal, hidden, deprecated, non-scriptable, or otherwise undocumented engine entries. Presence in the dump does not imply availability to ordinary experience scripts.",
+    "security": "Preserve read/write security and member scriptability. PluginSecurity, RobloxScriptSecurity, RobloxSecurity, LocalUserSecurity, and NotAccessibleSecurity are not ordinary public script permissions.",
+    "capabilities": "Capabilities and WriteCapabilities can further restrict sandboxed script operations and must not be discarded.",
     "threadSafety": "ThreadSafety metadata must be respected by parallel Luau/Actor execution.",
     "releaseState": "Ephemeral methods can change or be removed without the normal deprecation guarantee; surface ReleaseState and ReplacedWith metadata.",
-    "scriptability": "IsPublic, IsUserFacing, IsScriptable, and IsScriptCreatable are distinct metadata signals and must not be conflated."
+    "scriptability": "IsPublic, IsUserFacing, IsScriptable, and IsScriptCreatable are distinct metadata signals and must not be conflated.",
+    "signaturePrecedence": "The current API-Dump-2 snapshot generalizes type information for some members. Keep precise parameter and return types from Full-API-Dump unless a later source provides equal or greater specificity."
   },
   "referenceFiles": [
     "data/roblox-datatypes-reference-01.json",
@@ -3028,6 +3049,6 @@
     "libraries": "All 11 official library reference YAML pages are bundled in referenceFiles.",
     "enums": "Full API dump includes all enum items; Creator Hub index contains 523 publicly documented enum pages.",
     "openCloud": "Not yet included; cataloged separately from engine APIs.",
-    "fullApiDump": "The current API-Dump-2 snapshot includes class/member signatures, enum values, public/user-facing/scriptable flags, read/write security, capabilities, thread safety, replication, serialization, simulation access, deprecation, and ephemeral release state."
+    "fullApiDump": "The Full-API-Dump supplies typed class/member signatures and enum names; the current API-Dump-2 overlay adds public/user-facing/scriptable flags, capabilities, replication, serialization, simulation access, deprecation, replacement, and ephemeral release state."
   }
 }
