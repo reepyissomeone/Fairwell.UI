@@ -64,7 +64,11 @@ self.addEventListener("message", async (event) => {
     });
     self.postMessage({ type: "stage", stage: "loading Roblox compatibility shim" });
     const bootstrap = state.loadstring(shimSource, "@FairwellRobloxCompat", true);
-    await bootstrap(inputCapabilities);
+    await bootstrap(
+      inputCapabilities.TouchEnabled === true,
+      inputCapabilities.KeyboardEnabled !== false,
+      inputCapabilities.MouseEnabled !== false
+    );
 
     // The host starts the user-script execution deadline only after this signal.
     self.postMessage({ type: "ready" });

@@ -1,4 +1,4 @@
-local hostCapabilities = ... or {}
+local hostTouchEnabled, hostKeyboardEnabled, hostMouseEnabled = ...
 
 -- Fairwell's deliberately small, deterministic Roblox compatibility surface.
 -- This is a local preview/test model, not the Roblox engine.
@@ -374,9 +374,9 @@ for _, eventName in ipairs({ "PreRender", "PreSimulation", "PostSimulation", "He
     runService[eventName] = Signal.new()
 end
 local inputService = game:GetService("UserInputService")
-inputService.TouchEnabled = hostCapabilities.TouchEnabled == true
-inputService.KeyboardEnabled = hostCapabilities.KeyboardEnabled ~= false
-inputService.MouseEnabled = hostCapabilities.MouseEnabled ~= false
+inputService.TouchEnabled = hostTouchEnabled == true
+inputService.KeyboardEnabled = hostKeyboardEnabled ~= false
+inputService.MouseEnabled = hostMouseEnabled ~= false
 
 local tweenService = game:GetService("TweenService")
 function tweenService:Create(instance, tweenInfo, properties)
