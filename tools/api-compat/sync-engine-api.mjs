@@ -159,7 +159,7 @@ for (const cls of classes) {
 const enumItemCount = enums.reduce((sum, en) => sum + en.Items.length, 0);
 const classMap = new Map(classes.map(cls => [cls.Name, cls]));
 function inheritsFromService(name, seen = new Set()) {
-  if (name === "Service") return true;
+  if (name === "ServiceProvider") return true;
   if (!name || name === "<<<ROOT>>>" || seen.has(name)) return false;
   seen.add(name);
   const cls = classMap.get(name);
