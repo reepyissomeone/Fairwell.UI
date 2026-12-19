@@ -27,3 +27,21 @@ test("syntax errors are reported and the run control recovers", async ({ page })
   await expect(page.locator("#output-log")).toContainText("[error]");
   await expect(page.locator("#run-script")).toBeEnabled();
 });
+
+test("disabled ScreenGui instances are not rendered in the preview", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#source-editor").fill(`
+local gui = Instance.new("ScreenGui")
+gui.Enabled = false
+gui.Parent = game:GetService("Players").LocalPlayer.PlayerGui
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.fromOffset(200, 100)
+frame.Parent = gui
+`);
+  await page.locator("#run-script").click();
+
+  await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
+  await expect(page.locator("#preview-stage .preview-node")).toHaveCount(0);
+  await expect(page.locator("#preview-stage")).toContainText("No supported GUI objects");
+});
