@@ -332,9 +332,3 @@ function tweenService:Create(instance, tweenInfo, properties)
     return tween
 end
 
-local originalTypeof = typeof
-function typeof(value)
-    if type(value) == "table" and rawget(value, "__type") then return rawget(value, "__type") end
-    if type(value) == "table" and rawget(value, "ClassName") then return "Instance" end
-    return originalTypeof(value)
-end
