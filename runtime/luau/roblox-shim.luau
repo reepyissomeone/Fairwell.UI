@@ -214,6 +214,14 @@ function Instance.new(className, parent)
     end
     if className == "TextLabel" or className == "TextButton" or className == "TextBox" then
         instance._props.Text = ""
+        instance._props.TextSize = 14
+        instance._props.TextWrapped = false
+        instance._props.TextScaled = false
+        instance._props.TextXAlignment = Enum.TextXAlignment.Left
+        instance._props.TextYAlignment = Enum.TextYAlignment.Center
+        instance._props.RichText = false
+        instance._props.TextStrokeTransparency = 1
+        instance._props.TextStrokeColor3 = Color3.new(0, 0, 0)
     end
     if className == "UIGridLayout" then
         instance._props.FillDirection = Enum.FillDirection.Horizontal
@@ -303,7 +311,9 @@ local enumDefinitions = {
     VerticalAlignment = { "Top", "Center", "Bottom" },
     StartCorner = { "TopLeft", "TopRight", "BottomLeft", "BottomRight" },
     AspectType = { "FitWithinMaxSize", "ScaleWithParentSize" },
-    DominantAxis = { "Width", "Height" }
+    DominantAxis = { "Width", "Height" },
+    TextXAlignment = { "Left", "Right", "Center" },
+    TextYAlignment = { "Top", "Center", "Bottom" }
 }
 for enumName, itemNames in pairs(enumDefinitions) do
     local enumType = { Name = enumName }
