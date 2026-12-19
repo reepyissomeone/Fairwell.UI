@@ -41,6 +41,16 @@ const result = getSignatureHelp(source, cursorOffset, { context: "client" });
 
 For a statically inferred receiver inside a method call, signature help returns the documented parameter names and types, optional/default metadata, return type, API tags, access status, and the currently active parameter. Nested calls and table/array literals are accounted for when identifying the active argument. Unknown receivers and non-method calls return `{ kind: "none", signatures: [] }`.
 
+## API-backed hover information
+
+```js
+import { getHoverInfo } from "./tools/api-compat/editor-service.mjs";
+
+const result = getHoverInfo(source, cursorOffset, { context: "client" });
+```
+
+Hover information resolves a statically inferred receiver and returns the member kind, declaring class, property or return type, method parameters, deprecation/other API tags, and access/security metadata. Unknown receivers and unknown members return `{ kind: "none" }`.
+
 ## Limitations
 
 This is an editor integration layer, not a full Luau language server. Binding inference is deliberately bounded: it tracks common lexical block scopes and shadowing, but does not fully model control-flow narrowing, arbitrary expressions, generic types, multiple-return semantics, or complete Luau syntax. It must not be treated as a replacement for the official Luau parser/type checker. The existing analyzer's documented false-positive and coverage limitations still apply.
