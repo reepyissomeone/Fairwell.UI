@@ -11,7 +11,9 @@ assert.equal(basic.timedOut, false);
 const robloxPreview = await runLuau(`
 local player = game:GetService("Players").LocalPlayer
 local gui = Instance.new("ScreenGui", player.PlayerGui)
-local label = Instance.new("TextLabel", gui)
+local panel = Instance.new("Frame", gui)
+panel.Name = "Panel"
+local label = Instance.new("TextLabel", panel)
 label.Name = "Greeting"
 label.Text = "Hello"
 label.Size = UDim2.new(1, 0, 0, 24)
