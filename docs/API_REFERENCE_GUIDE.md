@@ -15,7 +15,7 @@ An API name appearing in one family does not imply it is available in another. I
 
 ## 2. Engine API data
 
-The Full API Dump is stored at `data/roblox-engine-full-api-dump.json`. It contains class definitions, inheritance, member signatures, enums, and metadata emitted by the Studio API dump. Use it to inspect exact members and their metadata, not as a blanket allow-list.
+The merged Full API Dump is stored at `data/roblox-engine-full-api-dump.json`. It combines precise parameter/return types from the pinned Full-API-Dump with current API-Dump-2 visibility, scriptability, capability, replication, serialization, deprecation, replacement, and release-state metadata. The newer API-Dump-2 currently generalizes types for some members; Fairwell retains the more precise typed signatures until a source with equal or greater specificity is available. Use it to inspect exact members and their metadata, not as a blanket allow-list.
 
 The public Creator Hub reference index is stored in `data/roblox-engine-api-manifest.json`. It indexes the published reference categories and records provenance. Official datatype/global/library pages are preserved in the bundled JSON files linked from [the coverage inventory](ROBLOX_API_COVERAGE.md).
 
@@ -39,11 +39,12 @@ node tools/api-compat/query-api.mjs search RenderStepped --limit 30
 ```
 
 Class output includes the superclass, class tags, and declared members. Add `--inherited` to include members declared on ancestor classes. Member records may include:
-- parameter and return types;
-- read/write security;
-- tags such as Hidden or Deprecated;
-- capabilities and thread-safety metadata;
-- serialization and replication metadata when present in the dump.
+- parameter and return types, including optional arguments and return classes;
+- read/write security and scriptability flags;
+- tags such as Hidden, Deprecated, and NotScriptable;
+- capabilities and write capabilities;
+- thread-safety, replication, serialization, and simulation-access metadata;
+- `ReleaseState` and `ReplacedWith` metadata for ephemeral or superseded methods.
 
 ### Inheritance
 
@@ -55,7 +56,8 @@ Interpret member metadata before presenting an API as available:
 - `NotScriptable` and `NotAccessible` indicate that ordinary script access is unavailable.
 - `PluginSecurity` indicates Studio plugin-only access, not general player-client access.
 - `RobloxScriptSecurity`, `RobloxSecurity`, `LocalUserSecurity`, and `NotAccessibleSecurity` are restricted security levels.
-- `Hidden` and `Deprecated` tags must be surfaced to tooling and should not be treated as normal public APIs.
+- `Hidden`, `Deprecated`, and `NotScriptable` tags must be surfaced to tooling and should not be treated as normal public APIs.
+- `ReleaseState: Ephemeral` means a method can change or be removed without the normal deprecation guarantee; do not treat it as a stable API contract.
 - Read and write security can differ for properties.
 - Capabilities and thread-safety metadata are relevant to sandboxed and parallel execution and must not be discarded.
 
