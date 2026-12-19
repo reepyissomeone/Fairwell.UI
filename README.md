@@ -8,7 +8,7 @@ A reusable UI library for Fairwell projects, with an initial focus on Roblox-sty
 - [Client API Research Notes](docs/CLIENT_API_RESEARCH.md) — deeper research findings, behavior details, design implications, and a compatibility test matrix.
 - [Machine-readable API index](data/client-api-index.json) — structured starter index for tooling.
 - [API Compatibility Engine](docs/API_COMPATIBILITY_ENGINE.md) — database-backed Luau source checker, bounded type inference, CLI, rule catalog, and tests.
-- [Roblox API autocomplete](tools/api-compat/autocomplete.mjs) — prefix suggestions for inherited class members and enum items.
+- [Luau Editor Service](docs/LUAU_EDITOR_SERVICE.md) — context-aware API and enum completions plus source-ranged diagnostics.\n- [Roblox API autocomplete](tools/api-compat/autocomplete.mjs) — prefix suggestions for inherited class members and enum items.
 - [Full Roblox API Inventory](docs/ROBLOX_API_COVERAGE.md) — full Studio API dump, public reference index, query tool, and coverage notes.
 - [Full API dump](data/roblox-engine-full-api-dump.json) — structured classes, members, enums, signatures, security, capabilities, and thread-safety metadata.
 - [API manifest](data/roblox-engine-api-manifest.json) — class/enum indexes, public reference category names, and provenance.
