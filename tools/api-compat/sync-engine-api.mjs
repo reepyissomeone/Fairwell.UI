@@ -136,7 +136,7 @@ manifest.sources.currentMetadataOverlay = {
   commitDate: commit.commit?.committer?.date ?? commit.commit?.author?.date ?? null,
   build: commit.commit?.message?.trim() ?? null,
   path: metadataPath,
-  note: "Current API-Dump-2 metadata overlay. This source has the latest visibility, scriptability, capability, replication, serialization, deprecation, and ephemeral-release flags, but generalizes return/parameter types for 364 members; precise types are retained from Full-API-Dump."
+  note: "Current API-Dump-2 metadata overlay. This source has the latest visibility, scriptability, capability, replication, serialization, deprecation, and ephemeral-release flags, but uses different primary/return type labels for 364 members, including aliases and broader Instance/Object types; the more specific Full-API-Dump signatures are retained pending verification."
 };
 manifest.fullDumpClassNames = classes.map(cls => cls.Name).sort();
 manifest.fullDumpEnumNames = enums.map(en => en.Name).sort();
@@ -165,7 +165,7 @@ manifest.interpretation = {
   threadSafety: "ThreadSafety metadata must be respected by parallel Luau/Actor execution.",
   releaseState: "Ephemeral methods can change or be removed without the normal deprecation guarantee; surface ReleaseState and ReplacedWith metadata.",
   scriptability: "IsPublic, IsUserFacing, IsScriptable, and IsScriptCreatable are distinct metadata signals and must not be conflated.",
-  signaturePrecedence: "The current API-Dump-2 snapshot generalizes type information for some members. Keep precise parameter and return types from Full-API-Dump unless a later source provides equal or greater specificity."
+  signaturePrecedence: "The current API-Dump-2 snapshot uses different primary/return type labels for 364 members, including renamed aliases and broader Instance/Object types. Keep the more specific Full-API-Dump signatures until each difference is verified against official Creator reference documentation or a newer precise source."
 };
 manifest.coverageNotes.fullApiDump = "The Full-API-Dump supplies typed class/member signatures and enum names; the current API-Dump-2 overlay adds public/user-facing/scriptable flags, capabilities, replication, serialization, simulation access, deprecation, replacement, and ephemeral release state.";
 fs.writeFileSync(path.join(root, "data/roblox-engine-full-api-dump.json"), JSON.stringify({ Version: 2, Classes: classes, Enums: enums }, null, 2) + "\n");
