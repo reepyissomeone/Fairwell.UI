@@ -8,7 +8,7 @@ const [command, ...args] = process.argv.slice(2);
 const spec = ["operation", "operation-path", "schema"].includes(command)
   ? JSON.parse(fs.readFileSync(path.join(root, "data/roblox-open-cloud-openapi.json"), "utf8"))
   : null;
-const usage = () => console.log("Usage:\n  node tools/api-compat/query-open-cloud.mjs search <text> [--limit 30]\n  node tools/api-compat/query-open-cloud.mjs tag <tag name> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs path <path fragment> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs stability <STABLE|BETA|EXPERIMENTAL> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs scope <permission-scope> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs auth <security-scheme> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs engine-usable <true|false> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs feature <primary-feature> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs operation <operationId>\n  node tools/api-compat/query-open-cloud.mjs operation-path <METHOD> <exact path>\n  node tools/api-compat/query-open-cloud.mjs schema <schemaName>\n  node tools/api-compat/query-open-cloud.mjs deprecated [--limit 100]");
+const usage = () => console.log("Usage:\n  node tools/api-compat/query-open-cloud.mjs search <text> [--limit 30]\n  node tools/api-compat/query-open-cloud.mjs tag <tag name> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs path <path fragment> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs stability <STABLE|BETA|EXPERIMENTAL|missing> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs scope <permission-scope> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs auth <security-scheme> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs engine-usable <true|false> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs feature <primary-feature> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs operation <operationId>\n  node tools/api-compat/query-open-cloud.mjs operation-path <METHOD> <exact path>\n  node tools/api-compat/query-open-cloud.mjs operation-id <present|missing> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs schema <schemaName>\n  node tools/api-compat/query-open-cloud.mjs deprecated [--limit 100]");
 if (!command || command === "--help") { usage(); process.exit(0); }
 const term = args.find(a => !a.startsWith("--"));
 if (!term && command !== "deprecated") { usage(); process.exit(2); }
@@ -47,7 +47,12 @@ if (command === "operation") {
 } else if (command === "path") {
   matches = matches.filter(o => o.path.toLowerCase().includes(q));
 } else if (command === "stability") {
-  matches = matches.filter(o => (o.stability ?? "").toLowerCase() === q);
+  matches = q === "missing"
+    ? matches.filter(o => !o.stability)
+    : matches.filter(o => (o.stability ?? "").toLowerCase() === q);
+} else if (command === "operation-id") {
+  if (!["present", "missing"].includes(q)) { usage(); process.exit(2); }
+  matches = matches.filter(o => Boolean(o.operationId) === (q === "present"));
 } else if (command === "scope") {
   matches = matches.filter(o => (o.scopes ?? []).some(scope =>
     (typeof scope === "string" ? scope : scope.name ?? "").toLowerCase() === q
