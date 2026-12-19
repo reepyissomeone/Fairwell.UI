@@ -52,6 +52,18 @@ Class output includes the superclass, class tags, current visibility/scriptabili
 - thread-safety, replication, serialization, and simulation-access metadata;
 - `ReleaseState` and `ReplacedWith` metadata for ephemeral or superseded methods.
 
+### Published documentation coverage
+
+The Studio dump and Creator Hub reference index have different scopes. Use the coverage query to identify classes in the full dump that do not have a matching public class reference page:
+
+```sh
+node tools/api-compat/query-api.mjs coverage
+node tools/api-compat/query-api.mjs coverage --missing --limit 100
+node tools/api-compat/query-api.mjs coverage --services --limit 100
+```
+
+The report separates undocumented classes from undocumented services and counts members attached to undocumented classes. These entries are not automatically unusable: many are internal, hidden, plugin-only, deprecated, or otherwise restricted. Treat the report as a documentation-coverage gap list, not an availability allowlist.
+
 ### Inheritance
 
 A class can use members declared by its superclasses. For example, a `Frame` inherits GUI behavior from its ancestor classes. Fairwell's database helper resolves the inheritance chain and prefers the member declared closest to the queried class. When a member is inherited, the helper reports its declaring class.
