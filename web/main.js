@@ -1,4 +1,5 @@
 import { renderPreview } from "./preview.mjs";
+import { collectWorldParts, renderWorld } from "./world-preview.mjs";
 
 const editor = document.querySelector("#source-editor");
 const lineNumbers = document.querySelector("#line-numbers");
@@ -6,6 +7,12 @@ const runButton = document.querySelector("#run-script");
 const status = document.querySelector("#runtime-status");
 const output = document.querySelector("#output-log");
 const stage = document.querySelector("#preview-stage");
+const worldCanvas = document.querySelector("#world-canvas");
+const worldEmpty = document.querySelector("#world-empty");
+const worldCount = document.querySelector("#world-count");
+const worldModeTab = document.querySelector("#world-mode-tab");
+const uiModeTab = document.querySelector("#ui-mode-tab");
+let worldRenderer = null;
 const previewCount = document.querySelector("#preview-count");
 const sourceCount = document.querySelector("#source-count");
 const fileInput = document.querySelector("#file-input");
@@ -42,6 +49,17 @@ for (const tab of workspaceTabs) {
     activateWorkspaceTab(workspaceTabs[next], true);
   });
 }
+
+function activatePreviewMode(mode) {
+  const worldActive = mode === "world";
+  worldModeTab.setAttribute("aria-selected", String(worldActive));
+  uiModeTab.setAttribute("aria-selected", String(!worldActive));
+  document.querySelector("#world-stage").classList.toggle("is-active", worldActive);
+  stage.classList.toggle("is-active", !worldActive);
+  if (worldActive) worldRenderer?.render();
+}
+worldModeTab.addEventListener("click", () => activatePreviewMode("world"));
+uiModeTab.addEventListener("click", () => activatePreviewMode("ui"));
 
 const example = `local Players = game:GetService("Players")
 local player = Players.LocalPlayer
@@ -145,7 +163,20 @@ runButton.addEventListener("click", () => {
       ...(result.truncated ? ["[Fairwell] Output truncated"] : [])
     ]);
     const count = renderPreview(result.preview, stage);
-    previewCount.textContent = count ? `${count} root objects` : "No UI yet";
+    previewCount.textContent = count ? `${count} UI roots` : "No UI yet";
+    try {
+      worldRenderer?.dispose();
+      const worldSnapshot = result.world ?? { roots: [] };
+      worldRenderer = renderWorld(worldSnapshot, worldCanvas);
+      const partCount = collectWorldParts(worldSnapshot).length;
+      worldCount.textContent = `${partCount} world parts`;
+      worldEmpty.hidden = partCount > 0;
+    } catch (error) {
+      worldCount.textContent = "World preview unavailable";
+      worldEmpty.hidden = false;
+      worldEmpty.querySelector("strong").textContent = "3D preview unavailable";
+      worldEmpty.querySelector("span").textContent = error instanceof Error ? error.message : String(error);
+    }
   };
 
   // Runtime startup (module loading + WASM compilation + compatibility bootstrap)
