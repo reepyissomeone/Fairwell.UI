@@ -173,7 +173,9 @@ if (command === "class") {
     deprecated: allMembers.filter(member => (member.Tags ?? []).includes("Deprecated")).length,
     hidden: allMembers.filter(member => (member.Tags ?? []).includes("Hidden")).length,
     notReplicated: allMembers.filter(member => (member.Tags ?? []).includes("NotReplicated")).length,
-    ephemeral: allMembers.filter(member => member.ReleaseState === "Ephemeral").length
+    ephemeral: allMembers.filter(member => member.ReleaseState === "Ephemeral").length,
+    multiReturnMethods: allMembers.filter(member => (member.ApiDump2ReturnTypes?.length ?? 0) > 1).length,
+    apiDump2ReturnTypeRecords: allMembers.reduce((sum, member) => sum + (member.ApiDump2ReturnTypes?.length ?? 0), 0)
   };
   const documentedServices = services.filter(cls => documented.has(cls.Name));
   const undocumentedServices = services.filter(cls => !documented.has(cls.Name));
