@@ -498,3 +498,25 @@ test("starter example creates a 3D world snapshot and keeps the GUI preview sepa
   await page.locator("#world-mode-tab").click();
   await expect(page.locator("#world-stage")).toBeVisible();
 });
+
+
+test("each Play run replaces the prior Workspace snapshot", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#run-script").click();
+  await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
+  await expect(page.locator("#world-count")).toHaveText("3 world parts");
+
+  await page.locator("#source-editor").fill(`
+local folder = Instance.new("Folder")
+folder.Name = "NestedProps"
+folder.Parent = workspace
+local part = Instance.new("Part")
+part.Name = "OnlyPart"
+part.Position = Vector3.new(10, 2, -5)
+part.Anchored = true
+part.Parent = folder
+`);
+  await page.locator("#run-script").click();
+  await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
+  await expect(page.locator("#world-count")).toHaveText("1 world parts");
+});
