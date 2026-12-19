@@ -11,6 +11,11 @@ panel.Size = UDim2.new(0, 320, 0, 180)
 panel.Position = UDim2.new(0.5, -160, 0.5, -90)
 panel.Parent = screen
 
+local layout = Instance.new("UIListLayout")
+layout.Padding = UDim.new(0, 8)
+layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+layout.Parent = panel
+
 local title = Instance.new("TextLabel")
 title.Name = "Title"
 title.Text = "Fairwell Luau is running"
