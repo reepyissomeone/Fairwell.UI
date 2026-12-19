@@ -39,7 +39,7 @@ for (const [label, entries, counts] of [
   const audited = Object.values(counts ?? {}).reduce((sum, count) => sum + count, 0);
   assert.equal(audited, entries.length, `Engine ${label} reference audit count is incomplete.`);
   for (const entry of entries) {
-    assert.ok(["baseline-matches", "current-matches", "matches-neither", "not-documented"].includes(entry.referenceStatus), `Invalid ${label} reference audit status.`);
+    assert.ok(["baseline-matches", "current-matches", "matches-neither", "not-documented", "tuple-documented"].includes(entry.referenceStatus), `Invalid ${label} reference audit status.`);
     assert.equal(typeof entry.referenceClassDocumented, "boolean");
     assert.equal(typeof entry.referenceMemberDocumented, "boolean");
     if (label === "parameters") assert.equal(typeof entry.referenceParameterDocumented, "boolean");
