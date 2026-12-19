@@ -49,20 +49,20 @@ function firstType(block, expression) {
 
 function documentedPropertyType(yaml, className, memberName) {
   const item = findItem(yaml, "properties", className + "." + memberName);
-  return firstType(item, /^    type:\\s*(.+)$/m);
+  return firstType(item, /^    type:\s*(.+)$/m);
 }
 
 function documentedReturnType(yaml, className, memberName) {
   const item = findItem(yaml, "methods", className + ":" + memberName);
   if (!item) return null;
-  const match = /^    returns:\\s*\\n([\\s\\S]*?)(?=^    [a-z_]+:|\\s*$)/m.exec(item);
-  return firstType(match?.[1] ?? null, /^      - type:\\s*(.+)$/m);
+  const match = /^    returns:\s*\n([\s\S]*?)(?=^    [a-z_]+:|\s*$)/m.exec(item);
+  return firstType(match?.[1] ?? null, /^      - type:\s*(.+)$/m);
 }
 
 function documentedParameterType(yaml, className, memberName, parameterName) {
   const item = findItem(yaml, "methods", className + ":" + memberName);
   if (!item) return null;
-  const match = /^    parameters:\\s*\\n([\\s\\S]*?)(?=^    [a-z_]+:|\\s*$)/m.exec(item);
+  const match = /^    parameters:\s*\n([\s\S]*?)(?=^    [a-z_]+:|\s*$)/m.exec(item);
   const parameters = match?.[1] ?? "";
   const entries = [...parameters.matchAll(/^      - name: (.+)$/gm)];
   for (let i = 0; i < entries.length; i++) {
@@ -70,7 +70,7 @@ function documentedParameterType(yaml, className, memberName, parameterName) {
     if (name !== parameterName) continue;
     const start = entries[i].index;
     const end = entries[i + 1]?.index ?? parameters.length;
-    return firstType(parameters.slice(start, end), /^        type:\\s*(.+)$/m);
+    return firstType(parameters.slice(start, end), /^        type:\s*(.+)$/m);
   }
   return null;
 }
@@ -106,7 +106,7 @@ const tally = list => list.reduce((counts, item) => {
   counts[item.referenceStatus] = (counts[item.referenceStatus] ?? 0) + 1;
   return counts;
 }, {});
-report.referenceCommit = manifest.sources.creatorDocs.commit;
+report.referenceCommit = manifest.sources.officialCreatorDocs.commit;
 report.referenceAudit = {
   primary: tally(report.primaryTypeDifferences),
   parameters: tally(report.parameterTypeDifferences)
