@@ -13,6 +13,7 @@ const worldCount = document.querySelector("#world-count");
 const worldModeTab = document.querySelector("#world-mode-tab");
 const uiModeTab = document.querySelector("#ui-mode-tab");
 let worldRenderer = null;
+let latestPreview = { roots: [] };
 const previewCount = document.querySelector("#preview-count");
 const sourceCount = document.querySelector("#source-count");
 const fileInput = document.querySelector("#file-input");
@@ -57,6 +58,10 @@ function activatePreviewMode(mode) {
   document.querySelector("#world-stage").classList.toggle("is-active", worldActive);
   stage.classList.toggle("is-active", !worldActive);
   if (worldActive) worldRenderer?.render();
+  else {
+    const count = renderPreview(latestPreview, stage);
+    previewCount.textContent = count ? `${count} UI roots` : "No UI yet";
+  }
 }
 worldModeTab.addEventListener("click", () => activatePreviewMode("world"));
 uiModeTab.addEventListener("click", () => activatePreviewMode("ui"));
@@ -162,7 +167,8 @@ runButton.addEventListener("click", () => {
       `[Fairwell] ${result.durationMs ?? 0} ms`,
       ...(result.truncated ? ["[Fairwell] Output truncated"] : [])
     ]);
-    const count = renderPreview(result.preview, stage);
+    latestPreview = result.preview ?? { roots: [] };
+    const count = renderPreview(latestPreview, stage);
     previewCount.textContent = count ? `${count} UI roots` : "No UI yet";
     try {
       worldRenderer?.dispose();
