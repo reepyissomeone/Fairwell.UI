@@ -132,20 +132,20 @@ export function layoutGuiTree(screenGui, viewportSize) {
     const geometry = computeGuiGeometry({
       parentPosition: parentGeometry.absolutePosition,
       parentSize: parentGeometry.absoluteSize,
-      position: node.#properties.Position,
-      size: node.#properties.Size,
-      anchorPoint: node.#properties.AnchorPoint
+      position: node.getProperty("Position"),
+      size: node.getProperty("Size"),
+      anchorPoint: node.getProperty("AnchorPoint")
     });
-    const visible = parentVisible && node.#properties.Visible;
+    const visible = parentVisible && node.getProperty("Visible");
     const visibleRect = intersectRectangles(inheritedClip, geometry);
-    const childClip = node.#properties.ClipsDescendants ? visibleRect : inheritedClip;
+    const childClip = node.getProperty("ClipsDescendants") ? visibleRect : inheritedClip;
     const record = Object.freeze({
       node,
       className: node.className,
       geometry,
       visible,
       depth,
-      zIndex: node.#properties.ZIndex,
+      zIndex: node.getProperty("ZIndex"),
       clipRect: visibleRect,
       clippedOut: visibleRect.isEmpty
     });
@@ -155,7 +155,7 @@ export function layoutGuiTree(screenGui, viewportSize) {
     }
   };
 
-  const rootEnabled = screenGui.#properties.Enabled;
+  const rootEnabled = screenGui.getProperty("Enabled");
   for (const child of screenGui.children) {
     visit(child, {
       absolutePosition: new Vector2(0, 0),
