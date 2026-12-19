@@ -23,7 +23,7 @@ function computeChildPositions(node, parentRect) {
   const padding = paddingNode?.properties ?? {};
   const toUDim = value => new UDim(value?.Scale ?? 0, value?.Offset ?? 0);
   const children = (node.children ?? [])
-    .filter(child => !["UIListLayout", "UIPadding", "UICorner", "UIStroke", "UIAspectRatioConstraint"].includes(child.className))
+    .filter(child => !["UIListLayout", "UIGridLayout", "UIPadding", "UICorner", "UIStroke", "UIAspectRatioConstraint"].includes(child.className))
     .map(child => {
       const properties = child.properties ?? {};
       const size = properties.Size ?? { X: {}, Y: {} };
