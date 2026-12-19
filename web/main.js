@@ -99,6 +99,15 @@ lightBlock.Transparency = 0.15
 lightBlock.Anchored = true
 lightBlock.Parent = world
 
+-- This block is intentionally unanchored so Play demonstrates gravity.
+local fallingBlock = Instance.new("Part")
+fallingBlock.Name = "FallingBlock"
+fallingBlock.Size = Vector3.new(2, 2, 2)
+fallingBlock.Position = Vector3.new(0, 10, 5)
+fallingBlock.Color = Color3.fromRGB(255, 190, 75)
+fallingBlock.Anchored = false
+fallingBlock.Parent = world
+
 local screen = Instance.new("ScreenGui")
 screen.Name = "FairwellDemo"
 screen.Parent = player.PlayerGui
@@ -128,7 +137,7 @@ button.Text = "Preview button"
 button.Size = UDim2.new(0, 180, 0, 36)
 button.Parent = panel
 
-print("Created", screen.Name, "with", #panel:GetChildren(), "children and 3 world parts")
+print("Created", screen.Name, "with", #panel:GetChildren(), "children and 4 world parts")
 return player.Name, panel.Name
 `;
 
