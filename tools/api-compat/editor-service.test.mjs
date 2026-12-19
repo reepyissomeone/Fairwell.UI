@@ -42,6 +42,15 @@ Players.
 `.trimEnd());
 assert.equal(commentIsolation.className, null);
 
+
+const stringCommentMarker = getCompletions(`
+local note = "-- this is text, not a comment"
+local Players = game:GetService("Players")
+Players.Loc
+`.trimEnd());
+assert.equal(stringCommentMarker.className, "Players");
+assert.ok(stringCommentMarker.results.some(item => item.name === "LocalPlayer"));
+
 const enumCompletion = getCompletions("local input = Enum.UserInputType.Mouse");
 assert.equal(enumCompletion.kind, "enum");
 assert.ok(enumCompletion.results.some(item => item.Name === "MouseButton1"));
