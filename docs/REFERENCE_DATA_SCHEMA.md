@@ -61,14 +61,17 @@ The manifest is a generated index and provenance record. It is not a replacement
 
 ## Official Creator Hub reference bundles
 
-Files:
-- `data/roblox-datatypes-reference-01.json`
-- `data/roblox-datatypes-reference-02.json`
-- `data/roblox-datatypes-reference-03.json`
-- `data/roblox-datatypes-globals-libraries-reference-01.json`
-- `data/roblox-libraries-reference-02.json`
+The generated bundle list is stored in `manifest.referenceFiles` in `data/roblox-engine-api-manifest.json`. Current shards use these names:
 
-Each bundle contains `sourceCommit`, `category`, and `items`. The `items` object maps reference filenames/paths to the original Markdown/YAML reference content as text. Keep this content intact when regenerating bundles; it is source documentation, not a normalized member database.
+- `data/roblox-engine-reference-classes-NN.json`
+- `data/roblox-engine-reference-datatypes-NN.json`
+- `data/roblox-engine-reference-enums-NN.json`
+- `data/roblox-engine-reference-globals-NN.json`
+- `data/roblox-engine-reference-libraries-NN.json`
+
+Each bundle contains `sourceCommit`, `category`, and `items`. The `items` object maps each original YAML filename to the unmodified Creator Docs YAML content. The current snapshot bundles all 649 class pages, 49 datatype pages, 522 enum pages, 2 global reference files, and 11 library pages. Shards contain at most 25 pages each.
+
+Use the manifest's `referenceFiles` list instead of hard-coding shard names. Preserve the original YAML text intact; it is source documentation, not a normalized member database. The sync script fetches all pages from one pinned Creator Docs commit and refuses to write a partial bundle if any page is missing.
 
 ## Open Cloud OpenAPI and manifest
 
