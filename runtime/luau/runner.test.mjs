@@ -9,8 +9,8 @@ assert.equal(basic.timedOut, false);
 
 
 const robloxPreview = await runLuau(`
-local root = Instance.new("Folder")
-local gui = Instance.new("ScreenGui", root)
+local player = game:GetService("Players").LocalPlayer
+local gui = Instance.new("ScreenGui", player.PlayerGui)
 local label = Instance.new("TextLabel", gui)
 label.Name = "Greeting"
 label.Text = "Hello"
@@ -22,7 +22,6 @@ local changes = 0
 label:GetPropertyChangedSignal("Text"):Connect(function() changes += 1 end)
 label.Text = "Fairwell"
 assert(changes == 1)
-local player = game:GetService("Players").LocalPlayer
 assert(player ~= nil)
 local tween = game:GetService("TweenService"):Create(label, TweenInfo.new(1, Enum.EasingStyle.Quad), { Text = "Tweened" })
 local completed = false
