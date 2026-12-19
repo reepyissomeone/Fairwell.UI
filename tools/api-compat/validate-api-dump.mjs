@@ -14,6 +14,9 @@ const typeDifferences = JSON.parse(fs.readFileSync(path.join(root, "data/roblox-
 assert.equal(typeDifferences.primaryTypeDifferences.length, manifest.typeComparison.primaryTypeDifferences, "Primary type difference count does not match the manifest.");
 assert.equal(typeDifferences.parameterTypeDifferences.length, manifest.typeComparison.parameterTypeDifferences, "Parameter type difference count does not match the manifest.");
 assert.equal(typeDifferences.returnArityDifferences.length, manifest.typeComparison.returnArityDifferences, "Return arity difference count does not match the manifest.");
+const multiReturnMembers = dump.Classes.flatMap(cls => cls.Members.filter(member => (member.ApiDump2ReturnTypes?.length ?? 0) > 1).map(member => `${cls.Name}.${member.Name}`));
+assert.equal(multiReturnMembers.length, manifest.typeComparison.returnArityDifferences, "Multi-return member count does not match the signature comparison.");
+assert.deepEqual(new Set(multiReturnMembers), new Set(typeDifferences.returnArityDifferences.map(item => `${item.class}.${item.member}`)), "Multi-return members do not match the difference report.");
 assert.equal(manifest.counts.fullDump.apiDump2ReturnTypeRecords, dump.Classes.reduce((sum, cls) => sum + cls.Members.reduce((count, member) => count + (member.ApiDump2ReturnTypes?.length ?? 0), 0), 0), "API-Dump-2 return type record count does not match the manifest.");
 assert.deepEqual(manifest.typeComparison.referenceAudit, typeDifferences.referenceAudit, "Signature audit summary does not match the manifest.");
 const modelClass = dump.Classes.find(cls => cls.Name === "Model");
