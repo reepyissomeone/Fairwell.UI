@@ -33,6 +33,7 @@ const metadataClasses = new Map(metadata.classes.map(cls => [cls.name, cls]));
 const metadataEnums = new Map(metadata.enums.map(en => [en.name, en]));
 const primaryTypeDifferences = [];
 const parameterTypeDifferences = [];
+const returnArityDifferences = [];
 const baselineClasses = new Map(dump.Classes.map(cls => [cls.Name, cls]));
 for (const currentClass of metadata.classes) {
   const baselineClass = baselineClasses.get(currentClass.name);
@@ -55,6 +56,13 @@ for (const currentClass of metadata.classes) {
     }
     if (baselineType && currentType && baselineType !== currentType) {
       primaryTypeDifferences.push({ class: currentClass.name, member: currentMember.name, kind: typeKind, baseline: baselineType, current: currentType });
+    }
+    if (currentMember.memberType === "Function") {
+      const baselineReturnCount = baseline.ReturnTypes?.length ?? (baseline.ReturnType ? 1 : 0);
+      const currentReturnTypes = currentMember.type?.results ?? [];
+      if (baselineReturnCount !== currentReturnTypes.length) {
+        returnArityDifferences.push({ class: currentClass.name, member: currentMember.name, baselineCount: baselineReturnCount, currentCount: currentReturnTypes.length, currentTypes: currentReturnTypes });
+      }
     }
     const oldParameters = baseline.Parameters ?? [];
     const currentParameters = currentMember.type?.arguments ?? [];
@@ -89,6 +97,9 @@ const classes = dump.Classes.map(cls => {
   for (const member of cls.Members) {
     const current = latestMembers.get(member.Name);
     if (!current) throw new Error(`Member missing from current metadata dump: ${cls.Name}.${member.Name}`);
+    if (member.MemberType === "Function" && Array.isArray(current.type?.results)) {
+      member.ApiDump2ReturnTypes = current.type.results;
+    }
     member.IsUserFacing = current.isUserFacing ?? null;
     member.IsPublic = current.isPublic ?? null;
     member.IsScriptable = current.isScriptable ?? null;
@@ -194,14 +205,17 @@ manifest.counts.fullDump = {
   nonScriptableMembers: classes.reduce((sum, cls) => sum + cls.Members.filter(member => member.IsScriptable === false).length, 0),
   ephemeralMembers: classes.reduce((sum, cls) => sum + cls.Members.filter(member => member.ReleaseState === "Ephemeral").length, 0),
   primaryTypeDifferences: primaryTypeDifferences.length,
-  parameterTypeDifferences: parameterTypeDifferences.length
+  parameterTypeDifferences: parameterTypeDifferences.length,
+  returnArityDifferences: returnArityDifferences.length,
+  apiDump2ReturnTypeRecords: classes.reduce((sum, cls) => sum + cls.Members.reduce((count, member) => count + (member.ApiDump2ReturnTypes?.length ?? 0), 0), 0)
 };
 manifest.typeComparison = {
   baselineCommit: signatureCommit,
   currentMetadataCommit: commit.sha,
   primaryTypeDifferences: primaryTypeDifferences.length,
   parameterTypeDifferences: parameterTypeDifferences.length,
-  note: "Differences are preserved as a review queue; do not replace the more specific baseline type unless the official reference confirms the change."
+  returnArityDifferences: returnArityDifferences.length,
+  note: "Primary types are retained from the precise Full-API-Dump; API-Dump-2 return lists are preserved separately so additional tuple return values are not lost."
 };
 manifest.interpretation = {
   publicDocsVsDump: "The public Creator Hub index lists documented APIs. The Studio Full-API-Dump includes additional internal, hidden, deprecated, non-scriptable, or otherwise undocumented engine entries. Presence in the dump does not imply availability to ordinary experience scripts.",
@@ -214,6 +228,6 @@ manifest.interpretation = {
 };
 manifest.coverageNotes.fullApiDump = "The Full-API-Dump supplies typed class/member signatures and enum names; the current API-Dump-2 overlay adds public/user-facing/scriptable flags, capabilities, replication, serialization, simulation access, deprecation, replacement, and ephemeral release state.";
 fs.writeFileSync(path.join(root, "data/roblox-engine-full-api-dump.json"), JSON.stringify({ Version: 2, Classes: classes, Enums: enums }, null, 2) + "\n");
-fs.writeFileSync(path.join(root, "data/roblox-engine-type-differences.json"), JSON.stringify({ baseline: { repository: sourceRepo, commit: signatureCommit, path: "Full-API-Dump.json" }, currentMetadata: { repository: sourceRepo, commit: commit.sha, path: metadataPath }, primaryTypeDifferences, parameterTypeDifferences }, null, 2) + "\n");
+fs.writeFileSync(path.join(root, "data/roblox-engine-type-differences.json"), JSON.stringify({ baseline: { repository: sourceRepo, commit: signatureCommit, path: "Full-API-Dump.json" }, currentMetadata: { repository: sourceRepo, commit: commit.sha, path: metadataPath }, primaryTypeDifferences, parameterTypeDifferences, returnArityDifferences }, null, 2) + "\n");
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
-console.log(`Merged ${classes.length} classes and ${memberCount} members; refreshed ${enumItemCount} enum items; recorded ${primaryTypeDifferences.length} primary and ${parameterTypeDifferences.length} parameter type differences.`);
+console.log(`Merged ${classes.length} classes and ${memberCount} members; refreshed ${enumItemCount} enum items; recorded ${primaryTypeDifferences.length} primary, ${parameterTypeDifferences.length} parameter, and ${returnArityDifferences.length} return-arity differences.`);
