@@ -24,7 +24,7 @@ assert.equal(outputLimit.ok, true);
 assert.equal(outputLimit.truncated, true);
 assert.ok(Buffer.byteLength(outputLimit.output.join("\n"), "utf8") <= 32);
 
-assert.throws(() => runLuau("return 1", { timeoutMs: runtimeLimits.maxTimeoutMs + 1 }), RangeError);
-assert.throws(() => runLuau("return 1", { maxOutputBytes: 0 }), RangeError);
+await assert.rejects(runLuau("return 1", { timeoutMs: runtimeLimits.maxTimeoutMs + 1 }), RangeError);
+await assert.rejects(runLuau("return 1", { maxOutputBytes: 0 }), RangeError);
 
 console.log("Fairwell isolated Luau runtime tests passed.");
