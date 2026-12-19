@@ -19,7 +19,7 @@ This file is the source of truth for what the Fairwell preview runtime actually 
 | RunService | Event signal objects exist but do not tick automatically |
 | UserInputService | Static desktop defaults (mouse and keyboard enabled, touch disabled) |
 | TweenService | Create returns a preview tween; Play applies target properties immediately and fires Completed |
-| UI preview | Enabled ScreenGui roots under LocalPlayer.PlayerGui; basic Frame, TextLabel, TextButton, TextBox, ImageLabel, ImageButton layout and styling; non-wrapping UIListLayout with UIPadding; UICorner rounded corners and UIStroke outlines |
+| UI preview | Enabled ScreenGui roots under LocalPlayer.PlayerGui sorted by DisplayOrder; basic Frame, TextLabel, TextButton, TextBox, ImageLabel, ImageButton layout and styling; non-wrapping UIListLayout with UIPadding; UICorner rounded corners and UIStroke outlines |
 
 ## Instance classes in the preview shim
 
