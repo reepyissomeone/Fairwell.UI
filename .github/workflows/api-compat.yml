@@ -5,8 +5,7 @@ on:
     paths:
       - "tools/api-compat/**"
       - "data/roblox-*.json"
-      - "docs/ROBLOX_API_COVERAGE.md"
-      - "docs/API_COMPATIBILITY_ENGINE.md"
+      - "docs/**"
       - "README.md"
       - ".github/workflows/api-compat.yml"
   pull_request:
