@@ -50,7 +50,8 @@ try {
   const preview = JSON.parse(snapshotValues[0]);
   const worldChunk = state.loadstring("return __fairwellWorldSnapshot()", "@FairwellWorldSnapshot", true);
   const worldValues = await worldChunk();
-  const world = serializeWorld(JSON.parse(worldValues[0]));
+  const worldPayload = JSON.parse(worldValues[0]);
+  const world = serializeWorld({ children: worldPayload.roots ?? [] });
   parentPort.postMessage({ ok: true, output, values: Array.isArray(values) ? values : [], preview, world, truncated });
 } catch (error) {
   parentPort.postMessage({
