@@ -1,3 +1,6 @@
+import { computeUIListLayout } from "../runtime/ui/layout.mjs";
+import { UDim, Vector2 } from "../runtime/ui/geometry.mjs";
+
 function resolveDimension(dimension, parentLength) {
   return (dimension?.Scale ?? 0) * parentLength + (dimension?.Offset ?? 0);
 }
@@ -10,15 +13,54 @@ function color(value, transparency = 0) {
   return `rgba(${r}, ${g}, ${b}, ${Math.max(0, 1 - transparency)})`;
 }
 
-function renderNode(node, parent, parentRect) {
+function computeChildPositions(node, parentRect) {
+  const layoutNode = node.children?.find(child => child.className === "UIListLayout");
+  if (!layoutNode) return null;
+  const layout = layoutNode.properties ?? {};
+  const paddingNode = node.children?.find(child => child.className === "UIPadding");
+  const padding = paddingNode?.properties ?? {};
+  const toUDim = value => new UDim(value?.Scale ?? 0, value?.Offset ?? 0);
+  const children = (node.children ?? [])
+    .filter(child => !["UIListLayout", "UIPadding", "UICorner", "UIStroke", "UIAspectRatioConstraint"].includes(child.className))
+    .map(child => {
+      const properties = child.properties ?? {};
+      const size = properties.Size ?? { X: {}, Y: {} };
+      return {
+        name: properties.Name ?? child.className,
+        layoutOrder: properties.LayoutOrder ?? 0,
+        size: new Vector2(resolveDimension(size.X, parentRect.width), resolveDimension(size.Y, parentRect.height)),
+        node: child
+      };
+    });
+  try {
+    const result = computeUIListLayout(children, new Vector2(parentRect.width, parentRect.height), {
+      FillDirection: layout.FillDirection?.Name ?? "Vertical",
+      HorizontalAlignment: layout.HorizontalAlignment?.Name ?? "Left",
+      VerticalAlignment: layout.VerticalAlignment?.Name ?? "Top",
+      SortOrder: layout.SortOrder?.Name ?? "LayoutOrder",
+      Padding: toUDim(layout.Padding),
+      uiPadding: {
+        PaddingLeft: toUDim(padding.PaddingLeft),
+        PaddingRight: toUDim(padding.PaddingRight),
+        PaddingTop: toUDim(padding.PaddingTop),
+        PaddingBottom: toUDim(padding.PaddingBottom)
+      }
+    });
+    return new Map(result.placements.map(placement => [placement.child.node, placement.position]));
+  } catch {
+    return null;
+  }
+}
+
+function renderNode(node, parent, parentRect, positionOverride = null) {
   const p = node.properties ?? {};
   const pos = p.Position ?? { X: {}, Y: {} };
   const size = p.Size ?? { X: { Offset: 100 }, Y: { Offset: 100 } };
   const anchor = p.AnchorPoint ?? { X: 0, Y: 0 };
   const width = Math.max(0, resolveDimension(size.X, parentRect.width));
   const height = Math.max(0, resolveDimension(size.Y, parentRect.height));
-  const x = resolveDimension(pos.X, parentRect.width) - (anchor.X ?? 0) * width;
-  const y = resolveDimension(pos.Y, parentRect.height) - (anchor.Y ?? 0) * height;
+  const x = (positionOverride?.x ?? resolveDimension(pos.X, parentRect.width)) - (anchor.X ?? 0) * width;
+  const y = (positionOverride?.y ?? resolveDimension(pos.Y, parentRect.height)) - (anchor.Y ?? 0) * height;
   const element = document.createElement("div");
   element.className = "preview-node";
   element.dataset.className = node.className;
@@ -42,7 +84,11 @@ function renderNode(node, parent, parentRect) {
   if (p.ClipsDescendants) element.style.overflow = "hidden";
   parent.append(element);
   const childRect = { width, height };
-  for (const child of node.children ?? []) renderNode(child, element, childRect);
+  const positions = computeChildPositions(node, childRect);
+  for (const child of node.children ?? []) {
+    if (["UIListLayout", "UIPadding", "UICorner", "UIStroke", "UIAspectRatioConstraint"].includes(child.className)) continue;
+    renderNode(child, element, childRect, positions?.get(child) ?? null);
+  }
 }
 
 export function renderPreview(snapshot, stage) {
