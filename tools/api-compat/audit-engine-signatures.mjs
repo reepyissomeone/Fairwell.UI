@@ -61,6 +61,13 @@ function documentedReturnType(yaml, className, memberName) {
   return firstType(match?.[1] ?? null, /^      - type:\s*(.+)$/m);
 }
 
+function documentedReturnTypes(yaml, className, memberName) {
+  const item = findItem(yaml, "methods", className + ":" + memberName);
+  if (!item) return null;
+  const match = /^    returns:\s*\n([\s\S]*?)(?=^    [a-z_]+:|\s*$)/m.exec(item);
+  if (!match) return null;
+  return [...match[1].matchAll(/^      - type:\s*(.+)$/gm)].map(entry => entry[1].trim().replace(/^["']|["']$/g, ""));
+}
 function documentedParameterType(yaml, className, memberName, parameterName) {
   const item = findItem(yaml, "methods", className + ":" + memberName);
   if (!item) return null;
@@ -126,6 +133,18 @@ for (const difference of report.parameterTypeDifferences) {
   difference.referenceStatus = statusFor(referenceType, difference.baseline, difference.current);
 }
 
+for (const difference of report.returnArityDifferences ?? []) {
+  const yaml = referenceByClass.get(difference.class);
+  const referenceTypes = yaml ? documentedReturnTypes(yaml, difference.class, difference.member) : null;
+  difference.referenceClassDocumented = Boolean(yaml);
+  difference.referenceMemberDocumented = Boolean(yaml && findItem(yaml, "methods", difference.class + ":" + difference.member));
+  difference.referenceReturnTypes = referenceTypes;
+  difference.referenceStatus = !referenceTypes ? "not-documented"
+    : referenceTypes.some(type => type.toLowerCase() === "tuple") ? "tuple-documented"
+    : referenceTypes.length === difference.currentCount ? "current-arity-matches"
+    : referenceTypes.length === difference.baselineCount ? "baseline-arity-matches"
+    : "matches-neither";
+}
 const tally = list => list.reduce((counts, item) => {
   counts[item.referenceStatus] = (counts[item.referenceStatus] ?? 0) + 1;
   return counts;
@@ -142,6 +161,11 @@ report.referenceAudit = {
     entriesWithClassDocs: report.parameterTypeDifferences.filter(item => item.referenceClassDocumented).length,
     entriesWithMethodDocs: report.parameterTypeDifferences.filter(item => item.referenceMemberDocumented).length,
     entriesWithParameterDocs: report.parameterTypeDifferences.filter(item => item.referenceParameterDocumented).length
+  },
+  returnArity: {
+    statuses: tally(report.returnArityDifferences ?? []),
+    entriesWithClassDocs: (report.returnArityDifferences ?? []).filter(item => item.referenceClassDocumented).length,
+    entriesWithMethodDocs: (report.returnArityDifferences ?? []).filter(item => item.referenceMemberDocumented).length
   }
 };
 fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + "\n");
