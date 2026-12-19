@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { UDim, Vector2 } from "./geometry.mjs";
-import { resolveUIPadding, computeUIListLayout } from "./layout.mjs";
+import { UDim, UDim2, Vector2 } from "./geometry.mjs";
+import { resolveUIPadding, computeUIListLayout, computeUIGridLayout } from "./layout.mjs";
 
 const padding = resolveUIPadding(new Vector2(300, 200), {
   PaddingLeft: new UDim(0, 10),
@@ -38,6 +38,36 @@ assert.equal(horizontal.placements[0].child.name, "First");
 assert.deepEqual(horizontal.placements[0].position, new Vector2(0, 25));
 assert.deepEqual(horizontal.placements[1].position, new Vector2(65, 30));
 assert.equal(horizontal.overflow, true);
+
+
+const grid = computeUIGridLayout([
+  { name: "C", layoutOrder: 3 },
+  { name: "A", layoutOrder: 1 },
+  { name: "B", layoutOrder: 2 }
+], new Vector2(220, 140), {
+  FillDirection: "Horizontal",
+  SortOrder: "LayoutOrder",
+  CellSize: new UDim2(0, 100, 0, 50),
+  CellPadding: new UDim2(0, 10, 0, 10)
+});
+assert.equal(grid.placements[0].child.name, "A");
+assert.deepEqual(grid.placements[0].position, new Vector2(0, 0));
+assert.deepEqual(grid.placements[1].position, new Vector2(110, 0));
+assert.deepEqual(grid.placements[2].position, new Vector2(0, 60));
+assert.deepEqual(grid.placements[0].size, new Vector2(100, 50));
+
+const verticalGrid = computeUIGridLayout([
+  { name: "A" }, { name: "B" }, { name: "C" }
+], new Vector2(220, 140), {
+  FillDirection: "Vertical",
+  FillDirectionMaxCells: 2,
+  StartCorner: "BottomRight",
+  CellSize: new UDim2(0, 100, 0, 50),
+  CellPadding: new UDim2(0, 10, 0, 10)
+});
+assert.deepEqual(verticalGrid.placements[0].position, new Vector2(120, 90));
+assert.deepEqual(verticalGrid.placements[1].position, new Vector2(120, 30));
+assert.deepEqual(verticalGrid.placements[2].position, new Vector2(10, 90));
 
 assert.throws(() => computeUIListLayout(children, new Vector2(10, 10), { FillDirection: "Diagonal" }), /FillDirection/);
 assert.throws(() => computeUIListLayout([{ name: "bad", size: { x: -1, y: 2 } }], new Vector2(10, 10)), /negative/);
