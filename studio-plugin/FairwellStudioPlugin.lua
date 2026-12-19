@@ -112,9 +112,7 @@ local function getTargetContainer()
     local starterPlayer = game:GetService("StarterPlayer")
     local container = starterPlayer:FindFirstChild("StarterPlayerScripts")
     if not container then
-        container = Instance.new("StarterPlayerScripts")
-        container.Name = "StarterPlayerScripts"
-        container.Parent = starterPlayer
+        error("StarterPlayerScripts is missing under StarterPlayer. Add the default container in Explorer and try again.")
     end
     return container
 end
@@ -126,7 +124,11 @@ installButton.Activated:Connect(function()
         return
     end
 
-    local container = getTargetContainer()
+    local containerOk, container = pcall(getTargetContainer)
+    if not containerOk then
+        setStatus(tostring(container), true)
+        return
+    end
     local target = container:FindFirstChild("FairwellClient")
     local created = false
     if target and not target:IsA("LocalScript") then
