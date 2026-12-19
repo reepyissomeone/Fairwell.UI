@@ -1,0 +1,93 @@
+# Reference Data Schema
+
+This document describes the top-level structures and important fields of the JSON reference datasets currently committed to Fairwell.UI. It is intended for tooling authors. The data files are the source of truth; this page must be updated if their schemas change.
+
+## Studio Full API Dump
+
+File: `data/roblox-engine-full-api-dump.json`
+
+Top-level keys:
+- `Version`: Studio build/version string represented by the snapshot.
+- `Classes`: array of class records.
+- `Enums`: array of enum records.
+
+### Class records
+
+Class records currently contain:
+- `Name`: class name.
+- `Superclass`: parent class name, or the root marker.
+- `Tags`: class-level tags.
+- `MemoryCategory`: memory category.
+- `Members`: array of declared member records.
+
+A class record lists members declared on that class. It does not duplicate inherited members. Resolve inheritance by following `Superclass` until the root marker, with cycle protection. When flattening the hierarchy, preserve the class where each member was declared.
+
+### Member records
+
+Member records use `MemberType` to distinguish `Property`, `Function`, `Event`, and `Callback`. Depending on the member, fields may include:
+- `Name`, `Category`, and `Tags`;
+- `ValueType` for properties;
+- `Parameters` and `ReturnType` for functions/callbacks;
+- `Security`, either a single security string or a read/write object;
+- `Capabilities`, `ThreadSafety`, and `Serialization`;
+- `Default`, `CanYield`, and other metadata where applicable.
+
+Type objects use `Name` and `Category`. A category can identify a class, enum, primitive, datatype, or another API type. Do not assume every type object has a class name or that every member has every metadata field.
+
+For property security, read and write permissions can differ. A consumer should preserve both values and should not collapse them into one permission.
+
+### Enum records
+
+Enum records contain `Name` and `Items`. Each item has its own name and numeric value, with additional metadata where present. Do not assume enum item ordering is alphabetic; preserve source order when it is semantically relevant.
+
+## Engine API manifest
+
+File: `data/roblox-engine-api-manifest.json`
+
+The manifest contains:
+- `schemaVersion` and `generatedAt`;
+- `description` and `sources`;
+- `counts` for the full dump and public documentation;
+- `publicDocumentationNames` for published category name indexes;
+- `fullDumpClassNames` and `fullDumpEnumNames`;
+- `interpretation`, `referenceFiles`, and `coverageNotes`.
+
+The manifest is a generated index and provenance record. It is not a replacement for member-level data in the Full API Dump or the full text in the official reference bundles.
+
+## Official Creator Hub reference bundles
+
+Files:
+- `data/roblox-datatypes-reference-01.json`
+- `data/roblox-datatypes-reference-02.json`
+- `data/roblox-datatypes-reference-03.json`
+- `data/roblox-datatypes-globals-libraries-reference-01.json`
+- `data/roblox-libraries-reference-02.json`
+
+Each bundle contains `sourceCommit`, `category`, and `items`. The `items` object maps reference filenames/paths to the original Markdown/YAML reference content as text. Keep this content intact when regenerating bundles; it is source documentation, not a normalized member database.
+
+## Open Cloud OpenAPI and manifest
+
+Files:
+- `data/roblox-open-cloud-openapi.json`
+- `data/roblox-open-cloud-api-manifest.json`
+
+The OpenAPI document follows OpenAPI 3.x structure and includes paths, operations, schemas, tags, components, and security declarations.
+
+The manifest contains:
+- `schemaVersion`, `generatedAt`, and `source`;
+- `counts`, `securitySchemes`, and `scopes`;
+- `operations`, a flattened index of operation records.
+
+Operation index records include `path`, `method`, `operationId`, `summary`, `tags`, and `deprecated`. The full OpenAPI document is required to inspect request/response bodies, parameters, schema definitions, and exact security requirements. The compact manifest is intended for search and navigation.
+
+## Consumer requirements
+
+1. Treat absent fields as unknown or not supplied; do not fabricate defaults.
+2. Preserve source casing and exact enum/class/member names.
+3. Resolve class inheritance explicitly and protect against cycles.
+4. Preserve security, capability, thread-safety, deprecation, and hidden metadata.
+5. Distinguish published public reference names from the broader Studio dump.
+6. Distinguish Engine API operations from Open Cloud operations.
+7. Validate regenerated data and update the count tables and source provenance together.
+
+For query commands and interpretation examples, see [the API Reference Guide](API_REFERENCE_GUIDE.md). For the current snapshot counts and sources, see [the Full Roblox API Inventory](ROBLOX_API_COVERAGE.md).
