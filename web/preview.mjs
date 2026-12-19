@@ -81,6 +81,20 @@ function renderNode(node, parent, parentRect, positionOverride = null) {
   } else if (node.className === "ImageLabel" || node.className === "ImageButton") {
     element.classList.add("image-node");
   }
+  const corner = (node.children ?? []).find(child => child.className === "UICorner");
+  if (corner) {
+    const radius = corner.properties?.CornerRadius ?? {};
+    const radiusPx = Math.max(0, (radius.Scale ?? 0) * Math.min(width, height) + (radius.Offset ?? 0));
+    element.style.borderRadius = `${radiusPx}px`;
+  }
+  const stroke = (node.children ?? []).find(child => child.className === "UIStroke");
+  if (stroke) {
+    const strokeProps = stroke.properties ?? {};
+    const thickness = Math.max(0, strokeProps.Thickness ?? 1);
+    element.style.outline = `${thickness}px solid ${color(strokeProps.Color, strokeProps.Transparency ?? 0)}`;
+    element.style.outlineOffset = `${-thickness}px`;
+    if (corner) element.style.overflow = "visible";
+  }
   if (p.ClipsDescendants) element.style.overflow = "hidden";
   parent.append(element);
   const childRect = { width, height };
