@@ -88,7 +88,7 @@ local function inspect(player: Player)
   player:Ki
 end
 `.trimEnd();
-const typedParameter = getCompletions(typedParameterSource, typedParameterSource.indexOf("\\nend"));
+const typedParameter = getCompletions(typedParameterSource, typedParameterSource.indexOf("\nend"));
 assert.equal(typedParameter.className, "Player");
 assert.ok(typedParameter.results.some(item => item.name === "Kick"));
 
