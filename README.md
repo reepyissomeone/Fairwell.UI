@@ -33,7 +33,7 @@ A reusable UI library and Roblox API tooling foundation for Fairwell projects. T
 
 | Dataset | File | Purpose |
 |---|---|---|
-| Studio Full API Dump | `data/roblox-engine-full-api-dump.json` | Classes, members, signatures, enums, security, capabilities, and thread-safety metadata |
+| Studio Full API Dump | `data/roblox-engine-full-api-dump.json` | Classes, members, precise named signatures, multi-value return lists, enums, security, capabilities, and thread-safety metadata |
 | Engine API manifest | `data/roblox-engine-api-manifest.json` | Name indexes, official reference categories, provenance, and counts |
 | Official Creator Docs reference pages | `data/roblox-engine-reference-*.json` | 51 shards containing all published class, datatype, enum, global, and library reference pages |
 | Open Cloud OpenAPI | `data/roblox-open-cloud-openapi.json` | Published Open Cloud paths, operations, schemas, auth declarations, and scopes |
