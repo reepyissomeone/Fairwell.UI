@@ -25,7 +25,7 @@ Only install plugin code you have reviewed and trust. The source is included in 
 ## Send a script from Fairwell.UI
 
 1. Open the [Fairwell.UI web client](https://reepyissomeone.github.io/Fairwell.UI/).
-2. Put your script in the editor. Use **Copy for Studio** (or **Save .luau** if clipboard access is unavailable).
+2. Put your script in the editor. Use **Copy for Roblox** (or **Save .luau** if clipboard access is unavailable).
 3. In Studio, click **Fairwell Studio** and paste the source into the large code box.
 4. Click **Install / Update LocalScript**.
 5. Click **Play** in Studio to run the LocalScript.
