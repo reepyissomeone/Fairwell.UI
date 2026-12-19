@@ -191,3 +191,39 @@ label.Parent = gui
   await expect(label).toHaveCSS("justify-content", "center");
   await expect(label).toHaveCSS("align-items", "flex-start");
 });
+
+
+test("ScrollingFrame exposes native scrolling for its configured canvas", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#source-editor").fill(`
+local gui = Instance.new("ScreenGui")
+gui.Parent = game:GetService("Players").LocalPlayer.PlayerGui
+local scroll = Instance.new("ScrollingFrame")
+scroll.Name = "InventoryScroll"
+scroll.Size = UDim2.fromOffset(180, 120)
+scroll.CanvasSize = UDim2.fromOffset(360, 420)
+scroll.ScrollingDirection = Enum.ScrollingDirection.Y
+scroll.Parent = gui
+local item = Instance.new("Frame")
+item.Name = "LastItem"
+item.Position = UDim2.fromOffset(10, 350)
+item.Size = UDim2.fromOffset(120, 40)
+item.Parent = scroll
+`);
+  await page.locator("#run-script").click();
+  await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
+  const scroll = page.locator('#preview-stage .preview-node[data-class-name="ScrollingFrame"]');
+  await expect(scroll).toHaveCount(1);
+  await expect(scroll).toHaveCSS("overflow-y", "auto");
+  await expect(scroll).toHaveCSS("overflow-x", "hidden");
+  const dimensions = await scroll.evaluate(element => ({
+    scrollHeight: element.scrollHeight,
+    clientHeight: element.clientHeight,
+    scrollWidth: element.scrollWidth,
+    clientWidth: element.clientWidth
+  }));
+  expect(dimensions.scrollHeight).toBeGreaterThan(dimensions.clientHeight);
+  expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth + 1);
+  await scroll.evaluate(element => { element.scrollTop = 200; });
+  await expect.poll(() => scroll.evaluate(element => element.scrollTop)).toBe(200);
+});
