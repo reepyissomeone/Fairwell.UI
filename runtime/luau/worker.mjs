@@ -40,7 +40,10 @@ try {
   const chunk = state.loadstring(workerData.source, workerData.chunkName, true);
   if (typeof chunk !== "function") throw new Error(String(chunk));
   const values = await chunk();
-  parentPort.postMessage({ ok: true, output, values: Array.isArray(values) ? values : [], truncated });
+  const snapshotChunk = state.loadstring("return __fairwellSnapshot()", "@FairwellSnapshot", true);
+  const snapshotValues = await snapshotChunk();
+  const preview = JSON.parse(snapshotValues[0]);
+  parentPort.postMessage({ ok: true, output, values: Array.isArray(values) ? values : [], preview, truncated });
 } catch (error) {
   parentPort.postMessage({
     ok: false,
