@@ -37,8 +37,10 @@ jobs:
           node --check tools/api-compat/api-database.mjs
           node --check tools/api-compat/index.mjs
           node --check tools/api-compat/autocomplete.mjs
+          node --check tools/api-compat/editor-service.mjs
       - name: Run compatibility engine regression tests
         run: node tools/api-compat/test.mjs
+          node tools/api-compat/editor-service.test.mjs
       - name: Validate API snapshot
         run: node tools/api-compat/validate-api-dump.mjs
       - name: Smoke test API query tools
