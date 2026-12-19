@@ -5,8 +5,10 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const sourceRepo = "MaximumADHD/Roblox-Client-Tracker";
-const sourcePath = "API-Dump-2.json";
-const sourceUrl = `https://raw.githubusercontent.com/${sourceRepo}/roblox/${sourcePath}`;
+const signatureCommit = "ddcf74d555ced9240abd534f421ea8d9449a86e2";
+const signatureUrl = `https://raw.githubusercontent.com/${sourceRepo}/${signatureCommit}/Full-API-Dump.json`;
+const metadataPath = "API-Dump-2.json";
+const metadataUrl = `https://raw.githubusercontent.com/${sourceRepo}/roblox/${metadataPath}`;
 const commitUrl = `https://api.github.com/repos/${sourceRepo}/commits/roblox`;
 
 async function fetchText(url, headers = {}) {
@@ -14,21 +16,21 @@ async function fetchText(url, headers = {}) {
   if (!response.ok) throw new Error(`Fetch failed (${response.status}) for ${url}`);
   return response.text();
 }
-
-const [sourceText, commitText] = await Promise.all([
-  fetchText(sourceUrl),
+const [signatureText, metadataText, commitText] = await Promise.all([
+  fetchText(signatureUrl),
+  fetchText(metadataUrl),
   fetchText(commitUrl, { Accept: "application/vnd.github+json" })
 ]);
-const source = JSON.parse(sourceText);
+const dump = JSON.parse(signatureText);
+const metadata = JSON.parse(metadataText);
 const commit = JSON.parse(commitText);
-if (!Array.isArray(source.classes) || !Array.isArray(source.enums)) {
-  throw new Error("The upstream API-Dump-2.json format was not recognized.");
+if (!Array.isArray(dump.Classes) || !Array.isArray(dump.Enums) ||
+    !Array.isArray(metadata.classes) || !Array.isArray(metadata.enums)) {
+  throw new Error("The upstream Roblox API dump format was not recognized.");
 }
 
-const classNames = new Set(source.classes.map(item => item.name));
-const enumNames = new Set(source.enums.map(item => item.name));
-const primitives = new Set(["bool", "buffer", "double", "float", "int", "int64", "null", "string"]);
-const groups = new Set(["Array", "Dictionary", "Map", "Tuple", "Variant"]);
+const metadataClasses = new Map(metadata.classes.map(cls => [cls.name, cls]));
+const metadataEnums = new Map(metadata.enums.map(en => [en.name, en]));
 const normalizeSecurity = value => ({
   None: "None",
   Plugin: "PluginSecurity",
@@ -38,104 +40,62 @@ const normalizeSecurity = value => ({
   NotAccessible: "NotAccessibleSecurity"
 }[value] ?? value ?? "None");
 
-function normalizeType(raw) {
-  if (!raw) return null;
-  const name = raw.type ?? raw.name ?? "unknown";
-  const baseName = name.endsWith("?") ? name.slice(0, -1) : name;
-  const category = raw.isEnum || enumNames.has(baseName) ? "Enum"
-    : classNames.has(baseName) ? "Class"
-    : groups.has(baseName) ? "Group"
-    : primitives.has(baseName) ? "Primitive"
-    : "DataType";
-  return {
-    Category: category,
-    Name: baseName,
-    ...(name.endsWith("?") ? { Nullable: true } : {}),
-    ...(raw.isEnum !== undefined ? { IsEnum: raw.isEnum } : {})
-  };
-}
+const classes = dump.Classes.map(cls => {
+  const latestClass = metadataClasses.get(cls.Name);
+  if (!latestClass) throw new Error(`Class missing from current metadata dump: ${cls.Name}`);
+  cls.IsUserFacing = latestClass.isUserFacing ?? null;
+  cls.IsPublic = latestClass.isPublic ?? null;
+  cls.IsScriptCreatable = latestClass.isScriptCreatable ?? null;
+  if (latestClass.security !== undefined) cls.Security = normalizeSecurity(latestClass.security);
+  if (latestClass.capabilities) cls.Capabilities = latestClass.capabilities;
 
-function normalizeParameter(raw, index) {
-  return {
-    Name: raw.identifier ?? raw.name ?? `arg${index + 1}`,
-    Type: normalizeType(raw),
-    ...(raw.defaultValue !== undefined ? { Default: raw.defaultValue, IsOptional: true } : {})
-  };
-}
+  const latestMembers = new Map(latestClass.members.map(member => [member.name, member]));
+  for (const member of cls.Members) {
+    const current = latestMembers.get(member.Name);
+    if (!current) throw new Error(`Member missing from current metadata dump: ${cls.Name}.${member.Name}`);
+    member.IsUserFacing = current.isUserFacing ?? null;
+    member.IsPublic = current.isPublic ?? null;
+    member.IsScriptable = current.isScriptable ?? null;
+    member.IsReplicated = current.isReplicated ?? null;
+    member.IsSerialized = current.isSerialized ?? null;
+    if (current.simulationAccess !== undefined) member.SimulationAccess = current.simulationAccess;
+    if (current.capabilities) member.Capabilities = current.capabilities;
+    if (current.writeCapabilities) member.WriteCapabilities = current.writeCapabilities;
+    if (current.threadSafety) member.CurrentThreadSafety = current.threadSafety;
+    if (current.releaseState) member.ReleaseState = current.releaseState;
+    if (current.replacedWith) member.ReplacedWith = current.replacedWith;
+    if (current.deprecated) member.Deprecated = true;
+    if (current.isAsync !== undefined) member.IsAsync = current.isAsync;
+    if (current.isYieldable !== undefined) member.IsYieldable = current.isYieldable;
+    if (current.isCustom !== undefined) member.IsCustom = current.isCustom;
 
-function normalizeMember(member) {
-  const rawType = member.type;
-  const isFunctionLike = rawType?.name === "function";
-  const tags = [];
-  if (member.deprecated) tags.push("Deprecated");
-  if (member.isScriptable === false) tags.push("NotScriptable");
-  if (member.releaseState === "Ephemeral") tags.push("Ephemeral");
-  const normalized = {
-    Name: member.name,
-    MemberType: member.memberType,
-    IsUserFacing: member.isUserFacing ?? null,
-    IsPublic: member.isPublic ?? null,
-    IsScriptable: member.isScriptable ?? null,
-    IsReplicated: member.isReplicated ?? null,
-    IsSerialized: member.isSerialized ?? null,
-    ...(member.threadSafety ? { ThreadSafety: member.threadSafety } : {}),
-    ...(member.simulationAccess !== undefined ? { SimulationAccess: member.simulationAccess } : {}),
-    ...(member.capabilities ? { Capabilities: member.capabilities } : {}),
-    ...(member.writeCapabilities ? { WriteCapabilities: member.writeCapabilities } : {}),
-    ...(member.releaseState ? { ReleaseState: member.releaseState } : {}),
-    ...(member.replacedWith ? { ReplacedWith: member.replacedWith } : {}),
-    ...(member.deprecated ? { Deprecated: true } : {}),
-    ...(member.isAsync !== undefined ? { IsAsync: member.isAsync } : {}),
-    ...(member.isYieldable !== undefined ? { IsYieldable: member.isYieldable } : {}),
-    ...(member.isCustom !== undefined ? { IsCustom: member.isCustom } : {}),
-    ...(tags.length ? { Tags: tags } : {})
-  };
-
-  if (member.memberType === "Property") {
-    normalized.ValueType = normalizeType(rawType);
-    if (rawType?.defaultValue !== undefined) normalized.Default = rawType.defaultValue;
-    if (rawType?.defaultValueMissingReason) normalized.DefaultValueMissingReason = rawType.defaultValueMissingReason;
-    if (member.readSecurity !== undefined || member.writeSecurity !== undefined) {
-      normalized.Security = {
-        Read: normalizeSecurity(member.readSecurity),
-        Write: normalizeSecurity(member.writeSecurity)
+    if (current.readSecurity !== undefined || current.writeSecurity !== undefined) {
+      const previous = typeof member.Security === "object" ? member.Security : { Read: member.Security ?? "None", Write: member.Security ?? "None" };
+      member.Security = {
+        Read: current.readSecurity !== undefined ? normalizeSecurity(current.readSecurity) : previous.Read ?? "None",
+        Write: current.writeSecurity !== undefined ? normalizeSecurity(current.writeSecurity) : previous.Write ?? "None"
       };
+    } else if (current.security !== undefined) {
+      member.Security = normalizeSecurity(current.security);
     }
-  } else {
-    const args = isFunctionLike ? rawType.arguments ?? [] : [];
-    const results = isFunctionLike ? rawType.results ?? [] : [];
-    normalized.Parameters = args.map(normalizeParameter);
-    if (results.length) {
-      normalized.ReturnType = normalizeType(results[0]);
-      normalized.ReturnTypes = results.map(normalizeType);
-    }
-    if (member.security !== undefined) normalized.Security = normalizeSecurity(member.security);
-  }
-  if (member.security !== undefined && normalized.Security === undefined) normalized.Security = normalizeSecurity(member.security);
-  return normalized;
-}
 
-const classes = source.classes.map(cls => {
-  const tags = [];
-  if (cls.isScriptCreatable === false) tags.push("NotCreatable");
-  const members = cls.members.map(normalizeMember);
-  return {
-    Name: cls.name,
-    Superclass: cls.baseClass ?? "<<<ROOT>>>",
-    IsUserFacing: cls.isUserFacing ?? null,
-    IsPublic: cls.isPublic ?? null,
-    IsScriptCreatable: cls.isScriptCreatable ?? null,
-    ...(cls.security ? { Security: normalizeSecurity(cls.security) } : {}),
-    ...(cls.capabilities ? { Capabilities: cls.capabilities } : {}),
-    ...(tags.length ? { Tags: tags } : {}),
-    Members: members
-  };
+    const tags = new Set(Array.isArray(member.Tags) ? member.Tags.filter(tag => typeof tag === "string") : []);
+    if (current.deprecated) tags.add("Deprecated");
+    if (current.isScriptable === false) tags.add("NotScriptable");
+    if (current.releaseState === "Ephemeral") tags.add("Ephemeral");
+    if (tags.size) member.Tags = [...tags];
+  }
+  return cls;
 });
-const enums = source.enums.map(en => ({
-  Name: en.name,
-  IsUserFacing: en.isUserFacing ?? null,
-  Items: Object.entries(en.items ?? {}).map(([Name, Value]) => ({ Name, Value }))
-}));
+
+const enums = dump.Enums.map(en => {
+  const latest = metadataEnums.get(en.Name);
+  if (!latest) throw new Error(`Enum missing from current metadata dump: ${en.Name}`);
+  en.IsUserFacing = latest.isUserFacing ?? null;
+  en.Items = Object.entries(latest.items ?? {}).map(([Name, Value]) => ({ Name, Value }));
+  return en;
+});
+
 const memberTypeCounts = {};
 const threadSafetyCounts = {};
 const securityCounts = {};
@@ -151,34 +111,33 @@ for (const cls of classes) {
       const key = typeof member.Security === "object" ? JSON.stringify(member.Security) : member.Security;
       securityCounts[key] = (securityCounts[key] ?? 0) + 1;
     }
-    for (const tag of member.Tags ?? []) memberTagCounts[tag] = (memberTagCounts[tag] ?? 0) + 1;
+    for (const tag of member.Tags ?? []) if (typeof tag === "string") memberTagCounts[tag] = (memberTagCounts[tag] ?? 0) + 1;
   }
-  for (const tag of cls.Tags ?? []) classTagCounts[tag] = (classTagCounts[tag] ?? 0) + 1;
+  for (const tag of cls.Tags ?? []) if (typeof tag === "string") classTagCounts[tag] = (classTagCounts[tag] ?? 0) + 1;
 }
 const enumItemCount = enums.reduce((sum, en) => sum + en.Items.length, 0);
-const classMap = new Map(classes.map(cls => [cls.Name, cls]));
-function inheritsFromService(name, seen = new Set()) {
-  if (name === "ServiceProvider") return true;
-  if (!name || name === "<<<ROOT>>>" || seen.has(name)) return false;
-  seen.add(name);
-  const cls = classMap.get(name);
-  return cls ? inheritsFromService(cls.Superclass, seen) : false;
-}
-const services = classes.filter(cls => inheritsFromService(cls.Name)).length;
-const dump = { Version: 2, Classes: classes, Enums: enums };
 const manifestPath = path.join(root, "data/roblox-engine-api-manifest.json");
 const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 manifest.schemaVersion = 2;
 manifest.generatedAt = new Date().toISOString().slice(0, 10);
-manifest.description = "Roblox Engine API catalog using the current Studio API-Dump-2 snapshot plus the separately pinned official Creator Hub reference index.";
+manifest.description = "Roblox Engine API catalog combining precise typed signatures from the pinned Full-API-Dump with current scriptability, visibility, capabilities, replication, and release-state metadata from API-Dump-2.";
 manifest.sources.fullApiDump = {
-  url: sourceUrl,
+  url: signatureUrl,
+  repository: sourceRepo,
+  commit: signatureCommit,
+  commitDate: "2026-12-14T22:05:49Z",
+  build: "0.751.0.7511587",
+  path: "Full-API-Dump.json",
+  note: "Third-party automated mirror of the Roblox Studio Full-API-Dump output; not a Roblox-operated repository. Retained as the precise signature/type baseline."
+};
+manifest.sources.currentMetadataOverlay = {
+  url: metadataUrl,
   repository: sourceRepo,
   commit: commit.sha,
   commitDate: commit.commit?.committer?.date ?? commit.commit?.author?.date ?? null,
   build: commit.commit?.message?.trim() ?? null,
-  path: sourcePath,
-  note: "Third-party automated mirror of Roblox Studio's API-Dump-2 output; not a Roblox-operated repository. This source adds explicit public, user-facing, scriptable, replication, serialization, capability, and release-state metadata."
+  path: metadataPath,
+  note: "Current API-Dump-2 metadata overlay. This source has the latest visibility, scriptability, capability, replication, serialization, deprecation, and ephemeral-release flags, but generalizes return/parameter types for 364 members; precise types are retained from Full-API-Dump."
 };
 manifest.fullDumpClassNames = classes.map(cls => cls.Name).sort();
 manifest.fullDumpEnumNames = enums.map(en => en.Name).sort();
@@ -187,7 +146,7 @@ manifest.counts.fullDump = {
   enums: enums.length,
   members: memberCount,
   enumItems: enumItemCount,
-  services,
+  services: classTagCounts.Service ?? 0,
   memberTypes: memberTypeCounts,
   threadSafety: threadSafetyCounts,
   security: securityCounts,
@@ -201,14 +160,15 @@ manifest.counts.fullDump = {
   ephemeralMembers: classes.reduce((sum, cls) => sum + cls.Members.filter(member => member.ReleaseState === "Ephemeral").length, 0)
 };
 manifest.interpretation = {
-  publicDocsVsDump: "The public Creator Hub index lists documented APIs. The Studio API-Dump-2 includes additional internal, hidden, deprecated, non-scriptable, or otherwise undocumented engine entries. Presence in the dump does not imply availability to ordinary experience scripts.",
-  security: "Preserve read/write security and member scriptability. Plugin, RobloxScript, RobloxEngine, LocalUser, and NotAccessible security levels are not ordinary public script permissions.",
-  capabilities: "Capabilities and writeCapabilities can further restrict sandboxed script operations and must not be discarded.",
+  publicDocsVsDump: "The public Creator Hub index lists documented APIs. The Studio Full-API-Dump includes additional internal, hidden, deprecated, non-scriptable, or otherwise undocumented engine entries. Presence in the dump does not imply availability to ordinary experience scripts.",
+  security: "Preserve read/write security and member scriptability. PluginSecurity, RobloxScriptSecurity, RobloxSecurity, LocalUserSecurity, and NotAccessibleSecurity are not ordinary public script permissions.",
+  capabilities: "Capabilities and WriteCapabilities can further restrict sandboxed script operations and must not be discarded.",
   threadSafety: "ThreadSafety metadata must be respected by parallel Luau/Actor execution.",
   releaseState: "Ephemeral methods can change or be removed without the normal deprecation guarantee; surface ReleaseState and ReplacedWith metadata.",
-  scriptability: "IsPublic, IsUserFacing, IsScriptable, and IsScriptCreatable are distinct metadata signals and must not be conflated."
+  scriptability: "IsPublic, IsUserFacing, IsScriptable, and IsScriptCreatable are distinct metadata signals and must not be conflated.",
+  signaturePrecedence: "The current API-Dump-2 snapshot generalizes type information for some members. Keep precise parameter and return types from Full-API-Dump unless a later source provides equal or greater specificity."
 };
-manifest.coverageNotes.fullApiDump = "The current API-Dump-2 snapshot includes class/member signatures, enum values, public/user-facing/scriptable flags, read/write security, capabilities, thread safety, replication, serialization, simulation access, deprecation, and ephemeral release state.";
-fs.writeFileSync(path.join(root, "data/roblox-engine-full-api-dump.json"), JSON.stringify(dump, null, 2) + "\n");
+manifest.coverageNotes.fullApiDump = "The Full-API-Dump supplies typed class/member signatures and enum names; the current API-Dump-2 overlay adds public/user-facing/scriptable flags, capabilities, replication, serialization, simulation access, deprecation, replacement, and ephemeral release state.";
+fs.writeFileSync(path.join(root, "data/roblox-engine-full-api-dump.json"), JSON.stringify({ Version: 2, Classes: classes, Enums: enums }, null, 2) + "\n");
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
-console.log(`Synced Engine API build ${manifest.sources.fullApiDump.build}: ${classes.length} classes, ${memberCount} members, ${enums.length} enums, ${enumItemCount} enum items.`);
+console.log(`Merged precise signatures for ${classes.length} classes and ${memberCount} members; refreshed ${enumItemCount} enum items and current metadata from ${commit.sha}.`);
