@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Fairwell Luau runtime and Roblox API compatibility tooling",
   "scripts": {
-    "test:luau": "node runtime/luau/runner.test.mjs && node runtime/luau/cli.test.mjs && node studio-plugin/bridge.test.mjs && node roblox/runtime.test.mjs && node roblox/inject-place-scripts.test.mjs",
+    "test:luau": "node runtime/luau/runner.test.mjs && node runtime/luau/cli.test.mjs && node studio-plugin/bridge.test.mjs && node roblox/runtime.test.mjs && node roblox/inject-place-scripts.test.mjs && node runtime/world/snapshot.test.mjs && node web/world-preview.test.mjs",
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
