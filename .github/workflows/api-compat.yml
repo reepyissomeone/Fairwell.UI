@@ -53,6 +53,7 @@ jobs:
           node --check runtime/ui/layout.mjs
           node --check runtime/luau/runner.mjs
           node --check runtime/luau/worker.mjs
+          node --check runtime/luau/cli.mjs
       - name: Run runtime and compatibility regression tests
         run: |
           npm run test:luau
