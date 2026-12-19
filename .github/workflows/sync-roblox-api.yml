@@ -6,6 +6,7 @@ on:
       - "tools/api-compat/sync-open-cloud.mjs"
       - "tools/api-compat/sync-engine-api.mjs"
       - "tools/api-compat/sync-engine-reference.mjs"
+      - "tools/api-compat/audit-engine-signatures.mjs"
       - ".github/workflows/sync-roblox-api.yml"
   schedule:
     - cron: "17 6 * * *"
@@ -30,6 +31,8 @@ jobs:
         run: node tools/api-compat/sync-engine-api.mjs
       - name: Refresh all official Engine reference pages
         run: node tools/api-compat/sync-engine-reference.mjs
+      - name: Audit signature differences against official Creator Docs
+        run: node tools/api-compat/audit-engine-signatures.mjs
       - name: Commit snapshot updates
         run: |
           git config user.name "github-actions[bot]"
