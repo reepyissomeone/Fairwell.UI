@@ -133,3 +133,16 @@ export function suggestEnumItems(enumName, prefix = "", limit = 50) {
     .filter(item => item.Name.toLowerCase().startsWith(query))
     .slice(0, Math.max(1, Math.min(200, limit)));
 }
+
+
+export function isClassAssignableTo(actualClass, expectedClass) {
+  if (!actualClass || !expectedClass || !classes.has(actualClass) || !classes.has(expectedClass)) return false;
+  const seen = new Set();
+  let current = classes.get(actualClass);
+  while (current && !seen.has(current.Name)) {
+    if (current.Name === expectedClass) return true;
+    seen.add(current.Name);
+    current = current.Superclass && current.Superclass !== "<<<ROOT>>>" ? classes.get(current.Superclass) : null;
+  }
+  return false;
+}
