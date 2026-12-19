@@ -20,6 +20,13 @@ on:
       - ".github/workflows/sync-roblox-api.yml"
   pull_request:
     paths:
+      - "web/**"
+      - "public/**"
+      - "manifest.webmanifest"
+      - "tests/e2e/**"
+      - "playwright.config.mjs"
+      - "index.html"
+      - "vite.config.mjs"
       - "tools/api-compat/**"
       - "runtime/**"
       - "data/roblox-*.json"
