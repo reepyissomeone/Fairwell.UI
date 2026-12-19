@@ -19,7 +19,7 @@ This file is the source of truth for what the Fairwell preview runtime actually 
 | RunService | Event signal objects exist but do not tick automatically |
 | UserInputService | Browser host estimates TouchEnabled, KeyboardEnabled, and MouseEnabled from touch-point and pointer capabilities; CLI defaults to desktop; input events are not dispatched |
 | TweenService | Create returns a preview tween; Play applies target properties immediately and fires Completed |
-| World preview | Workspace Model, Part, and MeshPart hierarchy snapshots; Part boxes rendered in WebGL with basic position, size, orientation, color, and transparency; mouse/touch orbit and zoom |
+| World preview | Workspace Model, Part, and MeshPart hierarchy snapshots; Part boxes rendered in WebGL with basic position, size, orientation, color, and transparency; mouse/touch orbit and zoom; unanchored Parts receive local gravity and collide with the ground plane and anchored axis-aligned Parts |
 | UI preview | Enabled ScreenGui roots under LocalPlayer.PlayerGui sorted by DisplayOrder; basic Frame, TextLabel, TextButton, TextBox, ImageLabel, ImageButton layout and styling; TextWrapped and TextXAlignment/TextYAlignment; fixed-cell UIGridLayout, non-wrapping UIListLayout with UIPadding; UIAspectRatioConstraint and UISizeConstraint sizing; native browser scrolling for ScrollingFrame with explicit CanvasSize and axis controls; UICorner rounded corners and UIStroke outlines |
 
 ## Instance classes in the preview shim
@@ -31,7 +31,7 @@ Recognized does not mean fully simulated. Some classes exist only for inheritanc
 ## Explicitly not implemented
 
 - Live Roblox client connection, process injection, or game-session script execution.
-- Roblox physics, gravity, collision response, replication, networking, RemoteEvents, RemoteFunctions, or server authority.
+- Full Roblox physics: current gravity and static AABB landing are simplified previews; dynamic-vs-dynamic collisions, rotated collision shapes, friction, elasticity, constraints, forces, assemblies, and accurate collision events are not implemented. Replication, networking, RemoteEvents, RemoteFunctions, and server authority are also unsupported.
 - Real Roblox input events, device sensors, or automatic RunService frame events.
 - The task scheduler, yielding, coroutines tied to engine frames, and asynchronous WaitForChild behavior.
 - Full CFrame math, vector arithmetic, full Enum catalogue, or all Roblox datatypes. Part CFrame currently exposes position-only data in the world snapshot.
