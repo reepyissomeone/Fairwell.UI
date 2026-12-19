@@ -1,4 +1,4 @@
-const WORLD_CLASSES = new Set(["Model", "Part", "MeshPart"]);
+const WORLD_CLASSES = new Set(["Folder", "Model", "Part", "MeshPart"]);
 const PART_CLASSES = new Set(["Part", "MeshPart"]);
 const PART_PROPERTIES = new Set([
   "Name", "Size", "Position", "CFrame", "Color", "Transparency", "Anchored",
