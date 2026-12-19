@@ -1,0 +1,9 @@
+{
+  "name": "fairwell-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Fairwell Luau runtime and Roblox API compatibility tooling",
+  "scripts": { "test:luau": "node runtime/luau/runner.test.mjs" },
+  "dependencies": { "luau-web": "1.5.1" }
+}
