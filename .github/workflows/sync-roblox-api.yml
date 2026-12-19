@@ -5,6 +5,7 @@ on:
     paths:
       - "tools/api-compat/sync-open-cloud.mjs"
       - "tools/api-compat/sync-engine-api.mjs"
+      - "tools/api-compat/sync-engine-reference.mjs"
       - ".github/workflows/sync-roblox-api.yml"
   schedule:
     - cron: "17 6 * * *"
@@ -27,11 +28,13 @@ jobs:
         run: node tools/api-compat/sync-open-cloud.mjs
       - name: Refresh Studio Engine API dump and manifest
         run: node tools/api-compat/sync-engine-api.mjs
+      - name: Refresh all official Engine reference pages
+        run: node tools/api-compat/sync-engine-reference.mjs
       - name: Commit snapshot updates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/roblox-open-cloud-openapi.json data/roblox-open-cloud-api-manifest.json data/roblox-engine-full-api-dump.json data/roblox-engine-api-manifest.json
+          git add data/
           if git diff --cached --quiet; then
             echo "Open Cloud API snapshot is already current."
           else
