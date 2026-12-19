@@ -129,7 +129,8 @@ The query tool supports:
 - `search`: matches path, HTTP method, operation ID, summary, and tags;
 - `tag`: matches an exact API category/tag;
 - `path`: matches a path fragment;
-- `stability`: filters STABLE, BETA, or EXPERIMENTAL operations, or `missing` to find entries without a declared stability label;\n- `operation-id`: finds entries with or without an OpenAPI `operationId`;
+- `stability`: filters STABLE, BETA, or EXPERIMENTAL operations, or `missing` to find entries without a declared stability label;
+- `operation-id`: finds entries with or without an OpenAPI `operationId`;
 - `scope`: matches a Roblox permission scope or OAuth scope;
 - `auth`: filters by declared security scheme;
 - `engine-usable`: filters operations by the `HttpService` API-key usability flag;
