@@ -21,7 +21,9 @@ A standalone Luau development client foundation for Fairwell projects: isolated 
 - [Studio Engine API sync](tools/api-compat/sync-engine-api.mjs) — merges current visibility, scriptability, capability, and release-state metadata without losing precise typed signatures.
 - [Official Engine reference sync](tools/api-compat/sync-engine-reference.mjs) — bundles every public class, datatype, enum, global, and library reference page from Creator Docs.
 
-## Luau execution foundation\n\n- [Client architecture and compatibility boundaries](docs/FAIRWELL_CLIENT_ARCHITECTURE.md)\n- [Worker-isolated Luau runner](runtime/luau/runner.mjs)\n- [Luau runner tests](runtime/luau/runner.test.mjs)\n- [Roblox compatibility shim](runtime/luau/roblox-shim.luau)\n\nThe runner executes Luau in a fresh worker, captures print/warn output, bounds output size, and terminates scripts that exceed the wall-clock limit. An initial preview shim provides a limited Instance tree, selected GUI classes, signals, basic datatypes/enums, selected services, and immediate tweens; it is not a full Roblox engine.\n\n## UI runtime foundation
+## Luau execution foundation\n\n- [Client architecture and compatibility boundaries](docs/FAIRWELL_CLIENT_ARCHITECTURE.md)\n- [Worker-isolated Luau runner](runtime/luau/runner.mjs)\n- [Luau runner tests](runtime/luau/runner.test.mjs)\n- [Roblox compatibility shim](runtime/luau/roblox-shim.luau)
+- [Fairwell Luau CLI](runtime/luau/cli.mjs)
+- [Runnable example](runtime/luau/examples/hello.luau)\n\nThe runner executes Luau in a fresh worker, captures print/warn output, bounds output size, and terminates scripts that exceed the wall-clock limit. An initial preview shim provides a limited Instance tree, selected GUI classes, signals, basic datatypes/enums, selected services, and immediate tweens; it is not a full Roblox engine.\n\n## UI runtime foundation
 
 - [UI runtime geometry and layout](docs/UI_RUNTIME_GEOMETRY.md) — UDim/UDim2/Vector2, GUI tree, clipping, UIPadding, and UIListLayout calculations.
 - [Geometry module](runtime/ui/geometry.mjs)
