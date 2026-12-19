@@ -1,40 +1,3 @@
-// luau-web's browser WASM host rejects WorkerGlobalScope, although its
-// WEB branch uses only fetch and has no DOM dependency. Adapt the worker globals
-// before loading the package so it selects the supported browser host branch.
-const workerGlobal = globalThis;
-if (typeof workerGlobal.window === "undefined") {
-  workerGlobal.window = workerGlobal;
-}
-try {
-  Object.defineProperty(workerGlobal, "WorkerGlobalScope", {
-    configurable: true,
-    value: undefined
-  });
-} catch {
-  throw new Error("Unable to configure the Luau WebAssembly host for worker execution.");
-}
-
-// Force the Asyncify build during luau-web's feature detection. Its JSPI build
-// has a known protected-call inconsistency in current upstream releases.
-const originalWebAssembly = globalThis.WebAssembly;
-const asyncifyWebAssembly = new Proxy(originalWebAssembly, {
-  has(target, property) {
-    if (property === "Suspending" || property === "promising") return false;
-    return Reflect.has(target, property);
-  },
-  get(target, property) {
-    const value = Reflect.get(target, property, target);
-    return typeof value === "function" ? value.bind(target) : value;
-  }
-});
-let LuauState;
-try {
-  globalThis.WebAssembly = asyncifyWebAssembly;
-  ({ LuauState } = await import("luau-web"));
-} finally {
-  globalThis.WebAssembly = originalWebAssembly;
-}
-
 import shimSource from "../runtime/luau/roblox-shim.luau?raw";
 
 self.addEventListener("message", async (event) => {
@@ -59,6 +22,40 @@ self.addEventListener("message", async (event) => {
 
   let state;
   try {
+    // luau-web's browser WASM host rejects WorkerGlobalScope, although its
+    // WEB branch uses fetch and has no DOM dependency. Adapt the globals before
+    // importing the package so it selects that browser host branch.
+    const workerGlobal = globalThis;
+    if (typeof workerGlobal.window === "undefined") {
+      workerGlobal.window = workerGlobal;
+    }
+    Object.defineProperty(workerGlobal, "WorkerGlobalScope", {
+      configurable: true,
+      value: undefined
+    });
+
+    // Force Asyncify during luau-web feature detection. Its JSPI build has a
+    // known protected-call inconsistency in current upstream releases.
+    const originalWebAssembly = globalThis.WebAssembly;
+    const asyncifyWebAssembly = new Proxy(originalWebAssembly, {
+      has(target, property) {
+        if (property === "Suspending" || property === "promising") return false;
+        return Reflect.has(target, property);
+      },
+      get(target, property) {
+        const value = Reflect.get(target, property, target);
+        return typeof value === "function" ? value.bind(target) : value;
+      }
+    });
+
+    let LuauState;
+    try {
+      globalThis.WebAssembly = asyncifyWebAssembly;
+      ({ LuauState } = await import("luau-web"));
+    } finally {
+      globalThis.WebAssembly = originalWebAssembly;
+    }
+
     state = await LuauState.createAsync({
       print: (...values) => writeOutput(values),
       warn: (...values) => writeOutput(["[WARN]", ...values])
