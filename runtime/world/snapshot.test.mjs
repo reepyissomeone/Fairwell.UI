@@ -66,4 +66,15 @@ const invalid = serializeWorld({
 assert.equal(invalid.roots[0].properties.Position, undefined);
 assert.equal(invalid.roots[0].properties.Transparency, undefined);
 
+
+const folderWorld = serializeWorld({
+  className: "Workspace", properties: {}, children: [{
+    className: "Folder", properties: { Name: "Props" }, children: [{
+      className: "Part", properties: { Name: "Crate" }, children: []
+    }]
+  }]
+});
+assert.equal(folderWorld.roots[0].className, "Folder");
+assert.equal(folderWorld.roots[0].children[0].properties.Name, "Crate");
+
 console.log("Fairwell world snapshot tests passed.");
