@@ -50,7 +50,7 @@ local classParents = {
     UIComponent = "Instance", UIListLayout = "UIComponent",
     UIGridLayout = "UIComponent", UIPadding = "UIComponent",
     UICorner = "UIComponent", UIStroke = "UIComponent",
-    UIAspectRatioConstraint = "UIComponent"
+    UIAspectRatioConstraint = "UIComponent", UISizeConstraint = "UIComponent"
 }
 
 local methods = {}
