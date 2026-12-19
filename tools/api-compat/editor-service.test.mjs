@@ -26,6 +26,22 @@ player.
 assert.equal(chainedCompletion.className, "Player");
 assert.ok(chainedCompletion.results.length > 0);
 
+
+const methodCompletion = getCompletions(`
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+player:Ki
+`.trimEnd());
+assert.equal(methodCompletion.className, "Player");
+assert.equal(methodCompletion.separator, ":");
+assert.ok(methodCompletion.results.some(item => item.name === "Kick"));
+
+const commentIsolation = getCompletions(`
+-- local Players = game:GetService("Players")
+Players.
+`.trimEnd());
+assert.equal(commentIsolation.className, null);
+
 const enumCompletion = getCompletions("local input = Enum.UserInputType.Mouse");
 assert.equal(enumCompletion.kind, "enum");
 assert.ok(enumCompletion.results.some(item => item.Name === "MouseButton1"));
