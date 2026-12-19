@@ -67,11 +67,13 @@ node tools/api-compat/query-api.mjs members --write-capability InternalTest
 node tools/api-compat/query-api.mjs members --scriptable unknown
 node tools/api-compat/query-api.mjs members --thread-safety Unsafe
 node tools/api-compat/query-api.mjs members --multi-return
+node tools/api-compat/query-api.mjs members --context client --accessible-only
+node tools/api-compat/query-api.mjs members --context plugin
 node tools/api-compat/query-api.mjs members --release-state Ephemeral
 node tools/api-compat/query-api.mjs members --not-scriptable --limit 100
 ```
 
-Results retain security, tags, capabilities, write capabilities, scriptability, release state, replacement metadata, thread safety, parameters, and return type. A filter match is descriptive metadata, not a runtime permission grant.
+Results retain security, tags, capabilities, write capabilities, scriptability, release state, replacement metadata, thread safety, parameters, and return type. A filter match is descriptive metadata, not a runtime permission grant. The optional `--context` filter uses Fairwell's current security/scriptability model to attach an access decision; it does not fully enforce every capability grant or all client/server execution-context rules.
 
 ### Published documentation coverage
 
