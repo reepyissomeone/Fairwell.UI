@@ -185,3 +185,21 @@ assert(Enum.ScrollingDirection.XY.Value == 4)
 `);
 assert.equal(scrollingDefaults.ok, true, scrollingDefaults.error);
 
+
+
+const sizeConstraintSnapshot = await runLuau(`
+local gui = Instance.new("ScreenGui")
+gui.Parent = game:GetService("Players").LocalPlayer.PlayerGui
+local frame = Instance.new("Frame")
+frame.Parent = gui
+local constraint = Instance.new("UISizeConstraint")
+constraint.MinSize = Vector2.new(80, 50)
+constraint.MaxSize = Vector2.new(240, 180)
+constraint.Parent = frame
+`);
+assert.equal(sizeConstraintSnapshot.ok, true, sizeConstraintSnapshot.error);
+const sizeConstraintNode = sizeConstraintSnapshot.preview.roots[0].children[0].children[0];
+assert.equal(sizeConstraintNode.className, "UISizeConstraint");
+assert.equal(sizeConstraintNode.properties.MinSize.X, 80);
+assert.equal(sizeConstraintNode.properties.MaxSize.Y, 180);
+
