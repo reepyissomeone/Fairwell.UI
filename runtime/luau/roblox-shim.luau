@@ -265,7 +265,7 @@ local enumDefinitions = {
     EasingDirection = { "In", "Out", "InOut" },
     ZIndexBehavior = { "Global", "Sibling" },
     FillDirection = { "Horizontal", "Vertical" },
-    SortOrder = { "Name", "LayoutOrder" }
+    SortOrder = { "Name", "LayoutOrder" },\n    HorizontalAlignment = { "Left", "Center", "Right" },\n    VerticalAlignment = { "Top", "Center", "Bottom" }
 }
 for enumName, itemNames in pairs(enumDefinitions) do
     local enumType = { Name = enumName }
@@ -364,7 +364,8 @@ local function encodeInstance(instance)
         "TextSize", "Font", "BackgroundTransparency", "TextTransparency",
         "Image", "ImageColor3", "ImageTransparency", "Rotation",
         "LayoutOrder", "BorderSizePixel", "TextWrapped", "TextXAlignment",
-        "TextYAlignment"
+        "TextYAlignment", "Padding", "PaddingLeft", "PaddingRight", "PaddingTop",
+        "PaddingBottom", "FillDirection", "HorizontalAlignment", "VerticalAlignment", "SortOrder"
     }
     for _, propertyName in ipairs(propertyNames) do
         local value = instance[propertyName]
