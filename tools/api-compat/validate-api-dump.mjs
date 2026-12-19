@@ -15,6 +15,17 @@ assert.equal(typeDifferences.primaryTypeDifferences.length, manifest.typeCompari
 assert.equal(typeDifferences.parameterTypeDifferences.length, manifest.typeComparison.parameterTypeDifferences, "Parameter type difference count does not match the manifest.");
 assert.equal(typeDifferences.baseline.commit, manifest.typeComparison.baselineCommit);
 assert.equal(typeDifferences.currentMetadata.commit, manifest.typeComparison.currentMetadataCommit);
+assert.equal(typeDifferences.referenceCommit, manifest.sources.officialCreatorDocs.commit, "Engine signature audit does not match the official reference snapshot.");
+for (const [label, entries, counts] of [
+  ["primary", typeDifferences.primaryTypeDifferences, typeDifferences.referenceAudit.primary],
+  ["parameters", typeDifferences.parameterTypeDifferences, typeDifferences.referenceAudit.parameters]
+]) {
+  const audited = Object.values(counts ?? {}).reduce((sum, count) => sum + count, 0);
+  assert.equal(audited, entries.length, `Engine ${label} reference audit count is incomplete.`);
+  for (const entry of entries) {
+    assert.ok(["baseline-matches", "current-matches", "matches-neither", "not-documented"].includes(entry.referenceStatus), `Invalid ${label} reference audit status.`);
+  }
+}
 assert.equal(new Set(dump.Classes.map(c => c.Name)).size, dump.Classes.length, "Duplicate class names.");
 assert.equal(new Set(dump.Enums.map(e => e.Name)).size, dump.Enums.length, "Duplicate enum names.");
 const classMap = new Map(dump.Classes.map(c => [c.Name, c]));
