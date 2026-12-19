@@ -28,6 +28,11 @@ self.addEventListener("message", async (event) => {
     });
     const bootstrap = state.loadstring(shimSource, "@FairwellRobloxCompat", true);
     await bootstrap();
+
+    // Tell the host that WASM initialization and the compatibility bootstrap
+    // are complete. The host now starts the separate script execution deadline.
+    self.postMessage({ type: "ready" });
+
     const chunk = state.loadstring(source, "FairwellWebScript", true);
     if (typeof chunk !== "function") throw new Error(String(chunk));
     const values = await chunk();
