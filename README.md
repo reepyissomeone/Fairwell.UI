@@ -31,7 +31,7 @@ A reusable UI library and Roblox API tooling foundation for Fairwell projects. T
 | Official Engine datatype references | `data/roblox-datatypes-reference-01.json` through `03.json` | Data type reference pages |
 | Official globals and libraries | `data/roblox-datatypes-globals-libraries-reference-01.json`, `data/roblox-libraries-reference-02.json` | Global and library reference pages |
 | Open Cloud OpenAPI | `data/roblox-open-cloud-openapi.json` | Published Open Cloud paths, operations, schemas, auth declarations, and scopes |
-| Open Cloud manifest | `data/roblox-open-cloud-api-manifest.json` | Searchable operation index |
+| Open Cloud manifest | `data/roblox-open-cloud-api-manifest.json` | Searchable operation index with security, scopes, stability, rate limits, Engine usability, and alternatives |
 
 The Studio dump and official public Creator Hub reference are different scopes. The dump includes hidden, internal, deprecated, and restricted metadata; its presence does not make a member publicly scriptable.
 
