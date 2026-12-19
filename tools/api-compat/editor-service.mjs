@@ -51,37 +51,192 @@ function maskComments(source) {
   return chars.join("");
 }
 
-function inferBindings(source) {
-  source = maskComments(source);
-  const bindings = new Map();
-  const servicePattern = /(?:\blocal\s+)?([A-Za-z_]\w*)\s*=\s*game\s*:\s*GetService\s*\(\s*["']([A-Za-z_]\w*)["']\s*\)/g;
-  const instancePattern = /(?:\blocal\s+)?([A-Za-z_]\w*)\s*=\s*Instance\s*\.\s*new\s*\(\s*["']([A-Za-z_]\w*)["']/g;
-  const annotationPattern = /(?:\blocal\s+)?([A-Za-z_]\w*)\s*:\s*([A-Za-z_]\w*)/g;
-  for (const [pattern, group] of [[servicePattern, 2], [instancePattern, 2], [annotationPattern, 2]]) {
-    for (const match of source.matchAll(pattern)) {
-      const name = match[1], type = match[group];
-      if (hasClass(type)) bindings.set(name, type);
-    }
-  }
-
-  const assignmentPattern = /(?:local\s+)?([A-Za-z_]\w*)\s*=\s*([A-Za-z_]\w*)\s*[.:]\s*([A-Za-z_]\w*)/g;
-  for (let pass = 0; pass < 5; pass++) {
-    let changed = false;
-    for (const match of source.matchAll(assignmentPattern)) {
-      const [, target, receiver, member] = match;
-      const receiverType = bindings.get(receiver);
-      if (!receiverType) continue;
-      const valueType = getMemberType(receiverType, member);
-      if (valueType?.Category === "Class" && hasClass(valueType.Name) && bindings.get(target) !== valueType.Name) {
-        bindings.set(target, valueType.Name);
-        changed = true;
+function tokenize(source) {
+  const tokens = [];
+  let i = 0;
+  while (i < source.length) {
+    const ch = source[i];
+    if (/\s/.test(ch)) { i++; continue; }
+    if (ch === "'" || ch === '"' || ch === "\`") {
+      const quote = ch;
+      const start = i++;
+      let value = "";
+      while (i < source.length && source[i] !== quote) {
+        if (source[i] === "\\" && i + 1 < source.length) {
+          value += source[i + 1];
+          i += 2;
+        } else value += source[i++];
       }
+      if (source[i] === quote) i++;
+      tokens.push({ kind: "string", value, start, end: i });
+      continue;
     }
-    if (!changed) break;
+    if (/[A-Za-z_]/.test(ch)) {
+      const start = i++;
+      while (i < source.length && /[A-Za-z0-9_]/.test(source[i])) i++;
+      tokens.push({ kind: "identifier", value: source.slice(start, i), start, end: i });
+      continue;
+    }
+    const pair = source.slice(i, i + 2);
+    if (["::", "->", "==", "~=", "<=", ">=", ".."].includes(pair)) {
+      tokens.push({ kind: "symbol", value: pair, start: i, end: i + 2 });
+      i += 2;
+      continue;
+    }
+    tokens.push({ kind: "symbol", value: ch, start: i, end: i + 1 });
+    i++;
   }
-  return bindings;
+  return tokens;
 }
 
+function inferExpressionType(tokens, bindings) {
+  if (!tokens.length) return null;
+  const values = tokens.map(token => token.value);
+  if (values[0] === "game" && values[1] === ":" && values[2] === "GetService" &&
+      values[3] === "(" && tokens[4]?.kind === "string") {
+    const name = tokens[4].value;
+    return hasClass(name) ? name : null;
+  }
+  if (values[0] === "Instance" && values[1] === "." && values[2] === "new" &&
+      values[3] === "(" && tokens[4]?.kind === "string") {
+    const name = tokens[4].value;
+    return hasClass(name) ? name : null;
+  }
+  let type = bindings.get(values[0])?.type ?? (values[0] === "workspace" ? "Workspace" : null);
+  if (!type) return null;
+  let i = 1;
+  while (i + 1 < values.length) {
+    if ((values[i] !== "." && values[i] !== ":") || tokens[i + 1]?.kind !== "identifier") break;
+    const member = getMemberType(type, values[i + 1]);
+    if (member?.Category !== "Class" || !hasClass(member.Name)) return null;
+    type = member.Name;
+    i += 2;
+  }
+  return type;
+}
+
+function inferVisibleBindings(source, cursorOffset = source.length) {
+  const prefix = maskComments(source.slice(0, cursorOffset));
+  const tokens = tokenize(prefix);
+  const scopes = [{ id: 0, parent: null, bindings: new Map(), kind: "root" }];
+  const active = [0];
+  let nextScopeId = 1;
+  const scopeById = () => scopes.find(scope => scope.id === active[active.length - 1]);
+  const pushScope = kind => {
+    const scope = { id: nextScopeId++, parent: active[active.length - 1], bindings: new Map(), kind };
+    scopes.push(scope);
+    active.push(scope.id);
+  };
+  const popScope = () => { if (active.length > 1) active.pop(); };
+  const visibleBindings = () => {
+    const result = new Map();
+    for (const id of active) {
+      const scope = scopes.find(item => item.id === id);
+      for (const [name, binding] of scope.bindings) result.set(name, binding);
+    }
+    return result;
+  };
+  const resolveScope = name => {
+    for (let i = active.length - 1; i >= 0; i--) {
+      const scope = scopes.find(item => item.id === active[i]);
+      if (scope.bindings.has(name)) return scope;
+    }
+    return null;
+  };
+  const addBinding = (scope, name, type, offset) => {
+    if (type && hasClass(type)) scope.bindings.set(name, { type, offset });
+  };
+
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i];
+    const value = token.value;
+
+    if (value === "function") {
+      pushScope("function");
+      let open = i + 1;
+      while (open < tokens.length && tokens[open].value !== "(") open++;
+      if (tokens[open]?.value === "(") {
+        for (let p = open + 1; p < tokens.length && tokens[p].value !== ")"; p++) {
+          if (tokens[p].kind === "identifier" && tokens[p + 1]?.value === ":" &&
+              tokens[p + 2]?.kind === "identifier") {
+            addBinding(scopeById(), tokens[p].value, tokens[p + 2].value, tokens[p].start);
+          }
+        }
+      }
+      continue;
+    }
+    if (value === "then") { pushScope("branch"); continue; }
+    if (value === "do") { pushScope("loop"); continue; }
+    if (value === "repeat") { pushScope("repeat"); continue; }
+    if (value === "else" || value === "elseif") {
+      if (scopeById()?.kind === "branch") popScope();
+      if (value === "else") pushScope("branch");
+      continue;
+    }
+    if (value === "end" || value === "until") { popScope(); continue; }
+
+    if (value === "local") {
+      if (tokens[i + 1]?.value === "function") {
+        const name = tokens[i + 2];
+        if (name?.kind === "identifier") addBinding(scopeById(), name.value, null, name.start);
+        continue;
+      }
+      const names = [];
+      let p = i + 1;
+      while (tokens[p]?.kind === "identifier") {
+        const name = tokens[p++];
+        let annotation = null;
+        if (tokens[p]?.value === ":") {
+          if (tokens[p + 1]?.kind === "identifier") {
+            annotation = tokens[p + 1].value;
+            p += 2;
+          }
+        }
+        names.push({ name: name.value, annotation, offset: name.start });
+        if (tokens[p]?.value !== ",") break;
+        p++;
+      }
+      if (tokens[p]?.value === "=") {
+        const expression = [];
+        p++;
+        while (p < tokens.length && tokens[p].value !== ";" &&
+          !(tokens[p].kind === "identifier" && ["end", "then", "else", "elseif", "until"].includes(tokens[p].value))) {
+          expression.push(tokens[p++]);
+        }
+        const inferred = inferExpressionType(expression, visibleBindings());
+        for (const [index, item] of names.entries()) {
+          addBinding(scopeById(), item.name, item.annotation ?? (index === 0 ? inferred : null), item.offset);
+        }
+      } else {
+        for (const item of names) addBinding(scopeById(), item.name, item.annotation, item.offset);
+      }
+      continue;
+    }
+
+    if (value === "for") {
+      for (let p = i + 1; p < tokens.length && tokens[p].value !== "do"; p++) {
+        if (tokens[p].kind === "identifier" && tokens[p - 1]?.value !== ".") {
+          addBinding(scopeById(), tokens[p].value, null, tokens[p].start);
+        }
+      }
+      continue;
+    }
+
+    if (token.kind === "identifier" && tokens[i + 1]?.value === "=") {
+      const targetScope = resolveScope(value);
+      if (!targetScope) continue;
+      const expression = [];
+      let p = i + 2;
+      while (p < tokens.length && tokens[p].value !== ";" &&
+        !(tokens[p].kind === "identifier" && ["end", "then", "else", "elseif", "until"].includes(tokens[p].value))) {
+        expression.push(tokens[p++]);
+      }
+      const inferred = inferExpressionType(expression, visibleBindings());
+      if (inferred) targetScope.bindings.set(value, { type: inferred, offset: token.start });
+    }
+  }
+  return visibleBindings();
+}
 function isCommentOrString(source, offset) {
   const lineStart = source.lastIndexOf("\n", offset - 1) + 1;
   const linePrefix = source.slice(lineStart, offset);
@@ -114,7 +269,7 @@ export function getCompletions(source, cursorOffset = source.length, options = {
   const memberMatch = lineBefore.match(/\b([A-Za-z_]\w*)\s*([.:])\s*([A-Za-z_]\w*)?$/);
   if (!memberMatch) return { kind: "none", prefix: "", results: [] };
   const [, receiver, separator, prefix = ""] = memberMatch;
-  const bindings = inferBindings(source.slice(0, offset));
+  const bindings = inferVisibleBindings(source, offset);
   const className = bindings.get(receiver) ?? (receiver === "workspace" ? "Workspace" : null);
   if (!className) return { kind: "member", receiver, prefix, className: null, results: [] };
   return { kind: "member", receiver, separator, className, prefix, results: suggestMembers(className, prefix, { limit }) ?? [] };
