@@ -52,6 +52,21 @@ Class output includes the superclass, class tags, current visibility/scriptabili
 - thread-safety, replication, serialization, and simulation-access metadata;
 - `ReleaseState` and `ReplacedWith` metadata for ephemeral or superseded methods.
 
+### Filter members by availability metadata
+
+The member query supports exact or partial filters over the stored member metadata:
+
+```sh
+node tools/api-compat/query-api.mjs members --class DataStore --security RobloxScriptSecurity
+node tools/api-compat/query-api.mjs members --tag NotScriptable
+node tools/api-compat/query-api.mjs members --capability Assistant
+node tools/api-compat/query-api.mjs members --thread-safety Unsafe
+node tools/api-compat/query-api.mjs members --release-state Ephemeral
+node tools/api-compat/query-api.mjs members --not-scriptable --limit 100
+```
+
+Results retain security, tags, capabilities, write capabilities, scriptability, release state, replacement metadata, thread safety, parameters, and return type. A filter match is descriptive metadata, not a runtime permission grant.
+
 ### Published documentation coverage
 
 The Studio dump and Creator Hub reference index have different scopes. Use the coverage query to identify classes in the full dump that do not have a matching public class reference page:
