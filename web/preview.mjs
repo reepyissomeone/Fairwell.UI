@@ -152,8 +152,8 @@ function renderNode(node, parent, parentRect, positionOverride = null, sizeOverr
     element.style.overflowX = enabled && (direction === "X" || direction === "XY") ? "auto" : "hidden";
     element.style.overflowY = enabled && (direction === "Y" || direction === "XY") ? "auto" : "hidden";
     const canvasSize = p.CanvasSize ?? { X: {}, Y: {} };
-    const canvasWidth = Math.max(width, resolveDimension(canvasSize.X, width));
-    const canvasHeight = Math.max(height, resolveDimension(canvasSize.Y, height));
+    const canvasWidth = direction === "Y" ? width : Math.max(width, resolveDimension(canvasSize.X, width));
+    const canvasHeight = direction === "X" ? height : Math.max(height, resolveDimension(canvasSize.Y, height));
     const canvas = document.createElement("div");
     canvas.className = "preview-scroll-canvas";
     canvas.style.position = "relative";
