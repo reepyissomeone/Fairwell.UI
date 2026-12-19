@@ -84,6 +84,7 @@ self.addEventListener("message", async (event) => {
     const worldValues = await worldChunk();
     const worldPayload = JSON.parse(worldValues[0]);
   const world = serializeWorld({ children: worldPayload.roots ?? [] });
+    world.truncated = world.truncated || worldPayload.truncated === true;
     self.postMessage({ ok: true, output, values, preview, world, truncated });
   } catch (error) {
     self.postMessage({
