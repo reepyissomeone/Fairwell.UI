@@ -68,6 +68,8 @@ jobs:
           node tools/api-compat/query-api.mjs enum UserInputType
           node tools/api-compat/query-api.mjs reference class Frame
           node tools/api-compat/query-api.mjs reference enum ZIndexBehavior
+          node tools/api-compat/query-api.mjs reference enum FileMode
+          node tools/api-compat/query-api.mjs reference enum FileSystemWalkMode
           node tools/api-compat/query-api.mjs reference datatype CFrame
           node tools/api-compat/query-api.mjs reference global LuaGlobals
           node tools/api-compat/query-api.mjs reference library task
