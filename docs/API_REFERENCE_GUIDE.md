@@ -15,7 +15,7 @@ An API name appearing in one family does not imply it is available in another. I
 
 ## 2. Engine API data
 
-The merged Full API Dump is stored at `data/roblox-engine-full-api-dump.json`. It combines precise parameter/return types from the pinned Full-API-Dump with current API-Dump-2 visibility, scriptability, capability, replication, serialization, deprecation, replacement, and release-state metadata. The newer API-Dump-2 currently generalizes types for some members; Fairwell retains the more precise typed signatures until a source with equal or greater specificity is available. Use it to inspect exact members and their metadata, not as a blanket allow-list.
+The merged Full API Dump is stored at `data/roblox-engine-full-api-dump.json`. It combines precise parameter/return types from the pinned Full-API-Dump with current API-Dump-2 visibility, scriptability, capability, replication, serialization, deprecation, replacement, and release-state metadata. The current API-Dump-2 uses different primary/return type labels for 364 members, including renamed aliases and broader `Instance`/`Object` types; Fairwell retains the more specific typed signatures pending verification against official reference documentation. Use it to inspect exact members and their metadata, not as a blanket allow-list.
 
 The public Creator Hub reference index is stored in `data/roblox-engine-api-manifest.json`. It indexes the published reference categories and records provenance. Official datatype/global/library pages are preserved in the bundled JSON files linked from [the coverage inventory](ROBLOX_API_COVERAGE.md).
 
