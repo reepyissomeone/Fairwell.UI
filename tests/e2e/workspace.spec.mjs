@@ -226,3 +226,36 @@ item.Parent = scroll
   await scroll.evaluate(element => { element.scrollTop = 200; });
   await expect.poll(() => scroll.evaluate(element => element.scrollTop)).toBe(200);
 });
+
+
+test("UISizeConstraint clamps GUI dimensions to minimum and maximum sizes", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#source-editor").fill(`
+local gui = Instance.new("ScreenGui")
+gui.Parent = game:GetService("Players").LocalPlayer.PlayerGui
+local limited = Instance.new("Frame")
+limited.Name = "LimitedFrame"
+limited.Size = UDim2.fromOffset(500, 30)
+limited.Parent = gui
+local constraint = Instance.new("UISizeConstraint")
+constraint.MinSize = Vector2.new(120, 60)
+constraint.MaxSize = Vector2.new(240, 180)
+constraint.Parent = limited
+local minimum = Instance.new("Frame")
+minimum.Name = "MinimumFrame"
+minimum.Size = UDim2.fromOffset(20, 10)
+minimum.Position = UDim2.fromOffset(260, 0)
+minimum.Parent = gui
+local minimumConstraint = Instance.new("UISizeConstraint")
+minimumConstraint.MinSize = Vector2.new(80, 50)
+minimumConstraint.Parent = minimum
+`);
+  await page.locator("#run-script").click();
+  await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
+  const frames = page.locator('#preview-stage .preview-node[data-class-name="Frame"]');
+  await expect(frames).toHaveCount(2);
+  await expect(frames.nth(0)).toHaveCSS("width", "240px");
+  await expect(frames.nth(0)).toHaveCSS("height", "60px");
+  await expect(frames.nth(1)).toHaveCSS("width", "80px");
+  await expect(frames.nth(1)).toHaveCSS("height", "50px");
+});
