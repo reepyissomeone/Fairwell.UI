@@ -77,6 +77,7 @@ jobs:
           name: fairwell-luau-web-client
           path: dist/
           if-no-files-found: error
+          retention-days: 30
       - name: Audit Engine signatures against official reference pages
         run: node tools/api-compat/audit-engine-signatures.mjs
       - name: Validate API snapshot
