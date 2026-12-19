@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { getCompletions, getEditorDiagnostics, getSignatureHelp } from "./editor-service.mjs";
+import { getCompletions, getEditorDiagnostics, getSignatureHelp, getHoverInfo } from "./editor-service.mjs";
 
 const source = `
 local Players = game:GetService("Players")
@@ -153,3 +153,22 @@ TweenService:Create(string.format("%s, %s", "a", "b"),
 assert.equal(nestedSignature.activeParameter, 1);
 
 assert.equal(getSignatureHelp("-- player:Kick(\n").kind, "none");
+
+const hover = getHoverInfo(`
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+player.Character
+`.trimEnd());
+assert.equal(hover.kind, "hover");
+assert.equal(hover.className, "Player");
+assert.equal(hover.member, "Character");
+assert.equal(hover.memberType, "Property");
+assert.equal(hover.valueType.Name, "Model");
+
+const methodHover = getHoverInfo(`
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+player.Kick
+`.trimEnd());
+assert.equal(methodHover.memberType, "Function");
+assert.equal(methodHover.parameters[0].name, "message");
