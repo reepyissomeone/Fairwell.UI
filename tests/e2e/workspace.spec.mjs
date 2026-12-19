@@ -73,3 +73,28 @@ stroke.Parent = panel
   await expect(panel).toHaveCSS("outline-width", "3px");
   await expect(panel).toHaveCSS("outline-style", "solid");
 });
+
+test("ScreenGui roots render in ascending DisplayOrder", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#source-editor").fill(`
+local playerGui = game:GetService("Players").LocalPlayer.PlayerGui
+local high = Instance.new("ScreenGui")
+high.DisplayOrder = 10
+high.Parent = playerGui
+local highLabel = Instance.new("TextLabel")
+highLabel.Text = "Higher layer"
+highLabel.Parent = high
+local low = Instance.new("ScreenGui")
+low.DisplayOrder = 1
+low.Parent = playerGui
+local lowLabel = Instance.new("TextLabel")
+lowLabel.Text = "Lower layer"
+lowLabel.Parent = low
+`);
+  await page.locator("#run-script").click();
+  await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
+  const labels = page.locator("#preview-stage .preview-node");
+  await expect(labels).toHaveCount(2);
+  await expect(labels.nth(0)).toContainText("Lower layer");
+  await expect(labels.nth(1)).toContainText("Higher layer");
+});
