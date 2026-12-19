@@ -492,6 +492,13 @@ test("starter example creates a 3D world snapshot and keeps the GUI preview sepa
   await expect(page.locator("#world-count")).toHaveText("4 world parts");
   await expect(page.locator("#world-stage")).toBeVisible();
   await expect(page.locator("#world-canvas")).toBeVisible();
+  const physicsToggle = page.locator("#physics-toggle");
+  await expect(physicsToggle).toBeEnabled();
+  await physicsToggle.click();
+  await expect(physicsToggle).toHaveText("Resume physics");
+  await expect(physicsToggle).toHaveAttribute("aria-pressed", "true");
+  await physicsToggle.click();
+  await expect(physicsToggle).toHaveText("Pause physics");
   await page.locator("#ui-mode-tab").click();
   await expect(page.locator("#preview-stage")).toBeVisible();
   await expect(page.locator("#preview-stage")).toContainText("Fairwell Luau is running");
