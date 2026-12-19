@@ -26,11 +26,12 @@ for (const [label, entries, counts] of [
     assert.ok(["baseline-matches", "current-matches", "matches-neither", "not-documented"].includes(entry.referenceStatus), `Invalid ${label} reference audit status.`);
     assert.equal(typeof entry.referenceClassDocumented, "boolean");
     assert.equal(typeof entry.referenceMemberDocumented, "boolean");
+    if (label === "parameters") assert.equal(typeof entry.referenceParameterDocumented, "boolean");
   }
 }
-assert.ok(typeDifferences.referenceAudit.primary.documentedMembers <= typeDifferences.primaryTypeDifferences.length);
-assert.ok(typeDifferences.referenceAudit.parameters.documentedMethods <= typeDifferences.parameterTypeDifferences.length);
-assert.ok(typeDifferences.referenceAudit.parameters.documentedParameters <= typeDifferences.parameterTypeDifferences.length);
+assert.ok(typeDifferences.referenceAudit.primary.entriesWithMemberDocs <= typeDifferences.primaryTypeDifferences.length);
+assert.ok(typeDifferences.referenceAudit.parameters.entriesWithMethodDocs <= typeDifferences.parameterTypeDifferences.length);
+assert.ok(typeDifferences.referenceAudit.parameters.entriesWithParameterDocs <= typeDifferences.parameterTypeDifferences.length);
 assert.equal(new Set(dump.Classes.map(c => c.Name)).size, dump.Classes.length, "Duplicate class names.");
 assert.equal(new Set(dump.Enums.map(e => e.Name)).size, dump.Enums.length, "Duplicate enum names.");
 const classMap = new Map(dump.Classes.map(c => [c.Name, c]));
