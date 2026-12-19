@@ -146,6 +146,17 @@ for (const difference of report.returnArityDifferences ?? []) {
     : referenceTypes.length === difference.baselineCount ? "baseline-arity-matches"
     : "matches-neither";
 }
+for (const method of report.multiReturnMethods ?? []) {
+  const yaml = referenceByClass.get(method.class);
+  const referenceTypes = yaml ? documentedReturnTypes(yaml, method.class, method.member) : null;
+  method.referenceClassDocumented = Boolean(yaml);
+  method.referenceMemberDocumented = Boolean(yaml && findItem(yaml, "methods", method.class + ":" + method.member));
+  method.referenceReturnTypes = referenceTypes;
+  method.referenceStatus = !referenceTypes ? "not-documented"
+    : referenceTypes.some(type => type.toLowerCase() === "tuple") ? "tuple-documented"
+    : referenceTypes.length > 1 ? "documented-multiple"
+    : "documented-other";
+}
 const tally = list => list.reduce((counts, item) => {
   counts[item.referenceStatus] = (counts[item.referenceStatus] ?? 0) + 1;
   return counts;
@@ -167,6 +178,11 @@ report.referenceAudit = {
     statuses: tally(report.returnArityDifferences ?? []),
     entriesWithClassDocs: (report.returnArityDifferences ?? []).filter(item => item.referenceClassDocumented).length,
     entriesWithMethodDocs: (report.returnArityDifferences ?? []).filter(item => item.referenceMemberDocumented).length
+  },
+  multiReturnMethods: {
+    statuses: tally(report.multiReturnMethods ?? []),
+    entriesWithClassDocs: (report.multiReturnMethods ?? []).filter(item => item.referenceClassDocumented).length,
+    entriesWithMethodDocs: (report.multiReturnMethods ?? []).filter(item => item.referenceMemberDocumented).length
   }
 };
 fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + "\n");
