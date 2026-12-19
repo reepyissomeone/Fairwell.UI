@@ -182,6 +182,7 @@ const multiReturnSignature = getSignatureHelp(`
 local model: Model
 model:GetBoundingBox(
 `.trimEnd());
+assert.equal(multiReturnSignature.signature.returnType, "CFrame");
 assert.equal(multiReturnSignature.signature.returnTypes.length, 2);
 assert.equal(multiReturnSignature.signature.returnTypes[0].type, "CoordinateFrame");
 assert.equal(multiReturnSignature.signature.returnTypes[1].type, "Vector3");
