@@ -14,17 +14,21 @@ const typeDifferences = JSON.parse(fs.readFileSync(path.join(root, "data/roblox-
 assert.equal(typeDifferences.primaryTypeDifferences.length, manifest.typeComparison.primaryTypeDifferences, "Primary type difference count does not match the manifest.");
 assert.equal(typeDifferences.parameterTypeDifferences.length, manifest.typeComparison.parameterTypeDifferences, "Parameter type difference count does not match the manifest.");
 assert.equal(typeDifferences.returnArityDifferences.length, manifest.typeComparison.returnArityDifferences, "Return arity difference count does not match the manifest.");
+assert.equal(typeDifferences.multiReturnMethods.length, manifest.typeComparison.multiReturnMethods, "Multi-return method count does not match the manifest.");
+assert.equal(manifest.counts.fullDump.multiReturnMethods, typeDifferences.multiReturnMethods.length, "Multi-return method count does not match the full dump.");
 const multiReturnMembers = dump.Classes.flatMap(cls => cls.Members.filter(member => (member.ApiDump2ReturnTypes?.length ?? 0) > 1).map(member => `${cls.Name}.${member.Name}`));
-assert.equal(multiReturnMembers.length, manifest.typeComparison.returnArityDifferences, "Multi-return member count does not match the signature comparison.");
-assert.deepEqual(new Set(multiReturnMembers), new Set(typeDifferences.returnArityDifferences.map(item => `${item.class}.${item.member}`)), "Multi-return members do not match the difference report.");
+assert.equal(multiReturnMembers.length, manifest.typeComparison.multiReturnMethods, "Multi-return member count does not match the signature comparison.");
+assert.deepEqual(new Set(multiReturnMembers), new Set(typeDifferences.multiReturnMethods.map(item => `${item.class}.${item.member}`)), "Multi-return members do not match the difference report.");
 assert.equal(manifest.counts.fullDump.apiDump2ReturnTypeRecords, dump.Classes.reduce((sum, cls) => sum + cls.Members.reduce((count, member) => count + (member.ApiDump2ReturnTypes?.length ?? 0), 0), 0), "API-Dump-2 return type record count does not match the manifest.");
 assert.deepEqual(manifest.typeComparison.referenceAudit, typeDifferences.referenceAudit, "Signature audit summary does not match the manifest.");
 const modelClass = dump.Classes.find(cls => cls.Name === "Model");
 const modelGetBoundingBox = modelClass?.Members.find(member => member.Name === "GetBoundingBox");
-assert.deepEqual(modelGetBoundingBox?.ApiDump2ReturnTypes?.map(item => item.type), ["CoordinateFrame", "Vector3"], "Model:GetBoundingBox multi-return signature missing.");
+assert.deepEqual(modelGetBoundingBox?.ReturnType?.map(item => item.Name), ["CFrame", "Vector3"], "Model:GetBoundingBox precise multi-return signature missing.");
+assert.deepEqual(modelGetBoundingBox?.ApiDump2ReturnTypes?.map(item => item.type), ["CoordinateFrame", "Vector3"], "Model:GetBoundingBox current multi-return metadata missing.");
 const tweenServiceClass = dump.Classes.find(cls => cls.Name === "TweenService");
 const smoothDamp = tweenServiceClass?.Members.find(member => member.Name === "SmoothDamp");
-assert.deepEqual(smoothDamp?.ApiDump2ReturnTypes?.map(item => item.type), ["Variant", "Variant"], "TweenService:SmoothDamp multi-return signature missing.");
+assert.deepEqual(smoothDamp?.ReturnType?.map(item => item.Name), ["Variant", "Variant"], "TweenService:SmoothDamp precise multi-return signature missing.");
+assert.deepEqual(smoothDamp?.ApiDump2ReturnTypes?.map(item => item.type), ["Variant", "Variant"], "TweenService:SmoothDamp current multi-return metadata missing.");
 assert.equal(typeDifferences.baseline.commit, manifest.typeComparison.baselineCommit);
 assert.equal(typeDifferences.currentMetadata.commit, manifest.typeComparison.currentMetadataCommit);
 assert.equal(typeDifferences.referenceCommit, manifest.sources.officialCreatorDocs.commit, "Engine signature audit does not match the official reference snapshot.");
@@ -44,6 +48,12 @@ for (const [label, entries, counts] of [
 assert.ok(typeDifferences.referenceAudit.primary.entriesWithMemberDocs <= typeDifferences.primaryTypeDifferences.length);
 assert.ok(typeDifferences.referenceAudit.parameters.entriesWithMethodDocs <= typeDifferences.parameterTypeDifferences.length);
 assert.ok(typeDifferences.referenceAudit.parameters.entriesWithParameterDocs <= typeDifferences.parameterTypeDifferences.length);
+assert.equal(Object.values(typeDifferences.referenceAudit.multiReturnMethods.statuses).reduce((sum, count) => sum + count, 0), typeDifferences.multiReturnMethods.length, "Multi-return reference audit count is incomplete.");
+for (const method of typeDifferences.multiReturnMethods) {
+  assert.ok(["tuple-documented", "documented-multiple", "documented-other", "not-documented"].includes(method.referenceStatus), "Invalid multi-return reference audit status.");
+  assert.equal(typeof method.referenceClassDocumented, "boolean");
+  assert.equal(typeof method.referenceMemberDocumented, "boolean");
+}
 const arityEntries = typeDifferences.returnArityDifferences;
 const arityStatuses = typeDifferences.referenceAudit.returnArity.statuses;
 assert.equal(Object.values(arityStatuses).reduce((sum, count) => sum + count, 0), arityEntries.length, "Return arity audit count is incomplete.");
