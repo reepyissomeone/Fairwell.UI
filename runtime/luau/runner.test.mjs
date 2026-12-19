@@ -78,13 +78,15 @@ local low = Instance.new("ScreenGui")
 low.Name = "Low"
 low.DisplayOrder = 1
 low.Parent = playerGui
+assert(low.DisplayOrder == 1)
 local high = Instance.new("ScreenGui")
 high.Name = "High"
 high.DisplayOrder = 10
 high.Parent = playerGui
+assert(high.DisplayOrder == 10)
 `);
 assert.equal(screenGuiOrder.ok, true, screenGuiOrder.error);
-assert.equal(screenGuiOrder.preview.roots[0].properties.DisplayOrder, 1);
+assert.equal(screenGuiOrder.preview.roots[0].properties.DisplayOrder, 1, JSON.stringify(screenGuiOrder.preview));
 assert.equal(screenGuiOrder.preview.roots[1].properties.DisplayOrder, 10);
 
 const syntax = await runLuau("local =");
