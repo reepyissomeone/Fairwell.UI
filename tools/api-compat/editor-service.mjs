@@ -414,6 +414,7 @@ export function getHoverInfo(source, cursorOffset = source.length, options = {})
     definedOn: member.DefinedOn ?? className,
     valueType: member.MemberType === "Property" ? type ?? null : null,
     returnType: member.MemberType === "Function" ? type ?? null : null,
+    returnTypes: member.MemberType === "Function" ? (member.ApiDump2ReturnTypes ?? member.ReturnTypes ?? (member.ReturnType ? [member.ReturnType] : [])) : [],
     parameters: (member.Parameters ?? []).map(parameter => ({
       name: parameter.Name,
       type: parameter.Type ?? null,
