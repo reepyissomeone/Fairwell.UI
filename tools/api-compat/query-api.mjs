@@ -26,7 +26,7 @@ const usage = () => {
   console.log("  node tools/api-compat/query-api.mjs reference <class|enum|datatype|global|library> <Name>");
   console.log("  node tools/api-compat/query-api.mjs search <text> [--limit 50]");
   console.log("  node tools/api-compat/query-api.mjs differences [ClassName[.MemberName]] [--limit 50]");
-  console.log("  node tools/api-compat/query-api.mjs coverage [--missing|--services] [--limit 50]");
+  console.log("  node tools/api-compat/query-api.mjs coverage [--missing|--missing-details|--services] [--limit 50]");
   console.log("  node tools/api-compat/query-api.mjs members [--class Name] [--class-public true|false|unknown] [--class-user-facing true|false|unknown] [--class-creatable true|false|unknown] [--security Level] [--tag Tag] [--capability Name] [--write-capability Name] [--scriptable true|false|unknown] [--thread-safety Level] [--release-state State] [--not-scriptable] [--multi-return] [--context client|server|plugin|unknown] [--accessible-only] [--limit 50]");
 };
 if (!command || command === "--help") { usage(); process.exit(0); }
@@ -217,6 +217,20 @@ if (command === "class") {
       notCreatable: undocumented.filter(cls => (cls.Tags ?? []).includes("NotCreatable")).length
     },
     undocumentedClassNames: args.includes("--missing") ? undocumented.map(cls => cls.Name).slice(0, limit) : undefined,
+    undocumentedClassDetails: args.includes("--missing-details") ? undocumented.map(cls => ({
+      name: cls.Name,
+      superclass: cls.Superclass ?? null,
+      tags: cls.Tags ?? [],
+      isPublic: cls.IsPublic ?? null,
+      isUserFacing: cls.IsUserFacing ?? null,
+      isScriptCreatable: cls.IsScriptCreatable ?? null,
+      isService: (cls.Tags ?? []).includes("Service"),
+      memberCount: cls.Members?.length ?? 0,
+      memberTypes: (cls.Members ?? []).reduce((counts, member) => {
+        counts[member.MemberType] = (counts[member.MemberType] ?? 0) + 1;
+        return counts;
+      }, {})
+    })).slice(0, limit) : undefined,
     undocumentedServiceNames: args.includes("--services") ? undocumentedServices.map(cls => cls.Name).slice(0, limit) : undefined,
     undocumentedEnumNames: args.includes("--missing-enums") ? undocumentedEnums.map(en => en.Name).slice(0, limit) : undefined,
     documentationOnlyEnumNames: args.includes("--docs-only-enums") ? documentationOnlyEnums.slice(0, limit) : undefined,
