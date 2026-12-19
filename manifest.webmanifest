@@ -1,0 +1,19 @@
+{
+  "name": "Fairwell Luau Studio",
+  "short_name": "Fairwell",
+  "description": "Standalone Luau editor, isolated runtime, and Roblox-style UI preview.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#060a18",
+  "theme_color": "#070d22",
+  "icons": [
+    {
+      "src": "./fairwell-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
