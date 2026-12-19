@@ -360,7 +360,18 @@ export function getSignatureHelp(source, cursorOffset = source.length, options =
     label: `${className}${separator}${memberName}(${parameters.map(parameter => `${parameter.name}: ${parameter.type}${parameter.optional ? "?" : ""}`).join(", ")})`,
     parameters,
     returnType: member.ReturnType?.Name ?? member.ReturnType?.Category ?? "unknown",
-    tags: Array.isArray(member.Tags) ? member.Tags : []
+    returnTypes: member.ReturnTypes ?? (member.ReturnType ? [member.ReturnType] : []),
+    tags: Array.isArray(member.Tags) ? member.Tags : [],
+    isPublic: member.IsPublic ?? null,
+    isUserFacing: member.IsUserFacing ?? null,
+    isScriptable: member.IsScriptable ?? null,
+    capabilities: member.Capabilities ?? [],
+    writeCapabilities: member.WriteCapabilities ?? [],
+    threadSafety: member.ThreadSafety ?? null,
+    currentThreadSafety: member.CurrentThreadSafety ?? null,
+    releaseState: member.ReleaseState ?? null,
+    replacedWith: member.ReplacedWith ?? null,
+    deprecated: member.Deprecated === true
   };
   return {
     kind: "signature",
@@ -408,6 +419,16 @@ export function getHoverInfo(source, cursorOffset = source.length, options = {})
       defaultValue: parameter.Default ?? null
     })),
     tags: Array.isArray(member.Tags) ? member.Tags : [],
+    isPublic: access.isPublic,
+    isUserFacing: access.isUserFacing,
+    isScriptable: access.isScriptable,
+    capabilities: access.capabilities,
+    writeCapabilities: access.writeCapabilities,
+    threadSafety: access.threadSafety,
+    currentThreadSafety: access.currentThreadSafety,
+    releaseState: access.releaseState,
+    replacedWith: access.replacedWith,
+    deprecated: access.deprecated,
     access: { allowed: access.allowed, reason: access.reason, security: access.security }
   };
 }
