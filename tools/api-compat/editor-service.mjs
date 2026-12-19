@@ -362,7 +362,7 @@ export function getSignatureHelp(source, cursorOffset = source.length, options =
     label: `${className}${separator}${memberName}(${parameters.map(parameter => `${parameter.name}: ${parameter.type}${parameter.optional ? "?" : ""}`).join(", ")})`,
     parameters,
     returnType: member.ReturnType?.Name ?? member.ReturnType?.Category ?? "unknown",
-    returnTypes: member.ReturnTypes ?? (member.ReturnType ? [member.ReturnType] : []),
+    returnTypes: member.ApiDump2ReturnTypes ?? member.ReturnTypes ?? (member.ReturnType ? [member.ReturnType] : []),
     tags: Array.isArray(member.Tags) ? member.Tags : [],
     isPublic: member.IsPublic ?? null,
     isUserFacing: member.IsUserFacing ?? null,
