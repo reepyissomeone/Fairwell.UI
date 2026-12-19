@@ -123,6 +123,7 @@ function inferVisibleBindings(source, cursorOffset = source.length) {
   const scopes = [{ id: 0, parent: null, bindings: new Map(), kind: "root" }];
   const active = [0];
   let nextScopeId = 1;
+  let pendingLoopNames = [];
   const scopeById = () => scopes.find(scope => scope.id === active[active.length - 1]);
   const pushScope = kind => {
     const scope = { id: nextScopeId++, parent: active[active.length - 1], bindings: new Map(), kind };
@@ -168,7 +169,12 @@ function inferVisibleBindings(source, cursorOffset = source.length) {
       continue;
     }
     if (value === "then") { pushScope("branch"); continue; }
-    if (value === "do") { pushScope("loop"); continue; }
+    if (value === "do") {
+      pushScope("loop");
+      for (const item of pendingLoopNames) addBinding(scopeById(), item.name, null, item.offset);
+      pendingLoopNames = [];
+      continue;
+    }
     if (value === "repeat") { pushScope("repeat"); continue; }
     if (value === "else" || value === "elseif") {
       if (scopeById()?.kind === "branch") popScope();
@@ -217,9 +223,10 @@ function inferVisibleBindings(source, cursorOffset = source.length) {
     }
 
     if (value === "for") {
-      for (let p = i + 1; p < tokens.length && tokens[p].value !== "do"; p++) {
+      pendingLoopNames = [];
+      for (let p = i + 1; p < tokens.length && tokens[p].value !== "=" && tokens[p].value !== "in"; p++) {
         if (tokens[p].kind === "identifier" && tokens[p - 1]?.value !== ".") {
-          addBinding(scopeById(), tokens[p].value, null, tokens[p].start);
+          pendingLoopNames.push({ name: tokens[p].value, offset: tokens[p].start });
         }
       }
       continue;
