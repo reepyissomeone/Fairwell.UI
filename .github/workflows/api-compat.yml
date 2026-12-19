@@ -84,6 +84,7 @@ jobs:
           node tools/api-compat/query-api.mjs coverage --missing-details --limit 5
           node tools/api-compat/query-api.mjs coverage --services --limit 5
           node tools/api-compat/query-api.mjs coverage --missing-enums --limit 5
+          node tools/api-compat/query-api.mjs coverage --missing-enum-details --limit 5
           node tools/api-compat/query-api.mjs coverage --docs-only-enums --limit 5
           node tools/api-compat/query-api.mjs members --release-state Ephemeral --limit 2
           node tools/api-compat/query-api.mjs members --security RobloxScriptSecurity --limit 2
