@@ -13,7 +13,8 @@ const result = getCompletions(source, cursorOffset, { limit: 50 });
 Supported completion contexts:
 - Roblox class members after a known receiver, such as `Players.`, `frame.An`, or `player.`, including colon-form method completion such as `player:Ki`.
 - Enum items after `Enum.EnumName.`.
-- Receiver types inferred from `game:GetService()`, `Instance.new()`, explicit class annotations, and short documented property-return chains.
+- Receiver types inferred from `game:GetService()`, `Instance.new()`, explicit class annotations, typed function parameters, and short documented property-return chains.
+- Lexical block scopes for `do`, `if`/`else`, loops, `repeat`, and functions, including local-variable shadowing and loop-variable lifetime.
 
 The result includes a `kind`, the receiver or enum name, the inferred class, the current prefix, and API-backed suggestions. Unknown or dynamic receiver types return an empty result rather than guessed members.
 
@@ -32,7 +33,7 @@ This wraps the compatibility analyzer and adds a source range to every diagnosti
 
 ## Limitations
 
-This is an editor integration layer, not a full Luau language server. Binding inference is deliberately bounded and does not model lexical scopes, shadowing, control flow, arbitrary expressions, generic types, or complete Luau syntax. It must not be treated as a replacement for the official Luau parser/type checker. The existing analyzer's documented false-positive and coverage limitations still apply.
+This is an editor integration layer, not a full Luau language server. Binding inference is deliberately bounded: it tracks common lexical block scopes and shadowing, but does not fully model control-flow narrowing, arbitrary expressions, generic types, multiple-return semantics, or complete Luau syntax. It must not be treated as a replacement for the official Luau parser/type checker. The existing analyzer's documented false-positive and coverage limitations still apply.
 
 Run its regression tests with:
 
