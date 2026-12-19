@@ -30,6 +30,12 @@
       </nav>
       <section id="editor-panel" class="editor-pane panel is-active">
         <div class="panel-heading"><div><span class="eyebrow">EDITOR</span><h1>Script</h1></div><span id="script-filename" class="file-label">main.luau</span></div>
+        <div class="editor-mobile-tools" role="toolbar" aria-label="Code insertion tools">
+          <button type="button" data-editor-insert="    " aria-label="Insert indentation">Tab</button>
+          <button type="button" data-editor-pair="()" aria-label="Insert parentheses">()</button>
+          <button type="button" data-editor-pair="[]" aria-label="Insert brackets">[]</button>
+          <button type="button" data-editor-pair="\\"\\"" aria-label="Insert quotes">""</button>
+        </div>
         <textarea id="source-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Luau script editor"></textarea>
         <div class="editor-footer"><span>Luau · isolated preview runtime</span><span id="source-count">0 chars</span></div>
       </section>
