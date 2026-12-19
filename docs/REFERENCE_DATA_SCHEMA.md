@@ -16,7 +16,9 @@ Top-level keys:
 Class records currently contain:
 - `Name`: class name.
 - `Superclass`: parent class name, or the root marker.
-- `Tags`: class-level tags.
+- `Tags`: class-level tags such as `Service` and `NotCreatable`.
+- `IsPublic`, `IsUserFacing`, and `IsScriptCreatable`: distinct current metadata flags.
+- `Capabilities`: class-level capability metadata where supplied.
 - `MemoryCategory`: memory category.
 - `Members`: array of declared member records.
 
@@ -29,7 +31,9 @@ Member records use `MemberType` to distinguish `Property`, `Function`, `Event`, 
 - `ValueType` for properties;
 - `Parameters` and `ReturnType` for functions/callbacks;
 - `Security`, either a single security string or a read/write object;
-- `Capabilities`, `ThreadSafety`, and `Serialization`;
+- `Capabilities`, `WriteCapabilities`, `ThreadSafety`, and `CurrentThreadSafety`;
+- `IsPublic`, `IsUserFacing`, `IsScriptable`, `IsReplicated`, and `IsSerialized`;
+- `SimulationAccess`, `ReleaseState`, `ReplacedWith`, `Deprecated`, `IsAsync`, `IsYieldable`, and `IsCustom`;
 - `Default`, `CanYield`, and other metadata where applicable.
 
 Type objects use `Name` and `Category`. A category can identify a class, enum, primitive, datatype, or another API type. Do not assume every type object has a class name or that every member has every metadata field.
@@ -46,6 +50,7 @@ File: `data/roblox-engine-api-manifest.json`
 
 The manifest contains:
 - `schemaVersion` and `generatedAt`;
+- `sources.fullApiDump` for the precise typed signature baseline and `sources.currentMetadataOverlay` for newer metadata;
 - `description` and `sources`;
 - `counts` for the full dump and public documentation;
 - `publicDocumentationNames` for published category name indexes;
@@ -78,7 +83,7 @@ The manifest contains:
 - `counts`, `securitySchemes`, and `scopes`;
 - `operations`, a flattened index of operation records.
 
-Operation index records include `path`, `method`, `operationId`, `summary`, `tags`, and `deprecated`. The full OpenAPI document is required to inspect request/response bodies, parameters, schema definitions, and exact security requirements. The compact manifest is intended for search and navigation.
+Operation index records include `path`, `method`, `operationId`, `summary`, `tags`, and `deprecated`, plus stability, scopes, security, rate limits, Engine usability, deprecation details, alternatives, documentation links, and Lua equivalents when supplied. The full OpenAPI document is required to inspect request/response bodies, parameters, schema definitions, and exact security requirements. The compact manifest is intended for search and navigation.
 
 ## Consumer requirements
 
