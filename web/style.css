@@ -61,3 +61,11 @@
 @media(max-width:520px){
   .line-numbers{font-size:16px;line-height:1.65}
 }
+
+@media(max-width:520px){
+  .topbar #copy-for-studio{width:44px;min-width:44px;height:44px;padding:0;font-size:0;display:grid;place-items:center}
+  .topbar #copy-for-studio::after{content:"Studio";font-size:10px}
+}
+@media(max-width:360px){
+  .topbar #load-example{display:none}
+}
