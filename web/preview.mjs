@@ -1,5 +1,5 @@
-import { computeUIListLayout } from "../runtime/ui/layout.mjs";
-import { UDim, Vector2 } from "../runtime/ui/geometry.mjs";
+import { computeUIGridLayout, computeUIListLayout } from "../runtime/ui/layout.mjs";
+import { UDim, UDim2, Vector2 } from "../runtime/ui/geometry.mjs";
 
 function resolveDimension(dimension, parentLength) {
   return (dimension?.Scale ?? 0) * parentLength + (dimension?.Offset ?? 0);
@@ -14,7 +14,9 @@ function color(value, transparency = 0) {
 }
 
 function computeChildPositions(node, parentRect) {
-  const layoutNode = node.children?.find(child => child.className === "UIListLayout");
+  const gridNode = node.children?.find(child => child.className === "UIGridLayout");
+  const listNode = node.children?.find(child => child.className === "UIListLayout");
+  const layoutNode = gridNode ?? listNode;
   if (!layoutNode) return null;
   const layout = layoutNode.properties ?? {};
   const paddingNode = node.children?.find(child => child.className === "UIPadding");
@@ -33,7 +35,29 @@ function computeChildPositions(node, parentRect) {
       };
     });
   try {
-    const result = computeUIListLayout(children, new Vector2(parentRect.width, parentRect.height), {
+    const parentSize = new Vector2(parentRect.width, parentRect.height);
+    if (gridNode) {
+      const toUDim2 = value => new UDim2(
+        value?.X?.Scale ?? 0, value?.X?.Offset ?? 0,
+        value?.Y?.Scale ?? 0, value?.Y?.Offset ?? 0
+      );
+      const result = computeUIGridLayout(children.map(({ name, layoutOrder, node }) => ({ name, layoutOrder, node })), parentSize, {
+        FillDirection: layout.FillDirection?.Name ?? "Horizontal",
+        FillDirectionMaxCells: layout.FillDirectionMaxCells ?? 0,
+        StartCorner: layout.StartCorner?.Name ?? "TopLeft",
+        SortOrder: layout.SortOrder?.Name ?? "LayoutOrder",
+        CellSize: toUDim2(layout.CellSize),
+        CellPadding: toUDim2(layout.CellPadding),
+        uiPadding: {
+          PaddingLeft: toUDim(padding.PaddingLeft),
+          PaddingRight: toUDim(padding.PaddingRight),
+          PaddingTop: toUDim(padding.PaddingTop),
+          PaddingBottom: toUDim(padding.PaddingBottom)
+        }
+      });
+      return new Map(result.placements.map(placement => [placement.child.node, placement]));
+    }
+    const result = computeUIListLayout(children, parentSize, {
       FillDirection: layout.FillDirection?.Name ?? "Vertical",
       HorizontalAlignment: layout.HorizontalAlignment?.Name ?? "Left",
       VerticalAlignment: layout.VerticalAlignment?.Name ?? "Top",
@@ -46,19 +70,19 @@ function computeChildPositions(node, parentRect) {
         PaddingBottom: toUDim(padding.PaddingBottom)
       }
     });
-    return new Map(result.placements.map(placement => [placement.child.node, placement.position]));
+    return new Map(result.placements.map(placement => [placement.child.node, placement]));
   } catch {
     return null;
   }
 }
 
-function renderNode(node, parent, parentRect, positionOverride = null) {
+function renderNode(node, parent, parentRect, positionOverride = null, sizeOverride = null) {
   const p = node.properties ?? {};
   const pos = p.Position ?? { X: {}, Y: {} };
   const size = p.Size ?? { X: { Offset: 100 }, Y: { Offset: 100 } };
   const anchor = p.AnchorPoint ?? { X: 0, Y: 0 };
-  const width = Math.max(0, resolveDimension(size.X, parentRect.width));
-  const height = Math.max(0, resolveDimension(size.Y, parentRect.height));
+  const width = Math.max(0, sizeOverride?.x ?? resolveDimension(size.X, parentRect.width));
+  const height = Math.max(0, sizeOverride?.y ?? resolveDimension(size.Y, parentRect.height));
   const x = (positionOverride?.x ?? resolveDimension(pos.X, parentRect.width)) - (anchor.X ?? 0) * width;
   const y = (positionOverride?.y ?? resolveDimension(pos.Y, parentRect.height)) - (anchor.Y ?? 0) * height;
   const element = document.createElement("div");
@@ -101,7 +125,8 @@ function renderNode(node, parent, parentRect, positionOverride = null) {
   const positions = computeChildPositions(node, childRect);
   for (const child of node.children ?? []) {
     if (["UIListLayout", "UIPadding", "UICorner", "UIStroke", "UIAspectRatioConstraint"].includes(child.className)) continue;
-    renderNode(child, element, childRect, positions?.get(child) ?? null);
+    const placement = positions?.get(child);
+    renderNode(child, element, childRect, placement?.position ?? null, placement?.size ?? null);
   }
 }
 
