@@ -2,6 +2,7 @@ import { analyze } from "./index.mjs";
 import { hasClass, getMemberType, suggestMembers, getEnum, suggestEnumItems } from "./api-database.mjs";
 
 function inferBindings(source) {
+  source = maskComments(source);
   const bindings = new Map();
   const servicePattern = /(?:\blocal\s+)?([A-Za-z_]\w*)\s*=\s*game\s*:\s*GetService\s*\(\s*["']([A-Za-z_]\w*)["']\s*\)/g;
   const instancePattern = /(?:\blocal\s+)?([A-Za-z_]\w*)\s*=\s*Instance\s*\.\s*new\s*\(\s*["']([A-Za-z_]\w*)["']/g;
@@ -61,11 +62,11 @@ export function getCompletions(source, cursorOffset = source.length, options = {
 
   const memberMatch = lineBefore.match(/\b([A-Za-z_]\w*)\s*\.\s*([A-Za-z_]\w*)?$/);
   if (!memberMatch) return { kind: "none", prefix: "", results: [] };
-  const [, receiver, prefix = ""] = memberMatch;
+  const [, receiver, separator, prefix = ""] = memberMatch;
   const bindings = inferBindings(source.slice(0, offset));
   const className = bindings.get(receiver) ?? (receiver === "workspace" ? "Workspace" : null);
   if (!className) return { kind: "member", receiver, prefix, className: null, results: [] };
-  return { kind: "member", receiver, className, prefix, results: suggestMembers(className, prefix, { limit }) ?? [] };
+  return { kind: "member", receiver, separator, className, prefix, results: suggestMembers(className, prefix, { limit }) ?? [] };
 }
 
 export function getEditorDiagnostics(source, options = {}) {
