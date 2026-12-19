@@ -259,3 +259,41 @@ minimumConstraint.Parent = minimum
   await expect(frames.nth(1)).toHaveCSS("width", "80px");
   await expect(frames.nth(1)).toHaveCSS("height", "50px");
 });
+
+
+test("mobile workspace switches between full-height Code, Preview, and Output panels", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const codeTab = page.getByRole("button", { name: "Code" });
+  const previewTab = page.getByRole("button", { name: "Preview" });
+  const outputTab = page.getByRole("button", { name: "Output" });
+  const editorPanel = page.locator("#editor-panel");
+  const previewPanel = page.locator("#preview-panel");
+  const outputPanel = page.locator("#output-panel");
+
+  await expect(codeTab).toHaveAttribute("aria-pressed", "true");
+  await expect(editorPanel).toBeVisible();
+  await expect(previewPanel).toBeHidden();
+  await expect(outputPanel).toBeHidden();
+  await expect(codeTab).toHaveCSS("min-height", "44px");
+
+  await previewTab.click();
+  await expect(previewTab).toHaveAttribute("aria-pressed", "true");
+  await expect(previewPanel).toBeVisible();
+  await expect(editorPanel).toBeHidden();
+
+  await outputTab.click();
+  await expect(outputTab).toHaveAttribute("aria-pressed", "true");
+  await expect(outputPanel).toBeVisible();
+  await expect(previewPanel).toBeHidden();
+
+  const dimensions = await page.evaluate(() => ({
+    documentWidth: document.documentElement.scrollWidth,
+    viewportWidth: window.innerWidth,
+    workspaceHeight: document.querySelector(".workspace").getBoundingClientRect().height,
+    viewportHeight: window.innerHeight
+  }));
+  expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+  expect(dimensions.workspaceHeight).toBeGreaterThan(500);
+  expect(dimensions.workspaceHeight).toBeLessThan(dimensions.viewportHeight);
+});
