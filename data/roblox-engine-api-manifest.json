@@ -3111,14 +3111,29 @@
     "note": "Primary types are retained from the precise Full-API-Dump; API-Dump-2 return lists are preserved separately so additional tuple return values are not lost.",
     "referenceAudit": {
       "primary": {
-        "docs-confirm-baseline": 238,
-        "not-documented": 123,
-        "docs-other": 2
+        "statuses": {
+          "baseline-matches": 240,
+          "not-documented": 123
+        },
+        "entriesWithClassDocs": 308,
+        "entriesWithMemberDocs": 240
       },
       "parameters": {
-        "docs-other": 5,
-        "not-documented": 286,
-        "docs-confirm-baseline": 276
+        "statuses": {
+          "baseline-matches": 148,
+          "not-documented": 419
+        },
+        "entriesWithClassDocs": 425,
+        "entriesWithMethodDocs": 148,
+        "entriesWithParameterDocs": 148
+      },
+      "returnArity": {
+        "statuses": {
+          "not-documented": 2,
+          "tuple-documented": 2
+        },
+        "entriesWithClassDocs": 4,
+        "entriesWithMethodDocs": 2
       }
     }
   }
