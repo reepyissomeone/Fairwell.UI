@@ -17,7 +17,7 @@ This file is the source of truth for what the Fairwell preview runtime actually 
 | Services | Players, Workspace, RunService, UserInputService, TweenService, ReplicatedStorage, Lighting, SoundService, CollectionService, HttpService, StarterGui, StarterPlayer, GuiService, ProximityPromptService |
 | Players | One synthetic LocalPlayer with a PlayerGui folder; GetPlayers and GetPlayerFromCharacter |
 | RunService | Event signal objects exist but do not tick automatically |
-| UserInputService | Static desktop defaults (mouse and keyboard enabled, touch disabled) |
+| UserInputService | Browser host estimates TouchEnabled, KeyboardEnabled, and MouseEnabled from touch-point and pointer capabilities; CLI defaults to desktop; input events are not dispatched |
 | TweenService | Create returns a preview tween; Play applies target properties immediately and fires Completed |
 | UI preview | Enabled ScreenGui roots under LocalPlayer.PlayerGui sorted by DisplayOrder; basic Frame, TextLabel, TextButton, TextBox, ImageLabel, ImageButton layout and styling; TextWrapped and TextXAlignment/TextYAlignment; fixed-cell UIGridLayout, non-wrapping UIListLayout with UIPadding; UIAspectRatioConstraint and UISizeConstraint sizing; native browser scrolling for ScrollingFrame with explicit CanvasSize and axis controls; UICorner rounded corners and UIStroke outlines |
 

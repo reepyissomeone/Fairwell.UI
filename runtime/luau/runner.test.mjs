@@ -206,3 +206,28 @@ assert.equal(sizeConstraintNode.className, "UISizeConstraint");
 assert.equal(sizeConstraintNode.properties.MinSize.X, 80);
 assert.equal(sizeConstraintNode.properties.MaxSize.Y, 180);
 
+
+
+const defaultInput = await runLuau(`
+local input = game:GetService("UserInputService")
+return input.TouchEnabled, input.KeyboardEnabled, input.MouseEnabled
+`);
+assert.equal(defaultInput.ok, true, defaultInput.error);
+assert.deepEqual(defaultInput.values, [false, true, true]);
+
+const touchInput = await runLuau(`
+local input = game:GetService("UserInputService")
+return input.TouchEnabled, input.KeyboardEnabled, input.MouseEnabled
+`, {
+  inputCapabilities: {
+    TouchEnabled: true,
+    KeyboardEnabled: false,
+    MouseEnabled: false
+  }
+});
+assert.equal(touchInput.ok, true, touchInput.error);
+assert.deepEqual(touchInput.values, [true, false, false]);
+await assert.rejects(
+  runLuau("return true", { inputCapabilities: { TouchEnabled: "yes" } }),
+  TypeError
+);

@@ -36,7 +36,7 @@ try {
   });
   const shimSource = await readFile(new URL("./roblox-shim.luau", import.meta.url), "utf8");
   const bootstrap = state.loadstring(shimSource, "@FairwellRobloxCompat", true);
-  await bootstrap();
+  await bootstrap(workerData.inputCapabilities);
   const chunk = state.loadstring(workerData.source, workerData.chunkName, true);
   if (typeof chunk !== "function") throw new Error(String(chunk));
   const values = await chunk();

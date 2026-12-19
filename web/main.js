@@ -174,7 +174,15 @@ runButton.addEventListener("click", () => {
     ok: false, error: event.message, output: [], values: [], preview: { roots: [] },
     durationMs: Math.round(performance.now() - started)
   }));
-  worker.postMessage({ source, maxOutputBytes: 65536 });
+  const mediaMatches = query => window.matchMedia?.(query).matches ?? false;
+  const touchEnabled = navigator.maxTouchPoints > 0 || mediaMatches("(pointer: coarse)");
+  const finePointer = mediaMatches("(any-pointer: fine)");
+  const inputCapabilities = {
+    TouchEnabled: touchEnabled,
+    KeyboardEnabled: !touchEnabled || finePointer,
+    MouseEnabled: finePointer
+  };
+  worker.postMessage({ source, maxOutputBytes: 65536, inputCapabilities });
 });
 
 document.querySelector("#load-example").addEventListener("click", () => {

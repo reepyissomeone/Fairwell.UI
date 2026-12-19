@@ -1,7 +1,7 @@
 import shimSource from "../runtime/luau/roblox-shim.luau?raw";
 
 self.addEventListener("message", async (event) => {
-  const { source, maxOutputBytes = 65536 } = event.data ?? {};
+  const { source, maxOutputBytes = 65536, inputCapabilities = {} } = event.data ?? {};
   const output = [];
   let outputBytes = 0;
   let truncated = false;
@@ -64,7 +64,7 @@ self.addEventListener("message", async (event) => {
     });
     self.postMessage({ type: "stage", stage: "loading Roblox compatibility shim" });
     const bootstrap = state.loadstring(shimSource, "@FairwellRobloxCompat", true);
-    await bootstrap();
+    await bootstrap(inputCapabilities);
 
     // The host starts the user-script execution deadline only after this signal.
     self.postMessage({ type: "ready" });

@@ -380,3 +380,23 @@ test("short landscape phones retain the mobile panel layout without horizontal o
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(width).toBeLessThanOrEqual(844);
 });
+
+
+test("mobile Luau runtime reports touch-first UserInputService capabilities", async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true
+  });
+  const page = await context.newPage();
+  await page.goto("/");
+  await page.locator("#source-editor").fill(`
+local input = game:GetService("UserInputService")
+print("Device input", input.TouchEnabled, input.KeyboardEnabled, input.MouseEnabled)
+`);
+  await page.locator("#run-script").click();
+  await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
+  await expect(page.locator("#output-log")).toContainText("Device input\\ttrue\\tfalse\\tfalse");
+  await context.close();
+});
