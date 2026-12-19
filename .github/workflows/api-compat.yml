@@ -6,6 +6,8 @@ on:
       - "tools/api-compat/**"
       - "runtime/**"
       - "web/**"
+      - "public/**"
+      - "manifest.webmanifest"
       - "tests/e2e/**"
       - "playwright.config.mjs"
       - "index.html"
