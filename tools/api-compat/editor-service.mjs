@@ -360,7 +360,7 @@ export function getSignatureHelp(source, cursorOffset = source.length, options =
     label: `${className}${separator}${memberName}(${parameters.map(parameter => `${parameter.name}: ${parameter.type}${parameter.optional ? "?" : ""}`).join(", ")})`,
     parameters,
     returnType: member.ReturnType?.Name ?? member.ReturnType?.Category ?? "unknown",
-    tags: tagsOf(member)
+    tags: Array.isArray(member.Tags) ? member.Tags : []
   };
   return {
     kind: "signature",
