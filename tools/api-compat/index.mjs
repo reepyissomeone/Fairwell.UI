@@ -2,7 +2,7 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { getApiSnapshot, hasClass, resolveMember, getMemberAccess, getClassAccess, getMemberType } from "./api-database.mjs";
+import { getApiSnapshot, hasClass, resolveMember, getMemberAccess, getClassAccess, getMemberType, isClassAssignableTo } from "./api-database.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const GUI_OBJECT_CLASSES = new Set(["Frame", "TextLabel", "TextButton", "ImageLabel", "ImageButton", "ScrollingFrame", "ViewportFrame", "CanvasGroup"]);
@@ -125,7 +125,30 @@ function primitiveArgumentType(token) {
   return null;
 }
 
-function matchingParen(tokens, openIndex) {
+
+function inferArgumentType(tokens, start, end, aliases) {
+  const expression = tokens.slice(start, end);
+  if (expression.length === 1) return primitiveArgumentType(expression[0]) ??
+    (expression[0].type === "identifier" ? aliases.get(expression[0].value) ?? null : null);
+  if (expression[0]?.value === "Instance" && expression[1]?.value === "." &&
+      expression[2]?.value === "new" && expression[3]?.value === "(" &&
+      expression[4]?.type === "string") return expression[4].value;
+  if (expression[0]?.value === "game" && expression[1]?.value === ":" &&
+      expression[2]?.value === "GetService" && expression[3]?.value === "(" &&
+      expression[4]?.type === "string") return expression[4].value;
+  if (expression[0]?.type === "identifier") {
+    let type = aliases.get(expression[0].value) ??
+      (expression[0].value === "workspace" ? "Workspace" : null);
+    for (let i = 1; type && i + 1 < expression.length; i += 2) {
+      if (expression[i].value !== "." && expression[i].value !== ":") break;
+      const result = getMemberType(type, expression[i + 1].value);
+      type = result?.Category === "Class" && hasClass(result.Name) ? result.Name : null;
+    }
+    return type;
+  }
+  return null;
+}
+\nfunction matchingParen(tokens, openIndex) {
   let depth = 0;
   for (let i = openIndex; i < tokens.length; i++) {
     if (tokens[i].type === "punctuation" && tokens[i].value === "(") depth++;
@@ -284,11 +307,17 @@ export function analyze(source, options = {}) {
         const value = tokens[cursor]?.value;
         if (cursor === tokens.length || (value === "," && depth === 0) || (value === ")" && depth === 0)) {
           const parameter = parameters[argumentIndex];
-          const actualType = primitiveArgumentType(tokens[argumentStart]);
+          const actualType = inferArgumentType(tokens, argumentStart, cursor, aliases);
           const expectedType = parameter?.Type?.Category === "Primitive" ? parameter.Type.Name : null;
-          if (parameter && actualType && expectedType && actualType !== expectedType &&
+          if (parameter && actualType && expectedType && ["string", "bool", "number"].includes(actualType) &&
+              actualType !== expectedType &&
               !(actualType === "number" && ["double", "float", "int", "int64", "int32"].includes(expectedType))) {
             add("FWAPI106", "error", `${apiClass}:${member.value}() argument ${argumentIndex + 1} (${parameter.Name}) expects ${expectedType}, received ${actualType}.`, tokens[argumentStart], { className: apiClass, member: member.value, parameter: parameter.Name, expectedType, actualType });
+          }
+          const expectedClass = parameter?.Type?.Category === "Class" ? parameter.Type.Name : null;
+          if (parameter && expectedClass && hasClass(expectedClass) && actualType && hasClass(actualType) &&
+              !isClassAssignableTo(actualType, expectedClass)) {
+            add("FWAPI107", "error", `${apiClass}:${member.value}() argument ${argumentIndex + 1} (${parameter.Name}) expects ${expectedClass}, received ${actualType}.`, tokens[argumentStart], { className: apiClass, member: member.value, parameter: parameter.Name, expectedType: expectedClass, actualType });
           }
           argumentIndex++;
           argumentStart = cursor + 1;
