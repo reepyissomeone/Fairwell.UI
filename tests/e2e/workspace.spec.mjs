@@ -320,3 +320,26 @@ test("mobile editor insertion tools and hardware Tab key insert code at the care
   await expect(editor).toHaveValue("if ready then\n        ()");
   await expect.poll(() => editor.evaluate(element => element.selectionStart)).toBe(23);
 });
+
+
+test("mobile install metadata and service worker support a standalone app shell", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const manifest = await page.evaluate(async () => {
+    const response = await fetch("./manifest.webmanifest");
+    return response.json();
+  });
+  expect(manifest.display).toBe("standalone");
+  expect(manifest.orientation).toBe("any");
+  expect(manifest.start_url).toBe("./");
+
+  await page.waitForFunction(async () => {
+    const registration = await navigator.serviceWorker.getRegistration();
+    return Boolean(registration?.active);
+  }, { timeout: 10000 });
+  const worker = await page.evaluate(async () => {
+    const registration = await navigator.serviceWorker.getRegistration();
+    return registration?.active?.scriptURL ?? "";
+  });
+  expect(worker).toContain("/sw.js");
+});
