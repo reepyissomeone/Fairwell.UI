@@ -26,7 +26,7 @@ const usage = () => {
   console.log("  node tools/api-compat/query-api.mjs search <text> [--limit 50]");
   console.log("  node tools/api-compat/query-api.mjs differences [ClassName[.MemberName]] [--limit 50]");
   console.log("  node tools/api-compat/query-api.mjs coverage [--missing|--services] [--limit 50]");
-  console.log("  node tools/api-compat/query-api.mjs members [--class Name] [--class-public true|false|unknown] [--class-user-facing true|false|unknown] [--class-creatable true|false|unknown] [--security Level] [--tag Tag] [--capability Name] [--write-capability Name] [--scriptable true|false|unknown] [--thread-safety Level] [--release-state State] [--not-scriptable] [--limit 50]");
+  console.log("  node tools/api-compat/query-api.mjs members [--class Name] [--class-public true|false|unknown] [--class-user-facing true|false|unknown] [--class-creatable true|false|unknown] [--security Level] [--tag Tag] [--capability Name] [--write-capability Name] [--scriptable true|false|unknown] [--thread-safety Level] [--release-state State] [--not-scriptable] [--multi-return] [--limit 50]");
 };
 if (!command || command === "--help") { usage(); process.exit(0); }
 
@@ -139,6 +139,7 @@ if (command === "class") {
       if (threadFilter && String(member.ThreadSafety ?? "").toLowerCase() !== threadFilter) continue;
       if (releaseFilter && String(member.ReleaseState ?? "").toLowerCase() !== releaseFilter) continue;
       if (args.includes("--not-scriptable") && member.IsScriptable !== false && !tags.includes("NotScriptable")) continue;
+      if (args.includes("--multi-return") && (member.ApiDump2ReturnTypes?.length ?? 0) < 2) continue;
       results.push({
         class: cls.Name, classTags: cls.Tags ?? [], classIsPublic: cls.IsPublic ?? null,
         classIsUserFacing: cls.IsUserFacing ?? null, classIsScriptCreatable: cls.IsScriptCreatable ?? null,
@@ -146,7 +147,8 @@ if (command === "class") {
         security, tags, capabilities, writeCapabilities,
         isScriptable: member.IsScriptable ?? null, releaseState: member.ReleaseState ?? null,
         replacedWith: member.ReplacedWith ?? null, threadSafety: member.ThreadSafety ?? null,
-        parameters: member.Parameters ?? [], returnType: member.ReturnType ?? null
+        parameters: member.Parameters ?? [], returnType: member.ReturnType ?? null,
+        returnTypes: member.ApiDump2ReturnTypes ?? member.ReturnTypes ?? (member.ReturnType ? [member.ReturnType] : [])
       });
     }
   }
