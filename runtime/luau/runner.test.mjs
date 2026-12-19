@@ -17,7 +17,7 @@ label.Text = "Hello"
 label.Size = UDim2.new(1, 0, 0, 24)
 assert(label:IsA("GuiObject"))
 assert(gui:FindFirstChild("Greeting", true) == label)
-assert(typeof(label.Size) == "UDim2")
+assert(label.Size.__type == "UDim2")\nassert(label.Size.X.Scale == 1 and label.Size.Y.Offset == 24)
 local changes = 0
 label:GetPropertyChangedSignal("Text"):Connect(function() changes += 1 end)
 label.Text = "Fairwell"
