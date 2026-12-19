@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-19  
 **Typed signature baseline:** Roblox Studio build 0.751.0.7511587 (Full-API-Dump, 2026-12-14)  
 **Metadata overlay:** Studio build 0.751.0.7511598 (API-Dump-2, 2026-12-18)  
-**Official Creator Docs snapshot:** 2026-12-18 for bundled Engine pages; 2026-12-19 for Open Cloud
+**Official Creator Docs snapshot:** 2026-12-19 for all bundled Engine and Open Cloud references
 
 This inventory describes the broadest engine-level API snapshot currently stored in Fairwell.UI. It combines the full Studio API dump with the official Creator Hub reference index. The snapshot remains pinned to the source versions listed below; it is not a live API feed.
 
@@ -40,11 +40,11 @@ The Roblox Creator Hub Engine API reference currently lists:
 |---|---:|
 | Classes | 649 |
 | Data types | 49 |
-| Enums | 522 in current Creator Docs tree (523 in the bundled 2026-12-18 index) |
+| Enums | 522 |
 | Globals | 50 |
 | Libraries | 11 |
 
-The exact names for each category are in the manifest. Full official YAML reference pages for all 49 data types, both global reference files, and all 11 libraries are preserved in the linked data bundles. Class and enum names are indexed from the Studio dump; the current Creator Docs class/enum YAML page bundles remain a follow-up coverage gap. The public reference is the documentation baseline. The Studio Full API Dump is broader and includes additional internal, hidden, deprecated, non-scriptable, and otherwise undocumented entries. These two counts are intentionally not treated as contradictory: they describe different scopes.
+The exact names for each category are in the manifest. Full official YAML reference pages for all 649 classes, 49 datatypes, 522 enums, 2 global reference files, and 11 libraries are bundled in 51 generated shards. The bundles preserve original Creator Docs YAML content, including summaries, descriptions, member documentation, code samples, and deprecation notes. The public reference is the documentation baseline. The Studio Full API Dump is broader and includes additional internal, hidden, deprecated, non-scriptable, and otherwise undocumented entries. These two counts are intentionally not treated as contradictory: they describe different scopes.
 
 ## Open Cloud and documented web API reference
 
@@ -100,6 +100,6 @@ Use the [API reference guide](API_REFERENCE_GUIDE.md) to query classes, inherite
 
 ## Provenance and limitations
 
-The precise typed signature baseline is `Full-API-Dump.json` from [MaximumADHD/Roblox-Client-Tracker](https://github.com/MaximumADHD/Roblox-Client-Tracker), pinned to commit `ddcf74d555ced9240abd534f421ea8d9449a86e2`. Current visibility, scriptability, capability, replication, serialization, deprecation, and release-state metadata is overlaid from `API-Dump-2.json` at commit `b044d34a6e6a5e39fc524ae7ced86f0786fc6311`. The tracker is a third-party automated mirror, not a Roblox-operated repository. The current Creator Docs Engine reference tree at commit `ee698cc691486d4f20a726559c1bcf5b1940e3ef` contains 649 class pages, 49 datatype pages, 522 enum pages, 2 global reference files, and 11 library pages.
+The precise typed signature baseline is `Full-API-Dump.json` from [MaximumADHD/Roblox-Client-Tracker](https://github.com/MaximumADHD/Roblox-Client-Tracker), pinned to commit `ddcf74d555ced9240abd534f421ea8d9449a86e2`. Current visibility, scriptability, capability, replication, serialization, deprecation, and release-state metadata is overlaid from `API-Dump-2.json` at commit `b044d34a6e6a5e39fc524ae7ced86f0786fc6311`. The tracker is a third-party automated mirror, not a Roblox-operated repository. All official class, datatype, enum, global, and library reference pages are bundled from Creator Docs commit `ee698cc691486d4f20a726559c1bcf5b1940e3ef`.
 
 This is an engine API inventory, not proof of runtime implementation. It does not include undocumented private backend endpoints or every platform-internal protocol. The official documented OpenAPI specification is separately included for Roblox's Cloud API, but undocumented legacy web endpoints may exist outside that published contract. The stored snapshot is pinned, not live; update it when Roblox publishes a new Studio API dump and refresh the manifest and validator counts together.
