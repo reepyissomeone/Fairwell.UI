@@ -21,9 +21,22 @@ A standalone Luau development client foundation for Fairwell projects: isolated 
 - [Studio Engine API sync](tools/api-compat/sync-engine-api.mjs) — merges current visibility, scriptability, capability, and release-state metadata without losing precise typed signatures.
 - [Official Engine reference sync](tools/api-compat/sync-engine-reference.mjs) — bundles every public class, datatype, enum, global, and library reference page from Creator Docs.
 
-## Fairwell web client\n\nA responsive browser client is available at the repository root. It includes a Luau editor, isolated browser worker, console, and initial Roblox-style GUI preview. Start it with `npm run dev` or create a production build with `npm run build`. The CI workflow uploads the built site as the `fairwell-luau-web-client` artifact.\n\n## Luau execution foundation\n\n- [Client architecture and compatibility boundaries](docs/FAIRWELL_CLIENT_ARCHITECTURE.md)\n- [Worker-isolated Luau runner](runtime/luau/runner.mjs)\n- [Luau runner tests](runtime/luau/runner.test.mjs)\n- [Roblox compatibility shim](runtime/luau/roblox-shim.luau)
+## Fairwell web client
+
+A responsive browser client is available at the repository root. It includes a Luau editor, isolated browser worker, console, and initial Roblox-style GUI preview. Start it with `npm run dev` or create a production build with `npm run build`. The CI workflow uploads the built site as the `fairwell-luau-web-client` artifact.
+
+## Luau execution foundation
+
+- [Client architecture and compatibility boundaries](docs/FAIRWELL_CLIENT_ARCHITECTURE.md)
+- [Worker-isolated Luau runner](runtime/luau/runner.mjs)
+- [Luau runner tests](runtime/luau/runner.test.mjs)
+- [Roblox compatibility shim](runtime/luau/roblox-shim.luau)
 - [Fairwell Luau CLI](runtime/luau/cli.mjs)
-- [Runnable example](runtime/luau/examples/hello.luau)\n\nThe runner executes Luau in a fresh worker, captures print/warn output, bounds output size, and terminates scripts that exceed the wall-clock limit. An initial preview shim provides a limited Instance tree, selected GUI classes, signals, basic datatypes/enums, selected services, and immediate tweens; it is not a full Roblox engine.\n\n## UI runtime foundation
+- [Runnable example](runtime/luau/examples/hello.luau)
+
+The runner executes Luau in a fresh worker, captures print/warn output, bounds output size, and terminates scripts that exceed the wall-clock limit. An initial preview shim provides a limited Instance tree, selected GUI classes, signals, basic datatypes/enums, selected services, and immediate tweens; it is not a full Roblox engine.
+
+## UI runtime foundation
 
 - [UI runtime geometry and layout](docs/UI_RUNTIME_GEOMETRY.md) — UDim/UDim2/Vector2, GUI tree, clipping, UIPadding, and UIListLayout calculations.
 - [Geometry module](runtime/ui/geometry.mjs)
@@ -48,7 +61,8 @@ The Studio dump and official public Creator Hub reference are different scopes. 
 Requires Node.js 20 or newer. Run commands from the repository root. Install dependencies with `npm install`.
 
 ```sh
-npm run test:luau\nnode tools/api-compat/test.mjs
+npm run test:luau
+node tools/api-compat/test.mjs
 node tools/api-compat/editor-service.test.mjs
 node runtime/ui/geometry.test.mjs
 node runtime/ui/tree.test.mjs
