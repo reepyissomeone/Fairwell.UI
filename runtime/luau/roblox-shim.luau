@@ -332,3 +332,87 @@ function tweenService:Create(instance, tweenInfo, properties)
     return tween
 end
 
+
+
+local function jsonString(value)
+    local escapes = {
+        ['"'] = '\\"', ['\\'] = '\\\\', ['\b'] = '\\b',
+        ['\f'] = '\\f', ['\n'] = '\\n', ['\r'] = '\\r', ['\t'] = '\\t'
+    }
+    local parts = { '"' }
+    for index = 1, #value do
+        local character = string.sub(value, index, index)
+        local byte = string.byte(value, index)
+        if escapes[character] then
+            table.insert(parts, escapes[character])
+        elseif byte < 32 then
+            table.insert(parts, string.format('\\u%04x', byte))
+        else
+            table.insert(parts, character)
+        end
+    end
+    table.insert(parts, '"')
+    return table.concat(parts)
+end
+
+local encodeJson
+local function encodeInstance(instance)
+    local properties = {}
+    local propertyNames = {
+        "Name", "Position", "Size", "AnchorPoint", "Visible", "ZIndex",
+        "ClipsDescendants", "Text", "TextColor3", "BackgroundColor3",
+        "TextSize", "Font", "BackgroundTransparency", "TextTransparency",
+        "Image", "ImageColor3", "ImageTransparency", "Rotation",
+        "LayoutOrder", "BorderSizePixel", "TextWrapped", "TextXAlignment",
+        "TextYAlignment"
+    }
+    for _, propertyName in ipairs(propertyNames) do
+        local value = instance[propertyName]
+        if value ~= nil then
+            table.insert(properties, jsonString(propertyName) .. ":" .. encodeJson(value))
+        end
+    end
+    local children = {}
+    for _, child in ipairs(instance:GetChildren()) do
+        table.insert(children, encodeInstance(child))
+    end
+    return '{"className":' .. jsonString(instance.ClassName) ..
+        ',"properties":{' .. table.concat(properties, ",") ..
+        '},"children":[' .. table.concat(children, ",") .. ']}'
+end
+
+encodeJson = function(value)
+    local valueType = type(value)
+    if valueType == "nil" then return "null" end
+    if valueType == "boolean" or valueType == "number" then return tostring(value) end
+    if valueType == "string" then return jsonString(value) end
+    if valueType ~= "table" then return "null" end
+    local typeName = rawget(value, "__type")
+    if typeName == "UDim" then
+        return '{"__type":"UDim","Scale":' .. encodeJson(value.Scale) .. ',"Offset":' .. encodeJson(value.Offset) .. '}'
+    elseif typeName == "UDim2" then
+        return '{"__type":"UDim2","X":' .. encodeJson(value.X) .. ',"Y":' .. encodeJson(value.Y) .. '}'
+    elseif typeName == "Vector2" or typeName == "Vector3" then
+        return '{"__type":' .. jsonString(typeName) .. ',"X":' .. encodeJson(value.X) ..
+            ',"Y":' .. encodeJson(value.Y) .. (typeName == "Vector3" and ',"Z":' .. encodeJson(value.Z) or "") .. '}'
+    elseif typeName == "Color3" then
+        return '{"__type":"Color3","R":' .. encodeJson(value.R) ..
+            ',"G":' .. encodeJson(value.G) .. ',"B":' .. encodeJson(value.B) .. '}'
+    elseif typeName == "EnumItem" then
+        return '{"__type":"EnumItem","Name":' .. jsonString(value.Name) ..
+            ',"Value":' .. encodeJson(value.Value) .. ',"EnumType":' .. jsonString(value.EnumType.Name) .. '}'
+    elseif rawget(value, "ClassName") then
+        return encodeInstance(value)
+    end
+    return "{}"
+end
+
+function __fairwellSnapshot()
+    local roots = {}
+    for _, child in ipairs(players.LocalPlayer.PlayerGui:GetChildren()) do
+        if child:IsA("ScreenGui") then
+            table.insert(roots, encodeInstance(child))
+        end
+    end
+    return '{"roots":[' .. table.concat(roots, ",") .. ']}'
+end
