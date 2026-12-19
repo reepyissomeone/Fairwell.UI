@@ -82,12 +82,13 @@ The Studio dump and Creator Hub reference index have different scopes. Use the c
 ```sh
 node tools/api-compat/query-api.mjs coverage
 node tools/api-compat/query-api.mjs coverage --missing --limit 100
+node tools/api-compat/query-api.mjs coverage --missing-details --limit 100
 node tools/api-compat/query-api.mjs coverage --services --limit 100
 node tools/api-compat/query-api.mjs coverage --missing-enums --limit 100
 node tools/api-compat/query-api.mjs coverage --docs-only-enums --limit 100
 ```
 
-The report separates undocumented classes from undocumented services, counts members attached to undocumented classes, breaks down their `IsPublic`, `IsUserFacing`, `IsScriptCreatable`, `Deprecated`, and `NotCreatable` metadata, and compares the Studio dump's enums with the published enum index. It also identifies documentation-only enums absent from the pinned Studio dump. It also summarizes all member-level scriptability metadata (`scriptable`, `notScriptable`, and unspecified), plus deprecated, hidden, non-replicated, and ephemeral member counts. The same summary reports multi-return method counts and the total preserved API-Dump-2 return-type records. These flags are distinct: a class marked public is not necessarily intended for ordinary experience scripts. Many entries are internal, hidden, plugin-only, deprecated, or otherwise restricted. Treat the report as a documentation-coverage gap list, not an availability allowlist.
+The report separates undocumented classes from undocumented services, counts members attached to undocumented classes, breaks down their `IsPublic`, `IsUserFacing`, `IsScriptCreatable`, `Deprecated`, and `NotCreatable` metadata, and compares the Studio dump's enums with the published enum index. It also identifies documentation-only enums absent from the pinned Studio dump. It also summarizes all member-level scriptability metadata (`scriptable`, `notScriptable`, and unspecified), plus deprecated, hidden, non-replicated, and ephemeral member counts. The same summary reports multi-return method counts and the total preserved API-Dump-2 return-type records. Use `coverage --missing-details` to list each unmatched class with its superclass, tags, public/user-facing/script-creatable flags, service status, and declared member counts by kind. The missing-page comparison uses exact class names against all 26 bundled class-reference shards; it does not infer aliases or treat a similarly named page as a match. These flags are distinct: a class marked public is not necessarily intended for ordinary experience scripts. Many entries are internal, hidden, plugin-only, deprecated, or otherwise restricted. Treat the report as a documentation-coverage gap list, not an availability allowlist.
 
 ### Inheritance
 
