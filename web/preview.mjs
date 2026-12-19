@@ -118,6 +118,15 @@ function renderNode(node, parent, parentRect, positionOverride = null, sizeOverr
     element.textContent = p.Text ?? "";
     element.classList.add("text-node");
     element.style.fontSize = `${p.TextSize ?? 14}px`;
+    element.style.whiteSpace = p.TextWrapped || p.TextScaled ? "pre-wrap" : "pre";
+    element.style.overflowWrap = p.TextWrapped || p.TextScaled ? "anywhere" : "normal";
+    const horizontal = p.TextXAlignment?.Name ?? "Left";
+    const vertical = p.TextYAlignment?.Name ?? "Center";
+    element.style.justifyContent = horizontal === "Center" ? "center" : horizontal === "Right" ? "flex-end" : "flex-start";
+    element.style.alignItems = vertical === "Top" ? "flex-start" : vertical === "Bottom" ? "flex-end" : "center";
+    if ((p.TextStrokeTransparency ?? 1) < 1) {
+      element.style.webkitTextStroke = `1px ${color(p.TextStrokeColor3, p.TextStrokeTransparency)}`;
+    }
     if (node.className === "TextButton") element.classList.add("button-node");
   } else if (node.className === "ImageLabel" || node.className === "ImageButton") {
     element.classList.add("image-node");
