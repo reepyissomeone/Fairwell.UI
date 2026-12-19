@@ -52,6 +52,7 @@ try {
   const worldValues = await worldChunk();
   const worldPayload = JSON.parse(worldValues[0]);
   const world = serializeWorld({ children: worldPayload.roots ?? [] });
+    world.truncated = world.truncated || worldPayload.truncated === true;
   parentPort.postMessage({ ok: true, output, values: Array.isArray(values) ? values : [], preview, world, truncated });
 } catch (error) {
   parentPort.postMessage({
