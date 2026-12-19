@@ -214,3 +214,19 @@ local model = Instance.new("Model")
 Players:GetPlayerFromCharacter(model)
 `);
 assert.equal(correctSubclassArgument.diagnostics.filter(d => d.code === "FWAPI107").length, 0);
+
+const inheritedClassArgument = analyze(`
+local CollectionService = game:GetService("CollectionService")
+local frame = Instance.new("Frame")
+CollectionService:AddTag(frame, "managed")
+`);
+assert.equal(inheritedClassArgument.diagnostics.filter(d => d.code === "FWAPI107").length, 0);
+
+const returnedClassArgument = analyze(`
+local Players = game:GetService("Players")
+local CollectionService = game:GetService("CollectionService")
+local model = Instance.new("Model")
+local player = Players:GetPlayerFromCharacter(model)
+CollectionService:AddTag(player, "managed")
+`);
+assert.equal(returnedClassArgument.diagnostics.filter(d => d.code === "FWAPI107").length, 0);
