@@ -215,7 +215,14 @@ function Instance.new(className, parent)
     if className == "TextLabel" or className == "TextButton" or className == "TextBox" then
         instance._props.Text = ""
     end
-    if className == "UIListLayout" then
+    if className == "UIGridLayout" then
+        instance._props.FillDirection = Enum.FillDirection.Horizontal
+        instance._props.FillDirectionMaxCells = 0
+        instance._props.StartCorner = Enum.StartCorner.TopLeft
+        instance._props.SortOrder = Enum.SortOrder.LayoutOrder
+        instance._props.CellSize = UDim2.new(0, 100, 0, 100)
+        instance._props.CellPadding = UDim2.new(0, 0, 0, 0)
+    elseif className == "UIListLayout" then
         instance._props.FillDirection = Enum.FillDirection.Vertical
         instance._props.HorizontalAlignment = Enum.HorizontalAlignment.Left
         instance._props.VerticalAlignment = Enum.VerticalAlignment.Top
@@ -289,7 +296,8 @@ local enumDefinitions = {
     FillDirection = { "Horizontal", "Vertical" },
     SortOrder = { "Name", "LayoutOrder" },
     HorizontalAlignment = { "Left", "Center", "Right" },
-    VerticalAlignment = { "Top", "Center", "Bottom" }
+    VerticalAlignment = { "Top", "Center", "Bottom" },
+    StartCorner = { "TopLeft", "TopRight", "BottomLeft", "BottomRight" }
 }
 for enumName, itemNames in pairs(enumDefinitions) do
     local enumType = { Name = enumName }
@@ -390,6 +398,7 @@ local function encodeInstance(instance)
         "LayoutOrder", "BorderSizePixel", "TextWrapped", "TextXAlignment",
         "TextYAlignment", "Padding", "PaddingLeft", "PaddingRight", "PaddingTop",
         "PaddingBottom", "FillDirection", "HorizontalAlignment", "VerticalAlignment", "SortOrder",
+        "FillDirectionMaxCells", "StartCorner", "CellSize", "CellPadding",
         "CornerRadius", "Color", "Thickness", "Transparency"
     }
     for _, propertyName in ipairs(propertyNames) do
