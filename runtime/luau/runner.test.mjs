@@ -170,3 +170,18 @@ assert(label.TextYAlignment.Name == "Top")
 `);
 assert.equal(textDefaults.ok, true, textDefaults.error);
 
+
+
+const scrollingDefaults = await runLuau(`
+local scroll = Instance.new("ScrollingFrame")
+assert(scroll.CanvasSize.X.Scale == 0 and scroll.CanvasSize.X.Offset == 0)
+assert(scroll.CanvasSize.Y.Scale == 0 and scroll.CanvasSize.Y.Offset == 0)
+assert(scroll.CanvasPosition.X == 0 and scroll.CanvasPosition.Y == 0)
+assert(scroll.ScrollingEnabled == true)
+assert(scroll.ScrollingDirection == Enum.ScrollingDirection.XY)
+assert(Enum.ScrollingDirection.X.Value == 1)
+assert(Enum.ScrollingDirection.Y.Value == 2)
+assert(Enum.ScrollingDirection.XY.Value == 4)
+`);
+assert.equal(scrollingDefaults.ok, true, scrollingDefaults.error);
+
