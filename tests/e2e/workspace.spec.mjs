@@ -397,7 +397,7 @@ print("Device input", input.TouchEnabled, input.KeyboardEnabled, input.MouseEnab
 `);
   await page.locator("#run-script").click();
   await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
-  await expect(page.locator("#output-log")).toContainText("Device input\\ttrue\\tfalse\\tfalse");
+  await expect(page.locator("#output-log")).toContainText("Device input\ttrue\tfalse\tfalse");
   await context.close();
 });
 
