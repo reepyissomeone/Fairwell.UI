@@ -19,6 +19,7 @@ This file is the source of truth for what the Fairwell preview runtime actually 
 | RunService | Event signal objects exist but do not tick automatically |
 | UserInputService | Browser host estimates TouchEnabled, KeyboardEnabled, and MouseEnabled from touch-point and pointer capabilities; CLI defaults to desktop; input events are not dispatched |
 | TweenService | Create returns a preview tween; Play applies target properties immediately and fires Completed |
+| World preview | Workspace Model, Part, and MeshPart hierarchy snapshots; Part boxes rendered in WebGL with basic position, size, orientation, color, and transparency; mouse/touch orbit and zoom |
 | UI preview | Enabled ScreenGui roots under LocalPlayer.PlayerGui sorted by DisplayOrder; basic Frame, TextLabel, TextButton, TextBox, ImageLabel, ImageButton layout and styling; TextWrapped and TextXAlignment/TextYAlignment; fixed-cell UIGridLayout, non-wrapping UIListLayout with UIPadding; UIAspectRatioConstraint and UISizeConstraint sizing; native browser scrolling for ScrollingFrame with explicit CanvasSize and axis controls; UICorner rounded corners and UIStroke outlines |
 
 ## Instance classes in the preview shim
@@ -30,10 +31,10 @@ Recognized does not mean fully simulated. Some classes exist only for inheritanc
 ## Explicitly not implemented
 
 - Live Roblox client connection, process injection, or game-session script execution.
-- Roblox physics, replication, networking, RemoteEvents, RemoteFunctions, or server authority.
-- Real input events, device sensors, or automatic RunService frame events.
+- Roblox physics, gravity, collision response, replication, networking, RemoteEvents, RemoteFunctions, or server authority.
+- Real Roblox input events, device sensors, or automatic RunService frame events.
 - The task scheduler, yielding, coroutines tied to engine frames, and asynchronous WaitForChild behavior.
-- Full CFrame math, vector arithmetic, full Enum catalogue, or all Roblox datatypes.
+- Full CFrame math, vector arithmetic, full Enum catalogue, or all Roblox datatypes. Part CFrame currently exposes position-only data in the world snapshot.
 - Actual Tween interpolation, easing, repeats, cancellation semantics, or timing.
 - Full GUI layout semantics: UIListLayout is a limited non-wrapping approximation; UIPadding is applied only with that layout. UIGridLayout is a fixed-cell approximation without flexible sizing or automatic content sizing; UIAspectRatioConstraint uses basic proportional fitting; UISizeConstraint clamps pixel dimensions to MinSize/MaxSize; several other UI components are not rendered. UICorner and UIStroke are basic CSS approximations, not pixel-identical Roblox rendering. Text wrapping and alignment map to CSS flex/text layout and do not reproduce Roblox font metrics; TextScaled, rich-text markup, grapheme clipping, and full text measurement remain unsupported.
 - Asset loading, image/audio playback, text measurement, rich text, and full clipping/ZIndex parity. ScrollingFrame supports explicit CanvasSize and native browser scrolling; AutomaticCanvasSize, scroll bar skinning/insets, and engine-specific touch elasticity are not simulated.
