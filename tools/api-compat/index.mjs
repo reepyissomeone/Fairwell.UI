@@ -148,7 +148,8 @@ function inferArgumentType(tokens, start, end, aliases) {
   }
   return null;
 }
-\nfunction matchingParen(tokens, openIndex) {
+
+function matchingParen(tokens, openIndex) {
   let depth = 0;
   for (let i = openIndex; i < tokens.length; i++) {
     if (tokens[i].type === "punctuation" && tokens[i].value === "(") depth++;
