@@ -1,4 +1,4 @@
-const CACHE_NAME = "fairwell-luau-shell-v2";
+const CACHE_NAME = "fairwell-luau-shell-v3";
 const SHELL_ASSETS = ["./", "./manifest.webmanifest", "./fairwell-icon.svg"];
 
 self.addEventListener("install", event => {
