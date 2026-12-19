@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { getMemberAccess } from "./api-database.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const dataDir = path.join(root, "data");
@@ -26,7 +27,7 @@ const usage = () => {
   console.log("  node tools/api-compat/query-api.mjs search <text> [--limit 50]");
   console.log("  node tools/api-compat/query-api.mjs differences [ClassName[.MemberName]] [--limit 50]");
   console.log("  node tools/api-compat/query-api.mjs coverage [--missing|--services] [--limit 50]");
-  console.log("  node tools/api-compat/query-api.mjs members [--class Name] [--class-public true|false|unknown] [--class-user-facing true|false|unknown] [--class-creatable true|false|unknown] [--security Level] [--tag Tag] [--capability Name] [--write-capability Name] [--scriptable true|false|unknown] [--thread-safety Level] [--release-state State] [--not-scriptable] [--multi-return] [--limit 50]");
+  console.log("  node tools/api-compat/query-api.mjs members [--class Name] [--class-public true|false|unknown] [--class-user-facing true|false|unknown] [--class-creatable true|false|unknown] [--security Level] [--tag Tag] [--capability Name] [--write-capability Name] [--scriptable true|false|unknown] [--thread-safety Level] [--release-state State] [--not-scriptable] [--multi-return] [--context client|server|plugin|unknown] [--accessible-only] [--limit 50]");
 };
 if (!command || command === "--help") { usage(); process.exit(0); }
 
@@ -112,7 +113,10 @@ if (command === "class") {
   const scriptabilityFilter = valueAfter("--scriptable")?.toLowerCase();
   const threadFilter = valueAfter("--thread-safety")?.toLowerCase();
   const releaseFilter = valueAfter("--release-state")?.toLowerCase();
+  const contextFilter = valueAfter("--context")?.toLowerCase();
   if (scriptabilityFilter && !["true", "false", "unknown"].includes(scriptabilityFilter)) { usage(); process.exit(2); }
+  if (contextFilter && !["client", "server", "plugin", "unknown"].includes(contextFilter)) { usage(); process.exit(2); }
+  if (args.includes("--accessible-only") && !contextFilter) { usage(); process.exit(2); }
   for (const filter of [classPublicFilter, classUserFacingFilter, classCreatableFilter]) {
     if (filter && !["true", "false", "unknown"].includes(filter)) { usage(); process.exit(2); }
   }
@@ -140,6 +144,8 @@ if (command === "class") {
       if (releaseFilter && String(member.ReleaseState ?? "").toLowerCase() !== releaseFilter) continue;
       if (args.includes("--not-scriptable") && member.IsScriptable !== false && !tags.includes("NotScriptable")) continue;
       if (args.includes("--multi-return") && (member.ApiDump2ReturnTypes?.length ?? 0) < 2) continue;
+      const access = contextFilter ? getMemberAccess(member, contextFilter) : null;
+      if (args.includes("--accessible-only") && !access?.allowed) continue;
       results.push({
         class: cls.Name, classTags: cls.Tags ?? [], classIsPublic: cls.IsPublic ?? null,
         classIsUserFacing: cls.IsUserFacing ?? null, classIsScriptCreatable: cls.IsScriptCreatable ?? null,
@@ -147,7 +153,7 @@ if (command === "class") {
         security, tags, capabilities, writeCapabilities,
         isScriptable: member.IsScriptable ?? null, releaseState: member.ReleaseState ?? null,
         replacedWith: member.ReplacedWith ?? null, threadSafety: member.ThreadSafety ?? null,
-        parameters: member.Parameters ?? [], returnType: member.ReturnType ?? null,
+        access, parameters: member.Parameters ?? [], returnType: member.ReturnType ?? null,
         returnTypes: member.ApiDump2ReturnTypes ?? member.ReturnTypes ?? (member.ReturnType ? [member.ReturnType] : [])
       });
     }
