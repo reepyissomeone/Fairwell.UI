@@ -59,6 +59,10 @@ The manifest contains:
 
 The manifest is a generated index and provenance record. It is not a replacement for member-level data in the Full API Dump or the full text in the official reference bundles.
 
+## Engine signature difference report
+
+`data/roblox-engine-type-differences.json` records type-label differences between the precise Full-API-Dump signature baseline and the current API-Dump-2 metadata. It contains source commit references plus two arrays: `primaryTypeDifferences` for property/return types and `parameterTypeDifferences` for argument types. The manifest's `typeComparison` object records the expected counts. Differences are review items, not automatic type replacements.
+
 ## Official Creator Hub reference bundles
 
 The generated bundle list is stored in `manifest.referenceFiles` in `data/roblox-engine-api-manifest.json`. Current shards use these names:
