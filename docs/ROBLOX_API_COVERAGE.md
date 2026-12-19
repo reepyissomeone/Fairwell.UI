@@ -44,7 +44,7 @@ The Roblox Creator Hub Engine API reference currently lists:
 | Globals | 50 |
 | Libraries | 11 |
 
-The exact names for each category are in the manifest. Full official YAML reference pages for all 649 classes, 49 datatypes, 522 enums, 2 global reference files, and 11 libraries are bundled in 51 generated shards. The bundles preserve original Creator Docs YAML content, including summaries, descriptions, member documentation, code samples, and deprecation notes. The public reference is the documentation baseline. The Studio Full API Dump is broader and includes additional internal, hidden, deprecated, non-scriptable, and otherwise undocumented entries. These two counts are intentionally not treated as contradictory: they describe different scopes.
+The exact names for each category are in the manifest. Full official YAML reference pages for all 649 classes, 49 datatypes, 522 enums, 2 global reference files, and 11 libraries are bundled in 51 generated shards. The bundles preserve original Creator Docs YAML content, including summaries, descriptions, member documentation, code samples, and deprecation notes. The public reference is the documentation baseline. The Studio Full API Dump is broader and includes additional internal, hidden, deprecated, non-scriptable, and otherwise undocumented entries. These two counts are intentionally not treated as contradictory: they describe different scopes. A direct enum-name comparison finds 520 of the 682 dump enums in the published enum index, 162 dump enums without a matching public reference page, and two documentation-only entries (`FileMode` and `FileSystemWalkMode`) absent from the pinned Studio dump.
 
 ## Open Cloud and documented web API reference
 
