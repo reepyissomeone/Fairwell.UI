@@ -178,13 +178,31 @@ instanceMetatable.__index = function(self, key)
     return self._props[key]
 end
 
+local function notifyPropertyChanged(instance, property)
+    instance.Changed:Fire(property)
+    local signal = instance._propertySignals[property]
+    if signal then signal:Fire() end
+end
+
 instanceMetatable.__newindex = function(self, key, value)
     if string.sub(key, 1, 1) == "_" then rawset(self, key, value) return end
     if key == "Parent" then setParent(self, value) return end
+    if self:IsA("BasePart") and key == "CFrame" and type(value) == "table" and rawget(value, "__type") == "CFrame" then
+        self._props.CFrame = value
+        self._props.Position = value.Position
+        notifyPropertyChanged(self, "CFrame")
+        notifyPropertyChanged(self, "Position")
+        return
+    end
+    if self:IsA("BasePart") and key == "Position" and type(value) == "table" and rawget(value, "__type") == "Vector3" then
+        self._props.Position = value
+        self._props.CFrame = CFrame.new(value)
+        notifyPropertyChanged(self, "Position")
+        notifyPropertyChanged(self, "CFrame")
+        return
+    end
     self._props[key] = value
-    self.Changed:Fire(key)
-    local signal = self._propertySignals[key]
-    if signal then signal:Fire() end
+    notifyPropertyChanged(self, key)
 end
 
 Instance = {}
@@ -307,7 +325,10 @@ Color3 = {
     fromRGB = function(r, g, b) return Color3.new((r or 0) / 255, (g or 0) / 255, (b or 0) / 255) end
 }
 CFrame = {
-    new = function(x, y, z) return makeType("CFrame", { Position = Vector3.new(x, y, z) }) end
+    new = function(x, y, z)
+        local position = type(x) == "table" and rawget(x, "__type") == "Vector3" and x or Vector3.new(x, y, z)
+        return makeType("CFrame", { Position = position })
+    end
 }
 TweenInfo = {
     new = function(time, easingStyle, easingDirection, repeatCount, reverses, delayTime)
