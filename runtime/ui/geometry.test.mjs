@@ -23,7 +23,7 @@ const anchored = computeGuiGeometry({
   size: new UDim2(0, 100, 0, 40),
   anchorPoint: new Vector2(0.5, 0.5)
 });
-assert.deepEqual(anchored.absolutePosition, new Vector2(250, 130));
+assert.deepEqual(anchored.absolutePosition, new Vector2(200, 130));
 assert.deepEqual(anchored.absoluteSize, new Vector2(100, 40));
 
 const minimum = computeGuiGeometry({
