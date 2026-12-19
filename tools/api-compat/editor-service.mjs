@@ -374,3 +374,40 @@ export function getSignatureHelp(source, cursorOffset = source.length, options =
     signatures: [signature]
   };
 }
+
+
+export function getHoverInfo(source, cursorOffset = source.length, options = {}) {
+  const offset = Math.max(0, Math.min(source.length, cursorOffset));
+  if (isCommentOrString(source, offset)) return { kind: "none" };
+  const before = maskComments(source.slice(0, offset));
+  const lineBefore = before.slice(before.lastIndexOf("\\n") + 1);
+  const match = lineBefore.match(/\\b([A-Za-z_]\\w*)\\s*([.:])\\s*([A-Za-z_]\\w*)$/);
+  if (!match) return { kind: "none" };
+  const [, receiver, separator, memberName] = match;
+  const bindings = inferVisibleBindings(source, offset);
+  const className = bindings.get(receiver)?.type ?? (receiver === "workspace" ? "Workspace" : null);
+  if (!className) return { kind: "none" };
+  const member = resolveMember(className, memberName);
+  if (!member) return { kind: "none" };
+  const access = getMemberAccess(member, options.context ?? "unknown");
+  const type = member.MemberType === "Property" ? member.ValueType : member.ReturnType;
+  return {
+    kind: "hover",
+    receiver,
+    separator,
+    className,
+    member: memberName,
+    memberType: member.MemberType,
+    definedOn: member.DefinedOn ?? className,
+    valueType: member.MemberType === "Property" ? type ?? null : null,
+    returnType: member.MemberType === "Function" ? type ?? null : null,
+    parameters: (member.Parameters ?? []).map(parameter => ({
+      name: parameter.Name,
+      type: parameter.Type ?? null,
+      optional: Object.prototype.hasOwnProperty.call(parameter, "Default"),
+      defaultValue: parameter.Default ?? null
+    })),
+    tags: Array.isArray(member.Tags) ? member.Tags : [],
+    access: { allowed: access.allowed, reason: access.reason, security: access.security }
+  };
+}
