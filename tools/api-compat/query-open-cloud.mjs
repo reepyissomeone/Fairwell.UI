@@ -5,21 +5,38 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "data/roblox-open-cloud-api-manifest.json"), "utf8"));
 const [command, ...args] = process.argv.slice(2);
-const usage = () => console.log("Usage:\n  node tools/api-compat/query-open-cloud.mjs search <text> [--limit 30]\n  node tools/api-compat/query-open-cloud.mjs tag <tag name> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs path <path fragment> [--limit 100]");
+const usage = () => console.log("Usage:\n  node tools/api-compat/query-open-cloud.mjs search <text> [--limit 30]\n  node tools/api-compat/query-open-cloud.mjs tag <tag name> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs path <path fragment> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs stability <STABLE|BETA|EXPERIMENTAL> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs scope <permission-scope> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs auth <security-scheme> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs engine-usable <true|false> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs feature <primary-feature> [--limit 100]\n  node tools/api-compat/query-open-cloud.mjs deprecated [--limit 100]");
 if (!command || command === "--help") { usage(); process.exit(0); }
 const term = args.find(a => !a.startsWith("--"));
-if (!term) { usage(); process.exit(2); }
+if (!term && command !== "deprecated") { usage(); process.exit(2); }
 const li = args.indexOf("--limit");
 const limit = li >= 0 ? Math.max(1, Number(args[li + 1]) || 30) : 30;
 let matches = manifest.operations;
+const q = (term ?? "").toLowerCase();
 if (command === "search") {
-  const q = term.toLowerCase();
   matches = matches.filter(o => [o.path, o.method, o.operationId, o.summary, ...(o.tags || [])].filter(Boolean).join(" ").toLowerCase().includes(q));
 } else if (command === "tag") {
-  const q = term.toLowerCase();
   matches = matches.filter(o => (o.tags || []).some(t => t.toLowerCase() === q));
 } else if (command === "path") {
-  const q = term.toLowerCase();
   matches = matches.filter(o => o.path.toLowerCase().includes(q));
+} else if (command === "stability") {
+  matches = matches.filter(o => (o.stability ?? "").toLowerCase() === q);
+} else if (command === "scope") {
+  matches = matches.filter(o => (o.scopes ?? []).some(scope =>
+    (typeof scope === "string" ? scope : scope.name ?? "").toLowerCase() === q
+  ) || (o.security ?? []).some(requirement =>
+    Object.values(requirement).some(scopes => Array.isArray(scopes) && scopes.some(scope => String(scope).toLowerCase() === q))
+  ));
+} else if (command === "auth") {
+  matches = matches.filter(o => (o.security ?? []).some(requirement =>
+    Object.keys(requirement).some(scheme => scheme.toLowerCase() === q)
+  ));
+} else if (command === "engine-usable") {
+  if (!["true", "false"].includes(q)) { usage(); process.exit(2); }
+  matches = matches.filter(o => o.engineUsability?.apiKeyWithHttpService === (q === "true"));
+} else if (command === "feature") {
+  matches = matches.filter(o => (o.primaryFeature ?? "").toLowerCase().includes(q));
+} else if (command === "deprecated") {
+  matches = matches.filter(o => o.deprecated);
 } else { usage(); process.exit(2); }
-console.log(JSON.stringify({ query: term, totalMatches: matches.length, results: matches.slice(0, limit) }, null, 2));
+console.log(JSON.stringify({ query: term ?? "deprecated", totalMatches: matches.length, results: matches.slice(0, limit) }, null, 2));
