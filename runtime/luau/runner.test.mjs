@@ -241,6 +241,10 @@ local part = Instance.new("Part")
 part.Name = "Wall"
 part.Size = Vector3.new(8, 5, 1)
 part.Position = Vector3.new(0, 2.5, -4)
+part.CFrame = CFrame.new(12, 3, 4)
+assert(part.Position.X == 12 and part.Position.Y == 3 and part.Position.Z == 4)
+part.Position = Vector3.new(0, 2.5, -4)
+assert(part.CFrame.Position.Z == -4)
 part.Color = Color3.fromRGB(20, 80, 160)
 part.Anchored = true
 part.Parent = model
