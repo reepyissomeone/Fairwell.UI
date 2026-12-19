@@ -489,7 +489,7 @@ test("starter example creates a 3D world snapshot and keeps the GUI preview sepa
   await page.goto("/");
   await page.locator("#run-script").click();
   await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
-  await expect(page.locator("#world-count")).toHaveText("3 world parts");
+  await expect(page.locator("#world-count")).toHaveText("4 world parts");
   await expect(page.locator("#world-stage")).toBeVisible();
   await expect(page.locator("#world-canvas")).toBeVisible();
   await page.locator("#ui-mode-tab").click();
@@ -504,7 +504,7 @@ test("each Play run replaces the prior Workspace snapshot", async ({ page }) => 
   await page.goto("/");
   await page.locator("#run-script").click();
   await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
-  await expect(page.locator("#world-count")).toHaveText("3 world parts");
+  await expect(page.locator("#world-count")).toHaveText("4 world parts");
 
   await page.locator("#source-editor").fill(`
 local folder = Instance.new("Folder")
