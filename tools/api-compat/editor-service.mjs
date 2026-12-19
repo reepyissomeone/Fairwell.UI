@@ -58,7 +58,7 @@ function tokenize(source) {
   while (i < source.length) {
     const ch = source[i];
     if (ch === "\n") { line++; i++; continue; }
-    if (/\\s/.test(ch)) { i++; continue; }
+    if (/\s/.test(ch)) { i++; continue; }
     if (ch === "'" || ch === '"' || ch === "\`") {
       const quote = ch;
       const start = i++;
