@@ -28,6 +28,7 @@ A responsive, installable browser client is available at the repository root. It
 ## Luau execution foundation
 
 - [Client architecture and compatibility boundaries](docs/FAIRWELL_CLIENT_ARCHITECTURE.md)
+- [Exact Roblox preview compatibility status](docs/ROBLOX_COMPATIBILITY_STATUS.md)
 - [Worker-isolated Luau runner](runtime/luau/runner.mjs)
 - [Luau runner tests](runtime/luau/runner.test.mjs)
 - [Roblox compatibility shim](runtime/luau/roblox-shim.luau)
