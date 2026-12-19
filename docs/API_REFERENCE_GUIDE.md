@@ -117,6 +117,8 @@ node tools/api-compat/query-open-cloud.mjs search "data store"
 node tools/api-compat/query-open-cloud.mjs tag Assets
 node tools/api-compat/query-open-cloud.mjs path "/cloud/v2/universes"
 node tools/api-compat/query-open-cloud.mjs stability STABLE
+node tools/api-compat/query-open-cloud.mjs stability missing
+node tools/api-compat/query-open-cloud.mjs operation-id missing
 node tools/api-compat/query-open-cloud.mjs scope ad.campaign:read
 node tools/api-compat/query-open-cloud.mjs auth roblox-api-key
 node tools/api-compat/query-open-cloud.mjs engine-usable true
@@ -127,7 +129,7 @@ The query tool supports:
 - `search`: matches path, HTTP method, operation ID, summary, and tags;
 - `tag`: matches an exact API category/tag;
 - `path`: matches a path fragment;
-- `stability`: filters STABLE, BETA, or EXPERIMENTAL operations;
+- `stability`: filters STABLE, BETA, or EXPERIMENTAL operations, or `missing` to find entries without a declared stability label;\n- `operation-id`: finds entries with or without an OpenAPI `operationId`;
 - `scope`: matches a Roblox permission scope or OAuth scope;
 - `auth`: filters by declared security scheme;
 - `engine-usable`: filters operations by the `HttpService` API-key usability flag;
