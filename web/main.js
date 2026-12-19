@@ -212,8 +212,10 @@ document.querySelector("#save-file").addEventListener("click", () => {
   const link = document.createElement("a");
   link.href = url;
   link.download = currentFilename.endsWith(".luau") || currentFilename.endsWith(".lua") ? currentFilename : `${currentFilename}.luau`;
+  document.body.append(link);
   link.click();
-  URL.revokeObjectURL(url);
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 editor.addEventListener("keydown", event => {
   if (event.key === "Tab" && !event.ctrlKey && !event.metaKey && !event.altKey) {

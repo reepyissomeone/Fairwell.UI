@@ -400,3 +400,24 @@ print("Device input", input.TouchEnabled, input.KeyboardEnabled, input.MouseEnab
   await expect(page.locator("#output-log")).toContainText("Device input\\ttrue\\tfalse\\tfalse");
   await context.close();
 });
+
+
+test("mobile open and save controls preserve Luau filenames", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const chooserPromise = page.waitForEvent("filechooser");
+  await page.locator("#open-file").click();
+  const chooser = await chooserPromise;
+  await chooser.setFiles({
+    name: "phone-test.luau",
+    mimeType: "text/plain",
+    buffer: Buffer.from('print("mobile file")', "utf8")
+  });
+  await expect(page.locator("#script-filename")).toHaveText("phone-test.luau");
+  await expect(page.locator("#source-editor")).toHaveValue('print("mobile file")');
+
+  const downloadPromise = page.waitForEvent("download");
+  await page.locator("#save-file").click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("phone-test.luau");
+});
