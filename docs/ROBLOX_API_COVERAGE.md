@@ -30,7 +30,7 @@ This inventory describes the broadest engine-level API snapshot currently stored
 | Enums | 682 |
 | Enum items | 3,952 |
 
-The merged dump preserves precise parameter and return types from the Full-API-Dump baseline, while overlaying current API-Dump-2 metadata: public/user-facing/scriptable flags, capabilities and write capabilities, replication, serialization, simulation access, deprecation/replacement, and ephemeral release state. It records 79 ephemeral methods, 3,844 scriptable members, and 589 explicitly non-scriptable members. The newer API-Dump-2 source generalizes types for 364 members, so Fairwell deliberately retains the more specific older signatures (for example, `TweenService:Create()` continues to resolve to `Tween`, not generic `Instance`). Validation checks superclass integrity and inheritance cycles.
+The merged dump preserves precise parameter and return types from the Full-API-Dump baseline, while overlaying current API-Dump-2 metadata: public/user-facing/scriptable flags, capabilities and write capabilities, replication, serialization, simulation access, deprecation/replacement, and ephemeral release state. It records 79 ephemeral methods, 3,844 scriptable members, and 589 explicitly non-scriptable members. The API-Dump-2 source uses different primary/return type labels for 364 members, including renamed aliases and broader `Instance`/`Object` types. Fairwell retains the more specific Full-API-Dump signatures pending verification against official reference documentation (for example, `TweenService:Create()` continues to resolve to `Tween`, not generic `Instance`). Validation checks superclass integrity and inheritance cycles.
 
 ## Official public reference index
 
