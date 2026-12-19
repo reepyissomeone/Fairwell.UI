@@ -1,4 +1,4 @@
-import { UDim, Vector2 } from "./geometry.mjs";
+import { UDim, UDim2, Vector2, resolveUDim2 } from "./geometry.mjs";
 
 const directions = new Set(["Vertical", "Horizontal"]);
 const horizontalAlignments = new Set(["Left", "Center", "Right"]);
