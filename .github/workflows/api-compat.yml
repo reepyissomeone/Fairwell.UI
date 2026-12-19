@@ -83,6 +83,7 @@ jobs:
           node tools/api-compat/query-api.mjs members --write-capability InternalTest --limit 2
           node tools/api-compat/query-api.mjs members --scriptable unknown --limit 2
           node tools/api-compat/query-api.mjs members --class-user-facing true --limit 2
+          node tools/api-compat/query-api.mjs members --multi-return --limit 10
       - name: Smoke test autocomplete
         run: |
           node tools/api-compat/autocomplete.mjs members Frame an
