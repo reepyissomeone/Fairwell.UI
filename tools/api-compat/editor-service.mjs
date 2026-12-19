@@ -1,5 +1,5 @@
 import { analyze } from "./index.mjs";
-import { hasClass, getMemberType, suggestMembers, getEnum, suggestEnumItems } from "./api-database.mjs";
+import { hasClass, getMemberType, suggestMembers, getEnum, suggestEnumItems, resolveMember, getMemberAccess } from "./api-database.mjs";
 
 function maskComments(source) {
   const chars = source.split("");
@@ -306,4 +306,78 @@ export function getEditorDiagnostics(source, options = {}) {
     };
   });
   return { ...result, diagnostics };
+}
+
+
+export function getSignatureHelp(source, cursorOffset = source.length, options = {}) {
+  const offset = Math.max(0, Math.min(source.length, cursorOffset));
+  if (isCommentOrString(source, offset)) return { kind: "none", signatures: [] };
+  const tokens = tokenize(maskComments(source.slice(0, offset)));
+  const stack = [];
+  for (let i = 0; i < tokens.length; i++) {
+    if (tokens[i].value === "(") stack.push(i);
+    else if (tokens[i].value === ")") stack.pop();
+  }
+  let openIndex = -1, receiverIndex = -1, separatorIndex = -1, memberIndex = -1;
+  for (let s = stack.length - 1; s >= 0; s--) {
+    const candidate = stack[s];
+    const member = tokens[candidate - 1];
+    const separator = tokens[candidate - 2];
+    const receiver = tokens[candidate - 3];
+    if (member?.kind === "identifier" && (separator?.value === "." || separator?.value === ":") &&
+        receiver?.kind === "identifier") {
+      openIndex = candidate;
+      receiverIndex = candidate - 3;
+      separatorIndex = candidate - 2;
+      memberIndex = candidate - 1;
+      break;
+    }
+  }
+  if (openIndex < 0) return { kind: "none", signatures: [] };
+
+  let activeParameter = 0, depth = 0;
+  for (let i = openIndex + 1; i < tokens.length; i++) {
+    const value = tokens[i].value;
+    if (value === "(" || value === "{" || value === "[") depth++;
+    else if (value === ")" || value === "}" || value === "]") depth--;
+    else if (value === "," && depth === 0) activeParameter++;
+  }
+
+  const receiver = tokens[receiverIndex].value;
+  const bindings = inferVisibleBindings(source, offset);
+  const className = bindings.get(receiver)?.type ?? (receiver === "workspace" ? "Workspace" : null);
+  if (!className) return { kind: "none", signatures: [] };
+  const memberName = tokens[memberIndex].value;
+  const member = resolveMember(className, memberName);
+  if (!member || member.MemberType !== "Function") return { kind: "none", signatures: [] };
+  const access = getMemberAccess(member, options.context ?? "unknown");
+  const parameters = (member.Parameters ?? []).map((parameter, index) => ({
+    index,
+    name: parameter.Name,
+    type: parameter.Type?.Name ?? parameter.Type?.Category ?? "unknown",
+    optional: Object.prototype.hasOwnProperty.call(parameter, "Default"),
+    defaultValue: parameter.Default ?? null,
+    description: parameter.Description ?? null
+  }));
+  return {
+    kind: "signature",
+    className,
+    member: memberName,
+    separator: tokens[separatorIndex].value,
+    activeParameter: Math.min(activeParameter, Math.max(0, parameters.length - 1)),
+    accessible: access.allowed,
+    accessReason: access.reason,
+    signature: {
+      label: `${className}${tokens[separatorIndex].value}${memberName}(${parameters.map(parameter => `${parameter.name}: ${parameter.type}${parameter.optional ? "?" : ""}`).join(", ")})`,
+      parameters,
+      returnType: member.ReturnType?.Name ?? member.ReturnType?.Category ?? "unknown",
+      tags: tagsOf(member)
+    },
+    signatures: [{
+      label: `${className}${tokens[separatorIndex].value}${memberName}(${parameters.map(parameter => `${parameter.name}: ${parameter.type}${parameter.optional ? "?" : ""}`).join(", ")})`,
+      parameters,
+      returnType: member.ReturnType?.Name ?? member.ReturnType?.Category ?? "unknown",
+      tags: tagsOf(member)
+    }]
+  };
 }
