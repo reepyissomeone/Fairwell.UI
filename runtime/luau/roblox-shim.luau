@@ -234,6 +234,10 @@ function Instance.new(className, parent)
         instance._props.Color = Color3.new(1, 1, 1)
         instance._props.Thickness = 1
         instance._props.Transparency = 0
+    elseif className == "UIAspectRatioConstraint" then
+        instance._props.AspectRatio = 1
+        instance._props.AspectType = Enum.AspectType.FitWithinMaxSize
+        instance._props.DominantAxis = Enum.DominantAxis.Width
     elseif className == "UIPadding" then
         instance._props.PaddingLeft = UDim.new(0, 0)
         instance._props.PaddingRight = UDim.new(0, 0)
@@ -297,7 +301,9 @@ local enumDefinitions = {
     SortOrder = { "Name", "LayoutOrder" },
     HorizontalAlignment = { "Left", "Center", "Right" },
     VerticalAlignment = { "Top", "Center", "Bottom" },
-    StartCorner = { "TopLeft", "TopRight", "BottomLeft", "BottomRight" }
+    StartCorner = { "TopLeft", "TopRight", "BottomLeft", "BottomRight" },
+    AspectType = { "FitWithinMaxSize", "ScaleWithParentSize" },
+    DominantAxis = { "Width", "Height" }
 }
 for enumName, itemNames in pairs(enumDefinitions) do
     local enumType = { Name = enumName }
@@ -399,7 +405,8 @@ local function encodeInstance(instance)
         "TextYAlignment", "Padding", "PaddingLeft", "PaddingRight", "PaddingTop",
         "PaddingBottom", "FillDirection", "HorizontalAlignment", "VerticalAlignment", "SortOrder",
         "FillDirectionMaxCells", "StartCorner", "CellSize", "CellPadding",
-        "CornerRadius", "Color", "Thickness", "Transparency"
+        "CornerRadius", "Color", "Thickness", "Transparency",
+        "AspectRatio", "AspectType", "DominantAxis"
     }
     for _, propertyName in ipairs(propertyNames) do
         local value = instance[propertyName]
