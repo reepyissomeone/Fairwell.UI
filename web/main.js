@@ -82,8 +82,8 @@ return player.Name, panel.Name
 editor.value = example;
 function updateCount() {
   sourceCount.textContent = `${editor.value.length.toLocaleString()} chars`;
-  const lineCount = editor.value.split("\\n").length;
-  lineNumbers.textContent = Array.from({ length: lineCount }, (_, index) => index + 1).join("\\n");
+  const lineCount = editor.value.split("\n").length;
+  lineNumbers.textContent = Array.from({ length: lineCount }, (_, index) => index + 1).join("\n");
   lineNumbers.scrollTop = editor.scrollTop;
 }
 updateCount();

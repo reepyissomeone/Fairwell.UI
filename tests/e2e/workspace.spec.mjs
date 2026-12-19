@@ -447,9 +447,9 @@ test("editor line numbers follow edits and keep scroll position aligned", async 
   await page.goto("/");
   const editor = page.locator("#source-editor");
   const gutter = page.locator("#line-numbers");
-  const source = Array.from({ length: 80 }, (_, index) => `print("line ${index + 1}")`).join("\\n");
+  const source = Array.from({ length: 80 }, (_, index) => `print("line ${index + 1}")`).join("\n");
   await editor.fill(source);
-  await expect(gutter).toHaveText(Array.from({ length: 80 }, (_, index) => index + 1).join("\\n"));
+  await expect(gutter).toHaveText(Array.from({ length: 80 }, (_, index) => index + 1).join("\n"));
   await editor.evaluate(element => {
     element.scrollTop = element.scrollHeight;
     element.dispatchEvent(new Event("scroll"));
