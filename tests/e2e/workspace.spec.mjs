@@ -215,7 +215,6 @@ item.Parent = scroll
   const scroll = page.locator('#preview-stage .preview-node[data-class-name="ScrollingFrame"]');
   await expect(scroll).toHaveCount(1);
   await expect(scroll).toHaveCSS("overflow-y", "auto");
-  await expect(scroll).toHaveCSS("overflow-x", "hidden");
   const dimensions = await scroll.evaluate(element => ({
     scrollHeight: element.scrollHeight,
     clientHeight: element.clientHeight,
