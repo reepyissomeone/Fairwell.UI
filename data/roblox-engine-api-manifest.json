@@ -1,15 +1,16 @@
 {
-  "schemaVersion": 1,
-  "generatedAt": "2026-12-18",
-  "description": "Comprehensive Roblox Engine API catalog combining the Full API Dump extracted from Roblox Studio and the official Roblox Creator Documentation reference index.",
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19",
+  "description": "Roblox Engine API catalog using the current Studio API-Dump-2 snapshot plus the separately pinned official Creator Hub reference index.",
   "sources": {
     "fullApiDump": {
-      "url": "https://raw.githubusercontent.com/MaximumADHD/Roblox-Client-Tracker/refs/heads/roblox/Full-API-Dump.json",
+      "url": "https://raw.githubusercontent.com/MaximumADHD/Roblox-Client-Tracker/roblox/API-Dump-2.json",
       "repository": "MaximumADHD/Roblox-Client-Tracker",
-      "commit": "ddcf74d555ced9240abd534f421ea8d9449a86e2",
-      "commitDate": "2026-12-14T22:05:49Z",
-      "build": "0.751.0.7511587",
-      "note": "Third-party automated mirror of the Roblox Studio Full-API-Dump output; not a Roblox-operated repository."
+      "commit": "b044d34a6e6a5e39fc524ae7ced86f0786fc6311",
+      "commitDate": "2026-12-18T18:11:52Z",
+      "build": "0.751.0.7511598",
+      "path": "API-Dump-2.json",
+      "note": "Third-party automated mirror of Roblox Studio's API-Dump-2 output; not a Roblox-operated repository. This source adds explicit public, user-facing, scriptable, replication, serialization, capability, and release-state metadata."
     },
     "officialCreatorDocs": {
       "repository": "Roblox/creator-docs",
@@ -23,8 +24,8 @@
       "classes": 983,
       "enums": 682,
       "members": 9294,
-      "enumItems": 3877,
-      "services": 363,
+      "enumItems": 3952,
+      "services": 0,
       "memberTypes": {
         "Property": 4433,
         "Function": 3674,
@@ -33,52 +34,47 @@
       },
       "threadSafety": {
         "ReadSafe": 4411,
-        "Unsafe": 4686,
+        "Unsafe": 3499,
         "Safe": 197
       },
       "security": {
-        "{\"Read\":\"None\",\"Write\":\"None\"}": 3128,
+        "{\"Read\":\"None\",\"Write\":\"None\"}": 3129,
         "None": 2268,
-        "{\"Read\":\"RobloxScriptSecurity\",\"Write\":\"RobloxScriptSecurity\"}": 693,
-        "{\"Read\":\"RobloxSecurity\",\"Write\":\"RobloxSecurity\"}": 309,
         "RobloxScriptSecurity": 2013,
-        "{\"Read\":\"None\",\"Write\":\"RobloxSecurity\"}": 10,
-        "{\"Read\":\"LocalUserSecurity\",\"Write\":\"LocalUserSecurity\"}": 14,
-        "{\"Read\":\"PluginSecurity\",\"Write\":\"PluginSecurity\"}": 213,
-        "{\"Read\":\"RobloxScriptSecurity\",\"Write\":\"RobloxSecurity\"}": 7,
-        "PluginSecurity": 230,
         "RobloxSecurity": 264,
+        "{\"Read\":\"RobloxScriptSecurity\",\"Write\":\"None\"}": 146,
+        "{\"Read\":\"LocalUserSecurity\",\"Write\":\"LocalUserSecurity\"}": 13,
+        "{\"Read\":\"RobloxScriptSecurity\",\"Write\":\"RobloxScriptSecurity\"}": 547,
+        "PluginSecurity": 230,
+        "{\"Read\":\"RobloxSecurity\",\"Write\":\"RobloxSecurity\"}": 295,
         "{\"Read\":\"None\",\"Write\":\"RobloxScriptSecurity\"}": 13,
+        "{\"Read\":\"None\",\"Write\":\"RobloxSecurity\"}": 9,
+        "{\"Read\":\"RobloxScriptSecurity\",\"Write\":\"RobloxSecurity\"}": 7,
         "{\"Read\":\"RobloxScriptSecurity\",\"Write\":\"NotAccessibleSecurity\"}": 5,
-        "{\"Read\":\"None\",\"Write\":\"PluginSecurity\"}": 14,
         "LocalUserSecurity": 86,
-        "{\"Read\":\"RobloxSecurity\",\"Write\":\"None\"}": 15,
+        "{\"Read\":\"PluginSecurity\",\"Write\":\"None\"}": 19,
+        "{\"Read\":\"PluginSecurity\",\"Write\":\"PluginSecurity\"}": 194,
+        "{\"Read\":\"RobloxSecurity\",\"Write\":\"None\"}": 29,
         "{\"Read\":\"None\",\"Write\":\"LocalUserSecurity\"}": 1,
+        "{\"Read\":\"None\",\"Write\":\"PluginSecurity\"}": 14,
         "{\"Read\":\"None\",\"Write\":\"NotAccessibleSecurity\"}": 10,
+        "{\"Read\":\"LocalUserSecurity\",\"Write\":\"None\"}": 1,
         "{\"Read\":\"NotAccessibleSecurity\",\"Write\":\"NotAccessibleSecurity\"}": 1
       },
       "memberTags": {
-        "ReadOnly": 570,
-        "NotReplicated": 1215,
-        "Deprecated": 586,
-        "CustomLuaState": 126,
-        "Hidden": 1275,
+        "Deprecated": 574,
         "NotScriptable": 589,
-        "NotBrowsable": 27,
-        "CanYield": 1,
-        "Yields": 739,
-        "NoYield": 4,
-        "WriteOnly": 7
+        "Ephemeral": 79
       },
       "classTags": {
-        "NotCreatable": 599,
-        "NotReplicated": 381,
-        "NotBrowsable": 41,
-        "Service": 363,
-        "Deprecated": 48,
-        "PlayerReplicated": 1,
-        "[object Object]": 18
-      }
+        "NotCreatable": 459
+      },
+      "publicClasses": 926,
+      "userFacingClasses": 737,
+      "scriptCreatableClasses": 524,
+      "scriptableMembers": 3844,
+      "nonScriptableMembers": 589,
+      "ephemeralMembers": 79
     },
     "publicDocumentation": {
       "classes": 649,
@@ -3011,11 +3007,12 @@
     "ZIndexBehavior"
   ],
   "interpretation": {
-    "publicDocsVsDump": "The public Creator Hub index lists documented APIs. The Studio Full-API-Dump includes additional internal, hidden, deprecated, non-scriptable, or otherwise undocumented engine entries. Presence in the dump does not imply availability to ordinary experience scripts.",
-    "security": "Preserve each member's Security metadata; RobloxScriptSecurity, RobloxSecurity, PluginSecurity, LocalUserSecurity and NotAccessibleSecurity are not ordinary public script permissions.",
-    "capabilities": "Where present, Capabilities metadata can further restrict sandboxed scripts.",
-    "threadSafety": "ThreadSafety metadata is preserved and must be respected by parallel Luau/Actor execution.",
-    "tags": "Hidden, Deprecated, NotScriptable, NotBrowsable, ReadOnly, NotReplicated and yielding tags are metadata, not implementation guarantees."
+    "publicDocsVsDump": "The public Creator Hub index lists documented APIs. The Studio API-Dump-2 includes additional internal, hidden, deprecated, non-scriptable, or otherwise undocumented engine entries. Presence in the dump does not imply availability to ordinary experience scripts.",
+    "security": "Preserve read/write security and member scriptability. Plugin, RobloxScript, RobloxEngine, LocalUser, and NotAccessible security levels are not ordinary public script permissions.",
+    "capabilities": "Capabilities and writeCapabilities can further restrict sandboxed script operations and must not be discarded.",
+    "threadSafety": "ThreadSafety metadata must be respected by parallel Luau/Actor execution.",
+    "releaseState": "Ephemeral methods can change or be removed without the normal deprecation guarantee; surface ReleaseState and ReplacedWith metadata.",
+    "scriptability": "IsPublic, IsUserFacing, IsScriptable, and IsScriptCreatable are distinct metadata signals and must not be conflated."
   },
   "referenceFiles": [
     "data/roblox-datatypes-reference-01.json",
@@ -3030,6 +3027,7 @@
     "globals": "Both official global reference YAML files are bundled in referenceFiles.",
     "libraries": "All 11 official library reference YAML pages are bundled in referenceFiles.",
     "enums": "Full API dump includes all enum items; Creator Hub index contains 523 publicly documented enum pages.",
-    "openCloud": "Not yet included; cataloged separately from engine APIs."
+    "openCloud": "Not yet included; cataloged separately from engine APIs.",
+    "fullApiDump": "The current API-Dump-2 snapshot includes class/member signatures, enum values, public/user-facing/scriptable flags, read/write security, capabilities, thread safety, replication, serialization, simulation access, deprecation, and ephemeral release state."
   }
 }
