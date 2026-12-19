@@ -41,7 +41,7 @@ Once published, open the experience in the Roblox Android app to test touch beha
 
 ## Updating Fairwell from a phone
 
-After the runtime has been installed once, you can edit scripts in the Fairwell web client on Android and use **Save .luau** or **Copy for Studio** to hand updated source to the experience maintainer. The actual place file still needs to be updated and republished through Studio. A Studio-capable collaborator can do this if you do not have access to a desktop.
+After the runtime has been installed once, you can edit scripts in the Fairwell web client on Android and use **Save .luau** or **Copy for Roblox** to hand updated source to the experience maintainer. The actual place file still needs to be updated and republished through Studio. A Studio-capable collaborator can do this if you do not have access to a desktop.
 
 ## Safety and boundaries
 
