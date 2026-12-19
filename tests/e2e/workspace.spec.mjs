@@ -129,3 +129,40 @@ end
   await expect(items.nth(1)).toHaveCSS("left", "110px");
   await expect(items.nth(2)).toHaveCSS("top", "60px");
 });
+
+test("UIAspectRatioConstraint preserves the requested width-to-height ratio", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#source-editor").fill(`
+local gui = Instance.new("ScreenGui")
+gui.Parent = game:GetService("Players").LocalPlayer.PlayerGui
+
+local fit = Instance.new("Frame")
+fit.Name = "FitWithinMaxSize"
+fit.Size = UDim2.fromOffset(200, 200)
+fit.Parent = gui
+local fitConstraint = Instance.new("UIAspectRatioConstraint")
+fitConstraint.AspectRatio = 2
+fitConstraint.Parent = fit
+
+local container = Instance.new("Frame")
+container.Size = UDim2.fromOffset(300, 200)
+container.Parent = gui
+local scaled = Instance.new("Frame")
+scaled.Name = "ScaleWithParentSize"
+scaled.Size = UDim2.fromOffset(100, 100)
+scaled.Parent = container
+local scaleConstraint = Instance.new("UIAspectRatioConstraint")
+scaleConstraint.AspectRatio = 2
+scaleConstraint.AspectType = Enum.AspectType.ScaleWithParentSize
+scaleConstraint.Parent = scaled
+`);
+  await page.locator("#run-script").click();
+  await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
+  const frames = page.locator('#preview-stage .preview-node[data-class-name="Frame"]');
+  await expect(frames).toHaveCount(3);
+  await expect(frames.nth(0)).toHaveCSS("width", "200px");
+  await expect(frames.nth(0)).toHaveCSS("height", "100px");
+  const scaled = frames.nth(2);
+  await expect(scaled).toHaveCSS("width", "300px");
+  await expect(scaled).toHaveCSS("height", "150px");
+});
