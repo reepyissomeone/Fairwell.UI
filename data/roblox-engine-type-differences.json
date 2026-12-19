@@ -11384,17 +11384,17 @@
         "baseline-matches": 240,
         "not-documented": 123
       },
-      "classPages": 308,
-      "documentedMembers": 240
+      "entriesWithClassDocs": 308,
+      "entriesWithMemberDocs": 240
     },
     "parameters": {
       "statuses": {
         "baseline-matches": 148,
         "not-documented": 419
       },
-      "classPages": 425,
-      "documentedMethods": 148,
-      "documentedParameters": 148
+      "entriesWithClassDocs": 425,
+      "entriesWithMethodDocs": 148,
+      "entriesWithParameterDocs": 148
     }
   }
 }
