@@ -41,6 +41,8 @@ Requires Node.js 18 or newer. Run commands from the repository root.
 # Run analyzer and editor-service regression suites
 node tools/api-compat/test.mjs
 node tools/api-compat/editor-service.test.mjs
+node runtime/ui/geometry.test.mjs
+node runtime/ui/tree.test.mjs
 
 # Validate the pinned Studio API dump and manifest
 node tools/api-compat/validate-api-dump.mjs
