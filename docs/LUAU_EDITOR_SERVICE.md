@@ -1,0 +1,41 @@
+# Fairwell Luau Editor Service
+
+The editor service is a dependency-free Node.js module built on the pinned Roblox API database and compatibility analyzer. It provides editor-facing operations without executing Luau.
+
+## Context-aware completions
+
+```js
+import { getCompletions } from "./tools/api-compat/editor-service.mjs";
+
+const result = getCompletions(source, cursorOffset, { limit: 50 });
+```
+
+Supported completion contexts:
+- Roblox class members after a known receiver, such as `Players.`, `frame.An`, or `player.`.
+- Enum items after `Enum.EnumName.`.
+- Receiver types inferred from `game:GetService()`, `Instance.new()`, explicit class annotations, and short documented property-return chains.
+
+The result includes a `kind`, the receiver or enum name, the inferred class, the current prefix, and API-backed suggestions. Unknown or dynamic receiver types return an empty result rather than guessed members.
+
+## Editor diagnostics
+
+```js
+import { getEditorDiagnostics } from "./tools/api-compat/editor-service.mjs";
+
+const result = getEditorDiagnostics(source, { context: "client" });
+```
+
+This wraps the compatibility analyzer and adds a source range to every diagnostic:
+- 1-based line and column positions;
+- zero-based UTF-16 source offsets;
+- start and end positions suitable for editor underlines and navigation.
+
+## Limitations
+
+This is an editor integration layer, not a full Luau language server. Binding inference is deliberately bounded and does not model lexical scopes, shadowing, control flow, arbitrary expressions, generic types, or complete Luau syntax. It must not be treated as a replacement for the official Luau parser/type checker. The existing analyzer's documented false-positive and coverage limitations still apply.
+
+Run its regression tests with:
+
+```sh
+node tools/api-compat/editor-service.test.mjs
+```
