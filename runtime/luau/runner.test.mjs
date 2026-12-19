@@ -7,7 +7,33 @@ assert.deepEqual(basic.output, ["Fairwell runtime ready"]);
 assert.deepEqual(basic.values, [42]);
 assert.equal(basic.timedOut, false);
 
-const syntax = await runLuau("local =");
+
+const robloxPreview = await runLuau(`
+local root = Instance.new("Folder")
+local gui = Instance.new("ScreenGui", root)
+local label = Instance.new("TextLabel", gui)
+label.Name = "Greeting"
+label.Text = "Hello"
+label.Size = UDim2.new(1, 0, 0, 24)
+assert(label:IsA("GuiObject"))
+assert(gui:FindFirstChild("Greeting", true) == label)
+assert(typeof(label.Size) == "UDim2")
+local changes = 0
+label:GetPropertyChangedSignal("Text"):Connect(function() changes += 1 end)
+label.Text = "Fairwell"
+assert(changes == 1)
+local player = game:GetService("Players").LocalPlayer
+assert(player ~= nil)
+local tween = game:GetService("TweenService"):Create(label, TweenInfo.new(1, Enum.EasingStyle.Quad), { Text = "Tweened" })
+local completed = false
+tween.Completed:Connect(function() completed = true end)
+tween:Play()
+assert(completed and label.Text == "Tweened")
+print("Roblox preview primitives passed")
+`);
+assert.equal(robloxPreview.ok, true, robloxPreview.error);
+assert.deepEqual(robloxPreview.output, ["Roblox preview primitives passed"]);
+\nconst syntax = await runLuau("local =");
 assert.equal(syntax.ok, false);
 assert.match(syntax.error, /syntax|expected|local/i);
 
