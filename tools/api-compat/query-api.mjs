@@ -143,6 +143,16 @@ if (command === "class") {
   const undocumented = dump.Classes.filter(cls => !documented.has(cls.Name));
   const undocumentedEnums = dump.Enums.filter(en => !documentedEnums.has(en.Name));
   const documentationOnlyEnums = [...documentedEnums].filter(name => !dumpEnumNames.has(name)).sort();
+  const allMembers = dump.Classes.flatMap(cls => cls.Members ?? []);
+  const memberMetadata = {
+    scriptable: allMembers.filter(member => member.IsScriptable === true).length,
+    notScriptable: allMembers.filter(member => member.IsScriptable === false || (member.Tags ?? []).includes("NotScriptable")).length,
+    scriptabilityUnspecified: allMembers.filter(member => member.IsScriptable == null && !(member.Tags ?? []).includes("NotScriptable")).length,
+    deprecated: allMembers.filter(member => (member.Tags ?? []).includes("Deprecated")).length,
+    hidden: allMembers.filter(member => (member.Tags ?? []).includes("Hidden")).length,
+    notReplicated: allMembers.filter(member => (member.Tags ?? []).includes("NotReplicated")).length,
+    ephemeral: allMembers.filter(member => member.ReleaseState === "Ephemeral").length
+  };
   const documentedServices = services.filter(cls => documented.has(cls.Name));
   const undocumentedServices = services.filter(cls => !documented.has(cls.Name));
   const limitIndex = args.indexOf("--limit");
@@ -168,6 +178,7 @@ if (command === "class") {
       documentationOnly: documentationOnlyEnums.length
     },
     membersOnUndocumentedClasses: memberCount(undocumented),
+    memberMetadata,
     undocumentedClassMetadata: {
       public: undocumented.filter(cls => cls.IsPublic === true).length,
       userFacing: undocumented.filter(cls => cls.IsUserFacing === true).length,
