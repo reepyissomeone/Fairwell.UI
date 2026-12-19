@@ -34,6 +34,7 @@ const metadataEnums = new Map(metadata.enums.map(en => [en.name, en]));
 const primaryTypeDifferences = [];
 const parameterTypeDifferences = [];
 const returnArityDifferences = [];
+const multiReturnMethods = [];
 const baselineClasses = new Map(dump.Classes.map(cls => [cls.Name, cls]));
 for (const currentClass of metadata.classes) {
   const baselineClass = baselineClasses.get(currentClass.name);
@@ -50,7 +51,7 @@ for (const currentClass of metadata.classes) {
       currentType = currentMember.type?.type ?? null;
       typeKind = "property";
     } else if (currentMember.memberType === "Function") {
-      baselineType = baseline.ReturnType?.Name ?? null;
+      baselineType = (Array.isArray(baseline.ReturnType) ? baseline.ReturnType[0] : baseline.ReturnType)?.Name ?? null;
       currentType = currentMember.type?.results?.[0]?.type ?? null;
       typeKind = "return";
     }
@@ -58,10 +59,14 @@ for (const currentClass of metadata.classes) {
       primaryTypeDifferences.push({ class: currentClass.name, member: currentMember.name, kind: typeKind, baseline: baselineType, current: currentType });
     }
     if (currentMember.memberType === "Function") {
-      const baselineReturnCount = baseline.ReturnTypes?.length ?? (baseline.ReturnType ? 1 : 0);
+      const baselineReturnTypes = Array.isArray(baseline.ReturnType) ? baseline.ReturnType : baseline.ReturnType ? [baseline.ReturnType] : [];
+      const baselineReturnCount = baselineReturnTypes.length;
       const currentReturnTypes = currentMember.type?.results ?? [];
       if (baselineReturnCount !== currentReturnTypes.length) {
-        returnArityDifferences.push({ class: currentClass.name, member: currentMember.name, baselineCount: baselineReturnCount, currentCount: currentReturnTypes.length, currentTypes: currentReturnTypes });
+        returnArityDifferences.push({ class: currentClass.name, member: currentMember.name, baselineCount: baselineReturnCount, currentCount: currentReturnTypes.length, baselineTypes: baselineReturnTypes, currentTypes: currentReturnTypes });
+      }
+      if (baselineReturnCount > 1 || currentReturnTypes.length > 1) {
+        multiReturnMethods.push({ class: currentClass.name, member: currentMember.name, baselineTypes: baselineReturnTypes, currentTypes: currentReturnTypes });
       }
     }
     const oldParameters = baseline.Parameters ?? [];
@@ -207,6 +212,7 @@ manifest.counts.fullDump = {
   primaryTypeDifferences: primaryTypeDifferences.length,
   parameterTypeDifferences: parameterTypeDifferences.length,
   returnArityDifferences: returnArityDifferences.length,
+  multiReturnMethods: multiReturnMethods.length,
   apiDump2ReturnTypeRecords: classes.reduce((sum, cls) => sum + cls.Members.reduce((count, member) => count + (member.ApiDump2ReturnTypes?.length ?? 0), 0), 0)
 };
 manifest.typeComparison = {
@@ -215,7 +221,8 @@ manifest.typeComparison = {
   primaryTypeDifferences: primaryTypeDifferences.length,
   parameterTypeDifferences: parameterTypeDifferences.length,
   returnArityDifferences: returnArityDifferences.length,
-  note: "Primary and parameter names/types are retained from the precise Full-API-Dump because API-Dump-2 argument entries omit names and may generalize types; complete API-Dump-2 return lists are preserved separately so additional tuple return values are not lost."
+  multiReturnMethods: multiReturnMethods.length,
+  note: "Precise named parameter and multi-return signatures are retained from the Full-API-Dump; API-Dump-2 argument entries omit names, and its raw return lists are preserved separately for comparison."
 };
 manifest.interpretation = {
   publicDocsVsDump: "The public Creator Hub index lists documented APIs. The Studio Full-API-Dump includes additional internal, hidden, deprecated, non-scriptable, or otherwise undocumented engine entries. Presence in the dump does not imply availability to ordinary experience scripts.",
@@ -226,8 +233,8 @@ manifest.interpretation = {
   scriptability: "IsPublic, IsUserFacing, IsScriptable, and IsScriptCreatable are distinct metadata signals and must not be conflated.",
   signaturePrecedence: "The current API-Dump-2 snapshot uses different primary/return type labels for 363 members and parameter type labels for 567 arguments, including renamed aliases and broader Instance/Object types. Its argument entries omit parameter names. Retain precise Full-API-Dump primary and parameter signatures while preserving the complete API-Dump-2 return list separately."
 };
-manifest.coverageNotes.fullApiDump = "The Full-API-Dump supplies precise named parameter and primary return signatures; API-Dump-2 supplies current visibility, scriptability, capability, replication, serialization, simulation, deprecation, replacement, and ephemeral metadata. API-Dump-2 argument entries omit parameter names, and its full return-type lists are preserved separately as ApiDump2ReturnTypes.";
+manifest.coverageNotes.fullApiDump = "The Full-API-Dump supplies precise named parameter and multi-return signatures; API-Dump-2 supplies current visibility, scriptability, capability, replication, serialization, simulation, deprecation, replacement, and ephemeral metadata. API-Dump-2 argument entries omit parameter names, and its raw return-type lists are preserved separately as ApiDump2ReturnTypes.";
 fs.writeFileSync(path.join(root, "data/roblox-engine-full-api-dump.json"), JSON.stringify({ Version: 2, Classes: classes, Enums: enums }, null, 2) + "\n");
-fs.writeFileSync(path.join(root, "data/roblox-engine-type-differences.json"), JSON.stringify({ baseline: { repository: sourceRepo, commit: signatureCommit, path: "Full-API-Dump.json" }, currentMetadata: { repository: sourceRepo, commit: commit.sha, path: metadataPath }, primaryTypeDifferences, parameterTypeDifferences, returnArityDifferences }, null, 2) + "\n");
+fs.writeFileSync(path.join(root, "data/roblox-engine-type-differences.json"), JSON.stringify({ baseline: { repository: sourceRepo, commit: signatureCommit, path: "Full-API-Dump.json" }, currentMetadata: { repository: sourceRepo, commit: commit.sha, path: metadataPath }, primaryTypeDifferences, parameterTypeDifferences, returnArityDifferences, multiReturnMethods }, null, 2) + "\n");
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
-console.log(`Merged ${classes.length} classes and ${memberCount} members; refreshed ${enumItemCount} enum items; recorded ${primaryTypeDifferences.length} primary, ${parameterTypeDifferences.length} parameter, and ${returnArityDifferences.length} return-arity differences.`);
+console.log(`Merged ${classes.length} classes and ${memberCount} members; refreshed ${enumItemCount} enum items; recorded ${primaryTypeDifferences.length} primary, ${parameterTypeDifferences.length} parameter, ${returnArityDifferences.length} return-arity differences, and ${multiReturnMethods.length} multi-return methods.`);
