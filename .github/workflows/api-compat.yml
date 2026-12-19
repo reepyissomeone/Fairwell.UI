@@ -68,9 +68,11 @@ jobs:
           node --check runtime/luau/runner.mjs
           node --check runtime/luau/worker.mjs
           node --check runtime/luau/cli.mjs
+          node --check runtime/world/snapshot.mjs
           node --check web/main.js
           node --check web/preview.mjs
           node --check web/luau-worker.mjs
+          node --check web/world-preview.mjs
           node --check public/sw.js
       - name: Run runtime and compatibility regression tests
         run: |
