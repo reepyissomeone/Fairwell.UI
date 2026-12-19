@@ -173,7 +173,10 @@ assert.equal(textDefaults.ok, true, textDefaults.error);
 
 
 const scrollingDefaults = await runLuau(`
+local gui = Instance.new("ScreenGui")
+gui.Parent = game:GetService("Players").LocalPlayer.PlayerGui
 local scroll = Instance.new("ScrollingFrame")
+scroll.Parent = gui
 assert(scroll.CanvasSize.X.Scale == 0 and scroll.CanvasSize.X.Offset == 0)
 assert(scroll.CanvasSize.Y.Scale == 0 and scroll.CanvasSize.Y.Offset == 0)
 assert(scroll.CanvasPosition.X == 0 and scroll.CanvasPosition.Y == 0)
