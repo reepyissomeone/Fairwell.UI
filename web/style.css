@@ -43,3 +43,7 @@
   .editor-mobile-tools button{min-width:44px;min-height:44px;padding:5px 10px;border:1px solid #294268;background:#10213d;color:#c1d9f5;font:600 12px "SFMono-Regular",Consolas,monospace}
   .editor-mobile-tools button:active{background:#17416a}
 }
+
+@media(max-width:360px){
+  .topbar .brand-mark{display:none}
+}

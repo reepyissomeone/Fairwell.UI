@@ -421,3 +421,19 @@ test("mobile open and save controls preserve Luau filenames", async ({ page }) =
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe("phone-test.luau");
 });
+
+
+test("compact 320px phones keep the mobile editor inside the viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("/");
+  await expect(page.locator(".mobile-workspace-tabs")).toBeVisible();
+  await expect(page.locator("#editor-panel")).toBeVisible();
+  const dimensions = await page.evaluate(() => ({
+    pageWidth: document.documentElement.scrollWidth,
+    viewportWidth: window.innerWidth,
+    headerWidth: document.querySelector(".topbar").scrollWidth,
+    headerClientWidth: document.querySelector(".topbar").clientWidth
+  }));
+  expect(dimensions.pageWidth).toBeLessThanOrEqual(320);
+  expect(dimensions.headerWidth).toBeLessThanOrEqual(dimensions.headerClientWidth);
+});
