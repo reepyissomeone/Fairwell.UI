@@ -223,6 +223,12 @@ export function renderWorld(snapshot, canvas, options = {}) {
       render();
       return parts.length;
     },
+    setRenderParts(nextParts) {
+      if (!Array.isArray(nextParts)) throw new TypeError("Renderer parts must be an array.");
+      parts = nextParts;
+      render();
+      return parts.length;
+    },
     dispose() {
       if (disposed) return;
       disposed = true;
