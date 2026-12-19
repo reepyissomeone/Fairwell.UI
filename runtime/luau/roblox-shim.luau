@@ -223,6 +223,13 @@ function Instance.new(className, parent)
         instance._props.TextStrokeTransparency = 1
         instance._props.TextStrokeColor3 = Color3.new(0, 0, 0)
     end
+    if className == "ScrollingFrame" then
+        instance._props.CanvasSize = UDim2.new(0, 0, 0, 0)
+        instance._props.CanvasPosition = Vector2.new(0, 0)
+        instance._props.ScrollingDirection = Enum.ScrollingDirection.XY
+        instance._props.ScrollingEnabled = true
+        instance._props.ScrollBarThickness = 12
+    end
     if className == "UIGridLayout" then
         instance._props.FillDirection = Enum.FillDirection.Horizontal
         instance._props.FillDirectionMaxCells = 0
@@ -313,7 +320,8 @@ local enumDefinitions = {
     AspectType = { "FitWithinMaxSize", "ScaleWithParentSize" },
     DominantAxis = { "Width", "Height" },
     TextXAlignment = { "Left", "Right", "Center" },
-    TextYAlignment = { "Top", "Center", "Bottom" }
+    TextYAlignment = { "Top", "Center", "Bottom" },
+    ScrollingDirection = { "X", "Y", "XY" }
 }
 for enumName, itemNames in pairs(enumDefinitions) do
     local enumType = { Name = enumName }
