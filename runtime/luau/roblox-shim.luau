@@ -501,8 +501,18 @@ function __fairwellSnapshot()
     end
     return '{"roots":[' .. table.concat(roots, ",") .. ']}'
 end
-local function encodeWorldInstance(instance)
+local WORLD_SNAPSHOT_MAX_OBJECTS = 2000
+local WORLD_SNAPSHOT_MAX_DEPTH = 32
+local worldSnapshotCount = 0
+local worldSnapshotTruncated = false
+
+local function encodeWorldInstance(instance, depth)
+    if depth > WORLD_SNAPSHOT_MAX_DEPTH or worldSnapshotCount >= WORLD_SNAPSHOT_MAX_OBJECTS then
+        worldSnapshotTruncated = true
+        return nil
+    end
     if not instance:IsA("Model") and not instance:IsA("BasePart") and not instance:IsA("Folder") then return nil end
+    worldSnapshotCount += 1
     local properties = {}
     local propertyNames = {
         "Name", "Size", "Position", "CFrame", "Color", "Transparency", "Anchored",
@@ -516,7 +526,11 @@ local function encodeWorldInstance(instance)
     end
     local children = {}
     for _, child in ipairs(instance:GetChildren()) do
-        local encoded = encodeWorldInstance(child)
+        if worldSnapshotCount >= WORLD_SNAPSHOT_MAX_OBJECTS then
+            worldSnapshotTruncated = true
+            break
+        end
+        local encoded = encodeWorldInstance(child, depth + 1)
         if encoded then table.insert(children, encoded) end
     end
     return '{"className":' .. jsonString(instance.ClassName) ..
@@ -526,10 +540,17 @@ end
 
 function __fairwellWorldSnapshot()
     local roots = {}
+    worldSnapshotCount = 0
+    worldSnapshotTruncated = false
     for _, child in ipairs(workspace:GetChildren()) do
-        local encoded = encodeWorldInstance(child)
+        if worldSnapshotCount >= WORLD_SNAPSHOT_MAX_OBJECTS then
+            worldSnapshotTruncated = true
+            break
+        end
+        local encoded = encodeWorldInstance(child, 1)
         if encoded then table.insert(roots, encoded) end
     end
-    return '{"roots":[' .. table.concat(roots, ",") .. ']}'
+    return '{"roots":[' .. table.concat(roots, ",") .. '],"truncated":' ..
+        (worldSnapshotTruncated and "true" or "false") .. '}'
 end
 
