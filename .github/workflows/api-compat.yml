@@ -39,7 +39,8 @@ jobs:
           node --check tools/api-compat/autocomplete.mjs
           node --check tools/api-compat/editor-service.mjs
       - name: Run compatibility engine regression tests
-        run: node tools/api-compat/test.mjs
+        run: |
+          node tools/api-compat/test.mjs
           node tools/api-compat/editor-service.test.mjs
       - name: Validate API snapshot
         run: node tools/api-compat/validate-api-dump.mjs
