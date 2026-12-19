@@ -95,7 +95,9 @@
       "scriptCreatableClasses": 524,
       "scriptableMembers": 3844,
       "nonScriptableMembers": 589,
-      "ephemeralMembers": 79
+      "ephemeralMembers": 79,
+      "primaryTypeDifferences": 363,
+      "parameterTypeDifferences": 567
     },
     "publicDocumentation": {
       "classes": 649,
@@ -3097,5 +3099,12 @@
     "openCloud": "Open Cloud is cataloged separately from Engine APIs.",
     "fullApiDump": "The Full-API-Dump supplies typed class/member signatures and enum names; the current API-Dump-2 overlay adds public/user-facing/scriptable flags, capabilities, replication, serialization, simulation access, deprecation, replacement, and ephemeral release state.",
     "classes": "All 649 official public Engine class reference YAML pages are bundled."
+  },
+  "typeComparison": {
+    "baselineCommit": "ddcf74d555ced9240abd534f421ea8d9449a86e2",
+    "currentMetadataCommit": "b044d34a6e6a5e39fc524ae7ced86f0786fc6311",
+    "primaryTypeDifferences": 363,
+    "parameterTypeDifferences": 567,
+    "note": "Differences are preserved as a review queue; do not replace the more specific baseline type unless the official reference confirms the change."
   }
 }
