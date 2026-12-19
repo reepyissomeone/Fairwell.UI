@@ -40,12 +40,14 @@ jobs:
           node --check tools/api-compat/editor-service.mjs
           node --check runtime/ui/geometry.mjs
           node --check runtime/ui/tree.mjs
+          node --check runtime/ui/layout.mjs
       - name: Run compatibility engine regression tests
         run: |
           node tools/api-compat/test.mjs
           node tools/api-compat/editor-service.test.mjs
           node runtime/ui/geometry.test.mjs
           node runtime/ui/tree.test.mjs
+          node runtime/ui/layout.test.mjs
       - name: Validate API snapshot
         run: node tools/api-compat/validate-api-dump.mjs
       - name: Smoke test API query tools
