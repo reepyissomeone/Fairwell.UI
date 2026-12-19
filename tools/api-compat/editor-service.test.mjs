@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { getCompletions, getEditorDiagnostics } from "./editor-service.mjs";
+import { getCompletions, getEditorDiagnostics, getSignatureHelp } from "./editor-service.mjs";
 
 const source = `
 local Players = game:GetService("Players")
@@ -133,3 +133,25 @@ assert.ok(diagnostic.range.end.offset > diagnostic.range.start.offset);
 assert.equal(diagnostic.range.start.line, diagnostic.line);
 
 console.log("Fairwell Luau editor-service tests passed.");
+
+const signatureSource = `
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+player:Kick("testing", 
+`.trimEnd();
+const signature = getSignatureHelp(signatureSource);
+assert.equal(signature.kind, "signature");
+assert.equal(signature.className, "Player");
+assert.equal(signature.member, "Kick");
+assert.equal(signature.activeParameter, 1);
+assert.ok(signature.signature.label.includes("Player:Kick("));
+assert.equal(signature.signature.parameters[0].name, "message");
+
+const nestedSignature = getSignatureHelp(`
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+player:Kick(string.format("%s, %s", "a", "b"), 
+`.trimEnd());
+assert.equal(nestedSignature.activeParameter, 1);
+
+assert.equal(getSignatureHelp("-- player:Kick(\n").kind, "none");
