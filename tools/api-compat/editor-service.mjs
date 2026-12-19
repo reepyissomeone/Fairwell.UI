@@ -1,6 +1,11 @@
 import { analyze } from "./index.mjs";
 import { hasClass, getMemberType, suggestMembers, getEnum, suggestEnumItems } from "./api-database.mjs";
 
+function maskComments(source) {
+  return source.replace(/--\\[(=*)\\[[\\s\\S]*?\\]\\1\\]/g, match => match.replace(/[^\\r\\n]/g, " "))
+    .replace(/--[^\\r\\n]*/g, match => " ".repeat(match.length));
+}
+
 function inferBindings(source) {
   source = maskComments(source);
   const bindings = new Map();
