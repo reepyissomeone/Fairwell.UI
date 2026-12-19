@@ -173,23 +173,23 @@ player.Kick
 assert.equal(methodHover.memberType, "Function");
 assert.equal(methodHover.parameters[0].name, "message");
 const ephemeralCompletion = getCompletions(`
-local function inspect(service: BranchService)
-  service:Archive
+local service: BranchService
+service:Archive
 `);
 const archiveCompletion = ephemeralCompletion.results.find(item => item.name === "ArchiveBranchAsync");
 assert.equal(archiveCompletion?.releaseState, "Ephemeral");
 
 const ephemeralHover = getHoverInfo(`
-local function inspect(service: BranchService)
-  service.ArchiveBranchAsync
+local service: BranchService
+service.ArchiveBranchAsync
 `);
 assert.equal(ephemeralHover.releaseState, "Ephemeral");
 assert.ok(ephemeralHover.capabilities.includes("Assistant"));
 assert.equal(ephemeralHover.isUserFacing, true);
 
 const ephemeralSignature = getSignatureHelp(`
-local function inspect(service: BranchService)
-  service:ArchiveBranchAsync(
+local service: BranchService
+service:ArchiveBranchAsync(
 `);
 assert.equal(ephemeralSignature.signature.releaseState, "Ephemeral");
 
