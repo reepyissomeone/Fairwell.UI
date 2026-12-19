@@ -1,6 +1,6 @@
 # Roblox API — Full Published Inventory
 
-**Snapshot date:** 2026-12-18  
+**Snapshot date:** 2026-12-19  
 **Roblox Studio build represented by the dump:** 0.751.0.7511587  
 **Dump commit date:** 2026-12-14  
 **Official Creator Docs snapshot:** 2026-12-18
@@ -54,7 +54,7 @@ The official Roblox OpenAPI document is also stored separately:
 - [Open Cloud endpoint manifest](../data/roblox-open-cloud-api-manifest.json)
 - [Open Cloud query tool](../tools/api-compat/query-open-cloud.mjs)
 
-This snapshot (official Creator Docs commit dated 2026-12-18) contains **1,010 paths, 1,184 operations, 2,063 schemas, 49 distinct scopes, 40 API categories, and 35 operations marked deprecated**. Its operations reference API-key authentication (676 operation declarations), OAuth 2.0 (281), and legacy cookie authentication (886); these counts overlap because an operation can support more than one scheme. Do not assume all endpoints accept every authentication method; inspect each operation's `security` declaration and required scopes.
+The current snapshot is sourced from official `Roblox/creator-docs` commit `ee698cc691486d4f20a726559c1bcf5b1940e3ef` (2026-12-19). It contains **1,066 paths, 1,251 operations, 2,247 schemas, 41 API categories, and 35 deprecated operations**. The OpenAPI security declarations include API-key authentication (734 operation declarations), OAuth 2.0 (280), and legacy cookie authentication (950); these counts overlap because an operation can declare multiple alternatives. The snapshot records 47 distinct OAuth scopes and 181 distinct names in the `x-roblox-scopes` vendor extension. Do not assume all endpoints accept every authentication method; inspect each operation's `security` declaration and scope metadata. The manifest also preserves per-operation stability (168 BETA, 700 EXPERIMENTAL, 65 STABLE declarations), rate-limit metadata, engine-usability metadata, deprecation details, recommended alternatives, documentation links, and Lua equivalents where published.
 
 Search examples:
 
@@ -100,6 +100,6 @@ Use the [API reference guide](API_REFERENCE_GUIDE.md) to query classes, inherite
 
 ## Provenance and limitations
 
-The dump file is the `Full-API-Dump.json` output mirrored by [MaximumADHD/Roblox-Client-Tracker](https://github.com/MaximumADHD/Roblox-Client-Tracker), pinned to commit `ddcf74d555ced9240abd534f421ea8d9449a86e2`. The tracker is a third-party automated mirror, not a Roblox-operated repository; it describes the Studio API dump output. The official documentation index is from [Roblox/creator-docs](https://github.com/Roblox/creator-docs), pinned to commit `e41b664146e83b096baa73e93625817208c64295`.
+The dump file is the `Full-API-Dump.json` output mirrored by [MaximumADHD/Roblox-Client-Tracker](https://github.com/MaximumADHD/Roblox-Client-Tracker), pinned to commit `ddcf74d555ced9240abd534f421ea8d9449a86e2`. The tracker is a third-party automated mirror, not a Roblox-operated repository; it describes the Studio API dump output. The official documentation index is from [Roblox/creator-docs](https://github.com/Roblox/creator-docs), pinned to commit `ee698cc691486d4f20a726559c1bcf5b1940e3ef` for the Open Cloud snapshot. The current public Engine reference tree at that commit contains 649 class pages, 49 datatype pages, 522 enum pages, 2 global reference files, and 11 library pages. The Engine API overview page reports the same category totals (classes 649, datatypes 49, enums 522, globals 50, libraries 11).
 
 This is an engine API inventory, not proof of runtime implementation. It does not include undocumented private backend endpoints or every platform-internal protocol. The official documented OpenAPI specification is separately included for Roblox's Cloud API, but undocumented legacy web endpoints may exist outside that published contract. The stored snapshot is pinned, not live; update it when Roblox publishes a new Studio API dump and refresh the manifest and validator counts together.
