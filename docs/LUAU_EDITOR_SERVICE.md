@@ -45,7 +45,7 @@ const result = getSignatureHelp(source, cursorOffset, { context: "client" });
 For a statically inferred receiver inside a method call, signature help returns:
 - the documented method signature and parameter names/types;
 - optional/default metadata and parameter descriptions where present;
-- return type and API tags;
+- return type, the complete available return-type list, and API tags; multi-value signatures are preserved from API-Dump-2 where available;
 - the currently active parameter index;
 - whether the member is accessible in the requested context and the access reason.
 
@@ -81,7 +81,7 @@ All cursor offsets are JavaScript string offsets (UTF-16 code units), matching c
 
 ## Limitations
 
-- Binding inference tracks common lexical block scopes and shadowing but does not fully model control-flow narrowing, arbitrary expressions, generic types, multiple-return semantics, or complete Luau syntax.
+- Binding inference tracks common lexical block scopes and shadowing but does not fully model control-flow narrowing, arbitrary expressions, generic types, or complete Luau syntax. Signature help preserves known multi-return lists, but tuple types are not propagated through arbitrary expressions.
 - Completion, hover, and signature help require a receiver that can be inferred from the implemented patterns. Dynamic access and helper-returned values may not resolve.
 - Signature help currently exposes the stored signature rather than selecting among overloads. Active-argument calculation handles nested delimiter groups but is not a full parser.
 - Source ranges are derived from analyzer token locations and the associated member/symbol text. They are practical editor ranges, not a complete syntax tree.
