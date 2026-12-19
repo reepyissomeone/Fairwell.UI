@@ -16,9 +16,11 @@ A reusable UI library and Roblox API tooling foundation for Fairwell projects. T
 
 ## UI runtime foundation
 
-- [UI runtime geometry](docs/UI_RUNTIME_GEOMETRY.md) — executable UDim, UDim2, Vector2, AnchorPoint, rectangle intersection, and hit-test primitives.
-- [Geometry module](runtime/ui/geometry.mjs) — dependency-free implementation.
-- [Geometry regression tests](runtime/ui/geometry.test.mjs) — direct Node.js tests.
+- [UI runtime geometry and layout](docs/UI_RUNTIME_GEOMETRY.md) — UDim/UDim2/Vector2, GUI tree, clipping, UIPadding, and UIListLayout calculations.
+- [Geometry module](runtime/ui/geometry.mjs)
+- [GUI tree module](runtime/ui/tree.mjs)
+- [Layout calculation module](runtime/ui/layout.mjs)
+- [UI runtime regression tests](runtime/ui/)
 
 ## Stored reference data
 
@@ -38,37 +40,15 @@ The Studio dump and official public Creator Hub reference are different scopes. 
 Requires Node.js 18 or newer. Run commands from the repository root.
 
 ```sh
-# Run analyzer and editor-service regression suites
 node tools/api-compat/test.mjs
 node tools/api-compat/editor-service.test.mjs
 node runtime/ui/geometry.test.mjs
 node runtime/ui/tree.test.mjs
-
-# Validate the pinned Studio API dump and manifest
+node runtime/ui/layout.test.mjs
 node tools/api-compat/validate-api-dump.mjs
-
-# Query Engine API data
-node tools/api-compat/query-api.mjs class UserInputService
-node tools/api-compat/query-api.mjs class ScreenGui --inherited
-node tools/api-compat/query-api.mjs enum UserInputType
-node tools/api-compat/query-api.mjs datatype CFrame
-node tools/api-compat/query-api.mjs global LuaGlobals
-node tools/api-compat/query-api.mjs library task
-node tools/api-compat/query-api.mjs search TouchEnabled
-
-# Query Open Cloud operations
-node tools/api-compat/query-open-cloud.mjs search "data store"
-node tools/api-compat/query-open-cloud.mjs tag Assets
-node tools/api-compat/query-open-cloud.mjs path "/cloud/v2/universes"
-
-# API-backed autocomplete
-node tools/api-compat/autocomplete.mjs members Frame an
-node tools/api-compat/autocomplete.mjs enum UserInputType Mouse
-
-# Analyze a Luau file in a declared execution context
-node tools/api-compat/index.mjs path/to/script.lua --context client
-node tools/api-compat/index.mjs path/to/script.lua --context client --json
 ```
+
+Additional API query and autocomplete commands are documented in their respective guides.
 
 ## Current implementation status
 
@@ -78,5 +58,6 @@ The repository currently provides:
 - Prefix autocomplete for inherited class members and enum items.
 - Editor completions, source-ranged diagnostics, signature help, and hover information.
 - A conservative analyzer for selected execution-context mistakes, restricted/deprecated members, unknown members/classes, missing required arguments, primitive argument mismatches, and statically known class argument mismatches.
+- An executable UI geometry foundation, GUI node tree, clipping/hit-test primitives, UIPadding resolution, and non-wrapping UIListLayout calculations.
 
-The analyzer performs bounded static inference; it does not execute scripts and is not a full Luau parser or type checker. The API catalogue is a specification and research baseline, not proof of runtime support. Entries marked planned are not implemented runtime features. Only label an API supported after its behavior is implemented and tested in the relevant Fairwell runtime.
+The analyzer performs bounded static inference; it does not execute scripts and is not a full Luau parser or type checker. The UI runtime is a partial implementation and does not yet draw pixels or implement all Roblox GUI semantics. The API catalogue is a specification and research baseline, not proof of runtime support. Only label an API supported after its behavior is implemented and tested in the relevant Fairwell runtime.
