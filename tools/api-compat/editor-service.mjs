@@ -380,8 +380,8 @@ export function getHoverInfo(source, cursorOffset = source.length, options = {})
   const offset = Math.max(0, Math.min(source.length, cursorOffset));
   if (isCommentOrString(source, offset)) return { kind: "none" };
   const before = maskComments(source.slice(0, offset));
-  const lineBefore = before.slice(before.lastIndexOf("\\n") + 1);
-  const match = lineBefore.match(/\\b([A-Za-z_]\\w*)\\s*([.:])\\s*([A-Za-z_]\\w*)$/);
+  const lineBefore = before.slice(before.lastIndexOf("\n") + 1);
+  const match = lineBefore.match(/\b([A-Za-z_]\w*)\s*([.:])\s*([A-Za-z_]\w*)$/);
   if (!match) return { kind: "none" };
   const [, receiver, separator, memberName] = match;
   const bindings = inferVisibleBindings(source, offset);
