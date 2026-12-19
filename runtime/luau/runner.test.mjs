@@ -33,7 +33,8 @@ print("Roblox preview primitives passed")
 `);
 assert.equal(robloxPreview.ok, true, robloxPreview.error);
 assert.deepEqual(robloxPreview.output, ["Roblox preview primitives passed"]);
-\nconst syntax = await runLuau("local =");
+
+const syntax = await runLuau("local =");
 assert.equal(syntax.ok, false);
 assert.match(syntax.error, /syntax|expected|local/i);
 
