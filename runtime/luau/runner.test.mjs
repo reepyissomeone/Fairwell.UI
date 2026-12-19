@@ -153,3 +153,20 @@ await assert.rejects(runLuau("return 1", { timeoutMs: runtimeLimits.maxTimeoutMs
 await assert.rejects(runLuau("return 1", { maxOutputBytes: 0 }), RangeError);
 
 console.log("Fairwell isolated Luau runtime tests passed.");
+
+
+const textDefaults = await runLuau(`
+local label = Instance.new("TextLabel")
+assert(label.Text == "")
+assert(label.TextSize == 14)
+assert(label.TextWrapped == false and label.TextScaled == false)
+assert(label.TextXAlignment == Enum.TextXAlignment.Left)
+assert(label.TextYAlignment == Enum.TextYAlignment.Center)
+label.TextWrapped = true
+label.TextXAlignment = Enum.TextXAlignment.Center
+label.TextYAlignment = Enum.TextYAlignment.Top
+assert(label.TextWrapped and label.TextXAlignment.Name == "Center")
+assert(label.TextYAlignment.Name == "Top")
+`);
+assert.equal(textDefaults.ok, true, textDefaults.error);
+
