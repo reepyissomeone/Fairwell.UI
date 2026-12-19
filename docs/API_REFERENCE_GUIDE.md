@@ -140,10 +140,11 @@ Open Cloud is an external API family. It requires an authorized external client 
 
 ### Inspect full Open Cloud operations and schemas
 
-Use the operation ID to retrieve the full OpenAPI operation, including query/path parameters, request bodies, responses, schema references, security, and Roblox-specific extensions. Retrieve a component schema by its exact name:
+Use the operation ID to retrieve the full OpenAPI operation, including query/path parameters, request bodies, responses, schema references, security, and Roblox-specific extensions. Some legacy OpenAPI entries have no `operationId`; retrieve those by exact HTTP method and path with `operation-path`. Retrieve a component schema by its exact name:
 
 ```sh
 node tools/api-compat/query-open-cloud.mjs operation ListAdvertisableUniverses
+node tools/api-compat/query-open-cloud.mjs operation-path GET /legacy-followings/v1/users/{userId}/universes
 node tools/api-compat/query-open-cloud.mjs schema AdvertisableUniverse
 ```
 
