@@ -64,13 +64,13 @@ function documentedReturnType(yaml, className, memberName) {
 function documentedParameterType(yaml, className, memberName, parameterName) {
   const item = findItem(yaml, "methods", className + ":" + memberName);
   if (!item) return null;
-  const lines = item.split(/\\r?\\n/);
+  const lines = item.split(/\r?\n/);
   for (let i = 0; i < lines.length; i++) {
     const entry = /^      - name: (.+)$/.exec(lines[i]);
     if (!entry || entry[1].trim().replace(/^["']|["']$/g, "") !== parameterName) continue;
     for (let j = i + 1; j < lines.length; j++) {
       if (/^      - name: /.test(lines[j]) || /^    [a-z_]+:/.test(lines[j])) break;
-      const type = /^        type:\\s*(.+)$/.exec(lines[j]);
+      const type = /^        type:\s*(.+)$/.exec(lines[j]);
       if (type) return type[1].trim().replace(/^["']|["']$/g, "");
     }
   }
