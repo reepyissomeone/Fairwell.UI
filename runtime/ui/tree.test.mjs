@@ -36,8 +36,10 @@ assert.equal(hitTestGuiTree(hiddenLayout, new Vector2(100, 80)), null);
 panel.setProperty("Visible", true);
 panel.setProperty("Size", new UDim2(0, 60, 0, 40));
 const clippedLayout = layoutGuiTree(screen, new Vector2(400, 300));
-assert.equal(clippedLayout[1].clippedOut, true);
-assert.equal(hitTestGuiTree(clippedLayout, new Vector2(100, 80)), null);
+assert.equal(clippedLayout[1].clippedOut, false);
+assert.deepEqual(clippedLayout[1].clipRect.absoluteSize, new Vector2(10, 10));
+assert.equal(hitTestGuiTree(clippedLayout, new Vector2(75, 65)).node, button);
+assert.equal(hitTestGuiTree(clippedLayout, new Vector2(100, 65)), null);
 
 const replacement = new GuiNode("Frame", { Name: "Replacement" });
 screen.addChild(replacement);
