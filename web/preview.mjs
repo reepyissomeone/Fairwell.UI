@@ -110,7 +110,9 @@ export function renderPreview(snapshot, stage) {
   const width = stage.clientWidth;
   const height = stage.clientHeight;
   let count = 0;
-  for (const root of snapshot?.roots ?? []) {
+  const roots = [...(snapshot?.roots ?? [])].map((root, index) => ({ root, index }))
+    .sort((a, b) => (a.root.properties?.DisplayOrder ?? 0) - (b.root.properties?.DisplayOrder ?? 0) || a.index - b.index);
+  for (const { root } of roots) {
     if (root.className !== "ScreenGui" || root.properties?.Enabled === false) continue;
     for (const child of root.children ?? []) {
       renderNode(child, stage, { width, height });
