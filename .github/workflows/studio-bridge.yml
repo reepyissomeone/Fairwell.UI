@@ -1,0 +1,36 @@
+name: Fairwell Studio Bridge Checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studio-plugin/**"
+      - "docs/STUDIO_BRIDGE.md"
+      - "index.html"
+      - "web/main.js"
+      - "package.json"
+      - ".github/workflows/studio-bridge.yml"
+  pull_request:
+    paths:
+      - "studio-plugin/**"
+      - "docs/STUDIO_BRIDGE.md"
+      - "index.html"
+      - "web/main.js"
+      - "package.json"
+      - ".github/workflows/studio-bridge.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Fairwell Studio bridge integration
+        run: npm run test:studio-bridge
