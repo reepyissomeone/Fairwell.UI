@@ -13,6 +13,8 @@ A reusable UI library and Roblox API tooling foundation for Fairwell projects. T
 - [Luau editor service](docs/LUAU_EDITOR_SERVICE.md) — completions, diagnostics, signature help, and hover information.
 - [Declarative compatibility rule metadata](tools/api-compat/rules.json) — context rules, known services, and unsupported executor-global names.
 - [Machine-readable client API index](data/client-api-index.json) — compact structured starter index.
+- [Open Cloud snapshot sync](tools/api-compat/sync-open-cloud.mjs) — refreshes the official OpenAPI document and manifest.
+- [Studio Engine API sync](tools/api-compat/sync-engine-api.mjs) — merges current visibility, scriptability, capability, and release-state metadata without losing precise typed signatures.
 
 ## UI runtime foundation
 
