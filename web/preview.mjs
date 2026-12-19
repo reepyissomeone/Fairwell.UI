@@ -23,7 +23,7 @@ function computeChildPositions(node, parentRect) {
   const padding = paddingNode?.properties ?? {};
   const toUDim = value => new UDim(value?.Scale ?? 0, value?.Offset ?? 0);
   const children = (node.children ?? [])
-    .filter(child => !["UIListLayout", "UIGridLayout", "UIPadding", "UICorner", "UIStroke", "UIAspectRatioConstraint"].includes(child.className))
+    .filter(child => !["UIListLayout", "UIGridLayout", "UIPadding", "UICorner", "UIStroke", "UIAspectRatioConstraint", "UISizeConstraint"].includes(child.className))
     .map(child => {
       const properties = child.properties ?? {};
       const size = properties.Size ?? { X: {}, Y: {} };
@@ -100,6 +100,18 @@ function renderNode(node, parent, parentRect, positionOverride = null, sizeOverr
       }
     }
   }
+  const sizeConstraint = (node.children ?? []).find(child => child.className === "UISizeConstraint");
+  if (sizeConstraint) {
+    const constraint = sizeConstraint.properties ?? {};
+    const min = constraint.MinSize ?? { X: 0, Y: 0 };
+    const max = constraint.MaxSize ?? { X: Number.POSITIVE_INFINITY, Y: Number.POSITIVE_INFINITY };
+    const minX = Math.max(0, min.X ?? 0), minY = Math.max(0, min.Y ?? 0);
+    const maxX = max.X ?? Number.POSITIVE_INFINITY, maxY = max.Y ?? Number.POSITIVE_INFINITY;
+    if (minX <= maxX && minY <= maxY) {
+      width = Math.max(minX, Math.min(maxX, width));
+      height = Math.max(minY, Math.min(maxY, height));
+    }
+  }
   const x = (positionOverride?.x ?? resolveDimension(pos.X, parentRect.width)) - (anchor.X ?? 0) * width;
   const y = (positionOverride?.y ?? resolveDimension(pos.Y, parentRect.height)) - (anchor.Y ?? 0) * height;
   const element = document.createElement("div");
@@ -165,7 +177,7 @@ function renderNode(node, parent, parentRect, positionOverride = null, sizeOverr
     const childRect = { width: canvasWidth, height: canvasHeight };
     const positions = computeChildPositions(node, childRect);
     for (const child of node.children ?? []) {
-      if (["UIListLayout", "UIGridLayout", "UIPadding", "UICorner", "UIStroke", "UIAspectRatioConstraint"].includes(child.className)) continue;
+      if (["UIListLayout", "UIGridLayout", "UIPadding", "UICorner", "UIStroke", "UIAspectRatioConstraint", "UISizeConstraint"].includes(child.className)) continue;
       const placement = positions?.get(child);
       renderNode(child, canvas, childRect, placement?.position ?? null, placement?.size ?? null);
     }
