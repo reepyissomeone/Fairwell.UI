@@ -58,16 +58,18 @@ local function makeLabel(text, height, color, fontSize)
 end
 
 local heading = makeLabel("FAIRWELL  /  STUDIO BRIDGE", 28, Color3.fromRGB(111, 190, 255), 17)
+heading.LayoutOrder = 1
 heading.Font = Enum.Font.GothamBold
 
-makeLabel(
+local intro = makeLabel(
     "Paste Luau copied from Fairwell.UI. Install places it in StarterPlayer > StarterPlayerScripts as a LocalScript. Press Play to test it.",
     48
 )
+intro.LayoutOrder = 2
 
 local sourceBox = Instance.new("TextBox")
 sourceBox.Name = "LuauSource"
-sourceBox.Size = UDim2.new(1, 0, 1, -170)
+sourceBox.Size = UDim2.new(1, 0, 1, -230)
 sourceBox.BackgroundColor3 = Color3.fromRGB(12, 23, 49)
 sourceBox.BorderColor3 = Color3.fromRGB(39, 130, 205)
 sourceBox.ClearTextOnFocus = false
