@@ -97,7 +97,7 @@ export function renderPreview(snapshot, stage) {
   const height = stage.clientHeight;
   let count = 0;
   for (const root of snapshot?.roots ?? []) {
-    if (root.className !== "ScreenGui") continue;
+    if (root.className !== "ScreenGui" || root.properties?.Enabled === false) continue;
     for (const child of root.children ?? []) {
       renderNode(child, stage, { width, height });
       count++;
