@@ -16,6 +16,12 @@ assert.equal(typeDifferences.parameterTypeDifferences.length, manifest.typeCompa
 assert.equal(typeDifferences.returnArityDifferences.length, manifest.typeComparison.returnArityDifferences, "Return arity difference count does not match the manifest.");
 assert.equal(manifest.counts.fullDump.apiDump2ReturnTypeRecords, dump.Classes.reduce((sum, cls) => sum + cls.Members.reduce((count, member) => count + (member.ApiDump2ReturnTypes?.length ?? 0), 0), 0), "API-Dump-2 return type record count does not match the manifest.");
 assert.deepEqual(manifest.typeComparison.referenceAudit, typeDifferences.referenceAudit, "Signature audit summary does not match the manifest.");
+const modelClass = dump.Classes.find(cls => cls.Name === "Model");
+const modelGetBoundingBox = modelClass?.Members.find(member => member.Name === "GetBoundingBox");
+assert.deepEqual(modelGetBoundingBox?.ApiDump2ReturnTypes?.map(item => item.type), ["CoordinateFrame", "Vector3"], "Model:GetBoundingBox multi-return signature missing.");
+const tweenServiceClass = dump.Classes.find(cls => cls.Name === "TweenService");
+const smoothDamp = tweenServiceClass?.Members.find(member => member.Name === "SmoothDamp");
+assert.deepEqual(smoothDamp?.ApiDump2ReturnTypes?.map(item => item.type), ["Variant", "Variant"], "TweenService:SmoothDamp multi-return signature missing.");
 assert.equal(typeDifferences.baseline.commit, manifest.typeComparison.baselineCommit);
 assert.equal(typeDifferences.currentMetadata.commit, manifest.typeComparison.currentMetadataCommit);
 assert.equal(typeDifferences.referenceCommit, manifest.sources.officialCreatorDocs.commit, "Engine signature audit does not match the official reference snapshot.");
