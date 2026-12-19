@@ -41,7 +41,7 @@ Fairwell will not inject into, modify, inspect private memory of, or bypass prot
 2. Add a small, explicitly versioned Roblox compatibility package (Instance tree, signals, datatypes, enums, and selected services) with conformance tests.
 3. Connect editor diagnostics and API metadata to the compatibility package without conflating metadata with runtime support.
 4. Extend the GUI tree into a deterministic renderer and preview surface.
-5. Build the desktop/web client shell: editor, output, diagnostics, API explorer, and preview panes.
+5. Build the responsive web client shell: editor, output, diagnostics, API explorer, and preview panes. **Initial desktop and narrow-screen shell implemented; mobile interaction and device validation remain in progress.**
 6. Add an opt-in Studio plugin bridge using supported plugin APIs and a documented message schema.
 
 ## Running
