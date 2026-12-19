@@ -48,6 +48,7 @@ self.addEventListener("message", async (event) => {
       }
     });
 
+    self.postMessage({ type: "stage", stage: "loading Luau WebAssembly module" });
     let LuauState;
     try {
       globalThis.WebAssembly = asyncifyWebAssembly;
@@ -56,10 +57,12 @@ self.addEventListener("message", async (event) => {
       globalThis.WebAssembly = originalWebAssembly;
     }
 
+    self.postMessage({ type: "stage", stage: "creating Luau state" });
     state = await LuauState.createAsync({
       print: (...values) => writeOutput(values),
       warn: (...values) => writeOutput(["[WARN]", ...values])
     });
+    self.postMessage({ type: "stage", stage: "loading Roblox compatibility shim" });
     const bootstrap = state.loadstring(shimSource, "@FairwellRobloxCompat", true);
     await bootstrap();
 
