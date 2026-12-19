@@ -4,7 +4,10 @@ A standalone Luau development client foundation for Fairwell projects: isolated 
 
 ## Start here
 
+- [Roblox mobile workflow](docs/ROBLOX_MOBILE_WORKFLOW.md) — install the reusable runtime once, publish an experience, then use its Fairwell UI in the Roblox Android app.
 - [Roblox Studio bridge setup](docs/STUDIO_BRIDGE.md) — import a Fairwell Luau script into a Studio LocalScript and test it with Play.
+- [Roblox experience runtime](roblox/FairwellUI.luau) — reusable ModuleScript API for Frames, Text, Buttons, themes, and cleanup.
+- [Mobile demo LocalScript](roblox/examples/BasicMobileDemo.client.luau) — touch-ready example for a Roblox experience.
 - [Studio bridge plugin source](studio-plugin/FairwellStudioPlugin.lua)
 - [Full Roblox API inventory](docs/ROBLOX_API_COVERAGE.md) — dataset scope, source provenance, coverage counts, restrictions, and refresh process.
 - [Engine type-difference report](data/roblox-engine-type-differences.json) — exact signature-label differences between the typed baseline and current Studio metadata.
