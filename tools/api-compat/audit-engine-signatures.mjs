@@ -134,14 +134,14 @@ report.referenceCommit = manifest.sources.officialCreatorDocs.commit;
 report.referenceAudit = {
   primary: {
     statuses: tally(report.primaryTypeDifferences),
-    classPages: report.primaryTypeDifferences.filter(item => item.referenceClassDocumented).length,
-    documentedMembers: report.primaryTypeDifferences.filter(item => item.referenceMemberDocumented).length
+    entriesWithClassDocs: report.primaryTypeDifferences.filter(item => item.referenceClassDocumented).length,
+    entriesWithMemberDocs: report.primaryTypeDifferences.filter(item => item.referenceMemberDocumented).length
   },
   parameters: {
     statuses: tally(report.parameterTypeDifferences),
-    classPages: report.parameterTypeDifferences.filter(item => item.referenceClassDocumented).length,
-    documentedMethods: report.parameterTypeDifferences.filter(item => item.referenceMemberDocumented).length,
-    documentedParameters: report.parameterTypeDifferences.filter(item => item.referenceParameterDocumented).length
+    entriesWithClassDocs: report.parameterTypeDifferences.filter(item => item.referenceClassDocumented).length,
+    entriesWithMethodDocs: report.parameterTypeDifferences.filter(item => item.referenceMemberDocumented).length,
+    entriesWithParameterDocs: report.parameterTypeDifferences.filter(item => item.referenceParameterDocumented).length
   }
 };
 fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + "\n");
