@@ -66,6 +66,7 @@ node tools/api-compat/query-api.mjs members --capability Assistant
 node tools/api-compat/query-api.mjs members --write-capability InternalTest
 node tools/api-compat/query-api.mjs members --scriptable unknown
 node tools/api-compat/query-api.mjs members --thread-safety Unsafe
+node tools/api-compat/query-api.mjs members --multi-return
 node tools/api-compat/query-api.mjs members --release-state Ephemeral
 node tools/api-compat/query-api.mjs members --not-scriptable --limit 100
 ```
