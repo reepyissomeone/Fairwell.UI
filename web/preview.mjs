@@ -124,7 +124,7 @@ function renderNode(node, parent, parentRect, positionOverride = null, sizeOverr
   const childRect = { width, height };
   const positions = computeChildPositions(node, childRect);
   for (const child of node.children ?? []) {
-    if (["UIListLayout", "UIPadding", "UICorner", "UIStroke", "UIAspectRatioConstraint"].includes(child.className)) continue;
+    if (["UIListLayout", "UIGridLayout", "UIPadding", "UICorner", "UIStroke", "UIAspectRatioConstraint"].includes(child.className)) continue;
     const placement = positions?.get(child);
     renderNode(child, element, childRect, placement?.position ?? null, placement?.size ?? null);
   }
