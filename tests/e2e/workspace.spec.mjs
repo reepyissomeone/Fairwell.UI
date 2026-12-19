@@ -277,14 +277,19 @@ test("mobile workspace switches between full-height Code, Preview, and Output pa
   await expect(outputPanel).toBeHidden();
   await expect(codeTab).toHaveCSS("min-height", "44px");
 
+  await page.locator("#run-script").click();
+  await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
   await previewTab.click();
   await expect(previewTab).toHaveAttribute("aria-pressed", "true");
   await expect(previewPanel).toBeVisible();
   await expect(editorPanel).toBeHidden();
+  await expect(page.locator("#preview-stage .preview-node")).toHaveCount(3);
+  await expect(page.locator("#preview-stage")).toContainText("Fairwell Luau is running");
 
   await outputTab.click();
   await expect(outputTab).toHaveAttribute("aria-pressed", "true");
   await expect(outputPanel).toBeVisible();
+  await expect(outputPanel).toContainText("Created");
   await expect(previewPanel).toBeHidden();
 
   const dimensions = await page.evaluate(() => ({
