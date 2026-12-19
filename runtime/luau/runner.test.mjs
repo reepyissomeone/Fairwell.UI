@@ -32,7 +32,7 @@ assert(completed and label.Text == "Tweened")
 print("Roblox preview primitives passed")
 `);
 assert.equal(robloxPreview.ok, true, robloxPreview.error);
-assert.deepEqual(robloxPreview.output, ["Roblox preview primitives passed"]);
+assert.deepEqual(robloxPreview.output, ["Roblox preview primitives passed"]);\nassert.equal(robloxPreview.preview.roots[0].className, "ScreenGui");\nassert.equal(robloxPreview.preview.roots[0].children[0].properties.Name, "Panel");\nassert.equal(robloxPreview.preview.roots[0].children[0].children[0].properties.Text, "Tweened");
 
 const syntax = await runLuau("local =");
 assert.equal(syntax.ok, false);
