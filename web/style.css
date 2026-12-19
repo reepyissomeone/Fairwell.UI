@@ -26,11 +26,11 @@
   .brand-copy strong{font-size:12px}
   .topbar{gap:6px}
   .topbar-spacer{flex:1;min-width:0}
-  .topbar #open-file,.topbar #save-file,.topbar #load-example{width:42px;min-width:42px;height:42px;padding:0;font-size:0;display:grid;place-items:center}
+  .topbar #open-file,.topbar #save-file,.topbar #load-example{width:44px;min-width:44px;height:44px;padding:0;font-size:0;display:grid;place-items:center}
   .topbar #open-file::after{content:"Open";font-size:10px}
   .topbar #save-file::after{content:"Save";font-size:10px}
   .topbar #load-example::after{content:"Demo";font-size:10px}
-  .topbar .run-button{min-width:62px;height:42px;padding:0 9px;font-size:12px}
+  .topbar .run-button{min-width:62px;height:44px;padding:0 9px;font-size:12px}
   .panel-heading h1,.panel-heading h2{font-size:14px}
   .file-label{max-width:48vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .output-actions{gap:5px}
@@ -46,4 +46,8 @@
 
 @media(max-width:360px){
   .topbar .brand-mark{display:none}
+}
+
+@media(max-width:520px){
+  .editor-pane textarea{font-size:16px}
 }

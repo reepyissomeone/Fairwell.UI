@@ -276,6 +276,9 @@ test("mobile workspace switches between full-height Code, Preview, and Output pa
   await expect(previewPanel).toBeHidden();
   await expect(outputPanel).toBeHidden();
   await expect(codeTab).toHaveCSS("min-height", "44px");
+  await expect(page.locator("#source-editor")).toHaveCSS("font-size", "16px");
+  await expect(page.locator("#open-file")).toHaveCSS("height", "44px");
+  await expect(page.locator("#run-script")).toHaveCSS("height", "44px");
 
   await page.locator("#run-script").click();
   await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
