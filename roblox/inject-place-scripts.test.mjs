@@ -37,7 +37,7 @@ assert.ok(!result.includes("old module"));
 assert.ok(!result.includes("old client"));
 assert.ok(result.includes('name="Name">ReplicatedStorage</string>'));
 assert.throws(
-  () => injectFairwellSources(fixture.replace('name="FairwellUI"', 'name="OtherModule"'), runtime, example),
+  () => injectFairwellSources(fixture.replace('<string name="Name">FairwellUI</string>', '<string name="Name">OtherModule</string>'), runtime, example),
   /Expected exactly one ModuleScript/
 );
 assert.match(guide, /inject/i);
