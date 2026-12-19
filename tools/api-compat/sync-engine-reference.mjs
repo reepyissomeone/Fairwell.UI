@@ -55,6 +55,63 @@ const worker = async () => {
 await Promise.all(Array.from({ length: 16 }, worker));
 if (contents.size !== allFiles.length) throw new Error(`Fetched ${contents.size} of ${allFiles.length} reference pages.`);
 
+function normalizeDocType(value) {
+  if (typeof value !== "string") return null;
+  return value.trim().replace(/^(Class|Datatype|Enum|Global|Library)\\./, "");
+}
+function parseClassReference(yaml, className) {
+  const members = new Map();
+  let section = null;
+  let member = null;
+  let list = null;
+  let parameter = null;
+  const save = () => {
+    if (!member?.name) return;
+    members.set(member.name, member);
+  };
+  for (const line of yaml.split(/\\r?\\n/)) {
+    const sectionMatch = line.match(/^(properties|methods|events|callbacks):\\s*$/);
+    if (sectionMatch) { save(); member = null; section = sectionMatch[1]; list = null; parameter = null; continue; }
+    const memberMatch = line.match(/^  - name: (.+)$/);
+    if (memberMatch && section) {
+      save();
+      let name = memberMatch[1].trim().replace(/^['"]|['"]$/g, "");
+      name = name.replace(new RegExp("^" + className.replace(/[.*+?^$()|[\\]\\\\]/g, "\\\\if (contents.size !== allFiles.length) throw new Error(`Fetched ${contents.size} of ${allFiles.length} reference pages.`);") + "[:.]"), "");
+      member = { name, parameters: [], returns: [] };
+      list = null; parameter = null;
+      continue;
+    }
+    if (!member) continue;
+    if (section === "properties") {
+      const propertyType = line.match(/^    type: (.+)$/);
+      if (propertyType) member.type = propertyType[1].trim();
+    }
+    if (/^    parameters:\\s*$/.test(line)) { list = "parameters"; parameter = null; continue; }
+    if (/^    returns:\\s*$/.test(line)) { list = "returns"; parameter = null; continue; }
+    if (list === "parameters") {
+      const parameterName = line.match(/^      - name: (.+)$/);
+      if (parameterName) {
+        parameter = { name: parameterName[1].trim().replace(/^['"]|['"]$/g, "") };
+        member.parameters.push(parameter);
+        continue;
+      }
+      const parameterType = line.match(/^        type: (.+)$/);
+      if (parameterType && parameter) parameter.type = parameterType[1].trim();
+    } else if (list === "returns") {
+      const returnType = line.match(/^      - type: (.+)$/);
+      if (returnType) member.returns.push({ type: returnType[1].trim() });
+    }
+  }
+  save();
+  return members;
+}
+const classReferenceIndex = new Map();
+for (const item of grouped.classes) {
+  const className = path.basename(item.path, ".yaml");
+  classReferenceIndex.set(className, parseClassReference(contents.get(item.path), className));
+}
+
+
 const dataDir = path.join(root, "data");
 const referenceFiles = [];
 const publicNames = {};
@@ -78,6 +135,41 @@ for (const category of categories) {
 
 const manifestPath = path.join(dataDir, "roblox-engine-api-manifest.json");
 const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+const typeReportPath = path.join(dataDir, "roblox-engine-type-differences.json");
+if (fs.existsSync(typeReportPath)) {
+  const typeReport = JSON.parse(fs.readFileSync(typeReportPath, "utf8"));
+  const classify = (referenceType, baseline, current) => {
+    if (!referenceType) return "not-documented";
+    const doc = normalizeDocType(referenceType);
+    if (doc === normalizeDocType(baseline)) return "docs-confirm-baseline";
+    if (doc === normalizeDocType(current)) return "docs-confirm-current";
+    return "docs-other";
+  };
+  for (const difference of typeReport.primaryTypeDifferences) {
+    const member = classReferenceIndex.get(difference.class)?.get(difference.member);
+    const referenceType = difference.kind === "property" ? member?.type : member?.returns?.[0]?.type;
+    difference.referenceType = referenceType ?? null;
+    difference.referenceStatus = classify(referenceType, difference.baseline, difference.current);
+  }
+  for (const difference of typeReport.parameterTypeDifferences) {
+    const member = classReferenceIndex.get(difference.class)?.get(difference.member);
+    const parameter = member?.parameters?.find(item => item.name === difference.name);
+    const referenceType = parameter?.type;
+    difference.referenceType = referenceType ?? null;
+    difference.referenceStatus = classify(referenceType, difference.baseline, difference.current);
+  }
+  const countStatuses = list => list.reduce((counts, item) => {
+    counts[item.referenceStatus] = (counts[item.referenceStatus] ?? 0) + 1;
+    return counts;
+  }, {});
+  typeReport.referenceCommit = commit.sha;
+  typeReport.referenceAudit = {
+    primary: countStatuses(typeReport.primaryTypeDifferences),
+    parameters: countStatuses(typeReport.parameterTypeDifferences)
+  };
+  manifest.typeComparison.referenceAudit = typeReport.referenceAudit;
+  fs.writeFileSync(typeReportPath, JSON.stringify(typeReport, null, 2) + "\\n");
+}
 manifest.schemaVersion = 2;
 manifest.generatedAt = new Date().toISOString().slice(0, 10);
 manifest.sources.officialCreatorDocs = {
