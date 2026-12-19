@@ -1,4 +1,4 @@
-import { parentPort, workerData } from "node:worker_threads";
+import { parentPort, workerData } from "node:worker_threads";\nimport { readFile } from "node:fs/promises";
 import { LuauState } from "luau-web";
 
 const output = [];
@@ -33,7 +33,7 @@ try {
     print: (...values) => writeOutput(values),
     warn: (...values) => writeOutput(["[WARN]", ...values])
   });
-  const chunk = state.loadstring(workerData.source, workerData.chunkName, true);
+  const shimSource = await readFile(new URL("./roblox-shim.luau", import.meta.url), "utf8");\n  const bootstrap = state.loadstring(shimSource, "@FairwellRobloxCompat", true);\n  await bootstrap();\n  const chunk = state.loadstring(workerData.source, workerData.chunkName, true);
   if (typeof chunk !== "function") throw new Error(String(chunk));
   const values = await chunk();
   parentPort.postMessage({ ok: true, output, values: Array.isArray(values) ? values : [], truncated });
