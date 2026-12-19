@@ -8,7 +8,8 @@
     "test:luau": "node runtime/luau/runner.test.mjs && node runtime/luau/cli.test.mjs",
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "luau-web": "1.5.1"
@@ -17,6 +18,7 @@
     "fairwell-luau": "runtime/luau/cli.mjs"
   },
   "devDependencies": {
-    "vite": "8.4.4"
+    "vite": "8.4.4",
+    "@playwright/test": "1.58.2"
   }
 }
