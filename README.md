@@ -11,6 +11,7 @@ A reusable UI library and Roblox API tooling foundation for Fairwell projects. T
 - [Client API research notes](docs/CLIENT_API_RESEARCH.md) — behavior findings and implementation implications.
 - [API compatibility engine](docs/API_COMPATIBILITY_ENGINE.md) — diagnostic rules, inference behavior, CLI, output contract, and limitations.
 - [Luau editor service](docs/LUAU_EDITOR_SERVICE.md) — completions, diagnostics, signature help, and hover information.
+- [Declarative compatibility rule metadata](tools/api-compat/rules.json) — context rules, known services, and unsupported executor-global names.
 - [Machine-readable client API index](data/client-api-index.json) — compact structured starter index.
 
 ## Stored reference data
