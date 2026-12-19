@@ -74,12 +74,23 @@ The official OpenAPI document is stored at `data/roblox-open-cloud-openapi.json`
 node tools/api-compat/query-open-cloud.mjs search "data store"
 node tools/api-compat/query-open-cloud.mjs tag Assets
 node tools/api-compat/query-open-cloud.mjs path "/cloud/v2/universes"
+node tools/api-compat/query-open-cloud.mjs stability STABLE
+node tools/api-compat/query-open-cloud.mjs scope ad.campaign:read
+node tools/api-compat/query-open-cloud.mjs auth roblox-api-key
+node tools/api-compat/query-open-cloud.mjs engine-usable true
+node tools/api-compat/query-open-cloud.mjs deprecated
 ```
 
 The query tool supports:
 - `search`: matches path, HTTP method, operation ID, summary, and tags;
 - `tag`: matches an exact API category/tag;
-- `path`: matches a path fragment.
+- `path`: matches a path fragment;
+- `stability`: filters STABLE, BETA, or EXPERIMENTAL operations;
+- `scope`: matches a Roblox permission scope or OAuth scope;
+- `auth`: filters by declared security scheme;
+- `engine-usable`: filters operations by the `HttpService` API-key usability flag;
+- `feature`: matches the primary feature label;
+- `deprecated`: lists operations marked deprecated.
 
 Results are limited for display; use `--limit` to change the number returned. The OpenAPI source contains each operation's security declaration and scope requirements. Authentication counts in the inventory overlap because one operation can declare multiple security schemes. Roblox also publishes vendor extensions for endpoint stability, rate limits, required permissions, and whether an operation is usable from the Engine. Always inspect the individual operation rather than assuming a single authentication method or stability level applies to every endpoint.
 
