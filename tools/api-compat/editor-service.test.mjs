@@ -135,22 +135,20 @@ assert.equal(diagnostic.range.start.line, diagnostic.line);
 console.log("Fairwell Luau editor-service tests passed.");
 
 const signatureSource = `
-local Players = game:GetService("Players")
-local player = Players.LocalPlayer
-player:Kick("testing", 
+local TweenService = game:GetService("TweenService")
+TweenService:Create(Instance.new("Frame"), 
 `.trimEnd();
 const signature = getSignatureHelp(signatureSource);
 assert.equal(signature.kind, "signature");
-assert.equal(signature.className, "Player");
-assert.equal(signature.member, "Kick");
+assert.equal(signature.className, "TweenService");
+assert.equal(signature.member, "Create");
 assert.equal(signature.activeParameter, 1);
-assert.ok(signature.signature.label.includes("Player:Kick("));
-assert.equal(signature.signature.parameters[0].name, "message");
+assert.ok(signature.signature.label.includes("TweenService:Create("));
+assert.equal(signature.signature.parameters[0].name, "instance");
 
 const nestedSignature = getSignatureHelp(`
-local Players = game:GetService("Players")
-local player = Players.LocalPlayer
-player:Kick(string.format("%s, %s", "a", "b"), 
+local TweenService = game:GetService("TweenService")
+TweenService:Create(string.format("%s, %s", "a", "b"), 
 `.trimEnd());
 assert.equal(nestedSignature.activeParameter, 1);
 
