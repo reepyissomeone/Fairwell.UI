@@ -1,5 +1,6 @@
 import { renderPreview } from "./preview.mjs";
 import { collectWorldParts, renderWorld } from "./world-preview.mjs";
+import { createWorldPhysics } from "../runtime/world/physics.mjs";
 
 const editor = document.querySelector("#source-editor");
 const lineNumbers = document.querySelector("#line-numbers");
@@ -13,6 +14,8 @@ const worldCount = document.querySelector("#world-count");
 const worldModeTab = document.querySelector("#world-mode-tab");
 const uiModeTab = document.querySelector("#ui-mode-tab");
 let worldRenderer = null;
+let physicsFrame = 0;
+let worldPhysics = null;
 let latestPreview = { roots: [] };
 const previewCount = document.querySelector("#preview-count");
 const sourceCount = document.querySelector("#source-count");
@@ -198,6 +201,9 @@ runButton.addEventListener("click", () => {
     const count = renderPreview(latestPreview, stage);
     previewCount.textContent = count ? `${count} UI roots` : "No UI yet";
     const worldSnapshot = result.world ?? { roots: [] };
+    if (physicsFrame) cancelAnimationFrame(physicsFrame);
+    physicsFrame = 0;
+    worldPhysics = null;
     worldRenderer?.dispose();
     worldRenderer = null;
     let partCount = 0;
@@ -213,6 +219,20 @@ runButton.addEventListener("click", () => {
     }
     try {
       worldRenderer = renderWorld(worldSnapshot, worldCanvas);
+      const initialParts = collectWorldParts(worldSnapshot);
+      if (initialParts.some(part => !part.anchored)) {
+        worldPhysics = createWorldPhysics(initialParts);
+        let previousFrame = 0;
+        const animate = timestamp => {
+          if (!worldPhysics || !worldRenderer) return;
+          const delta = previousFrame ? Math.min((timestamp - previousFrame) / 1000, 0.1) : 0;
+          previousFrame = timestamp;
+          worldPhysics.step(delta);
+          worldRenderer.setRenderParts(worldPhysics.getParts());
+          physicsFrame = requestAnimationFrame(animate);
+        };
+        physicsFrame = requestAnimationFrame(animate);
+      }
     } catch (error) {
       worldEmpty.hidden = false;
       worldEmpty.querySelector("strong").textContent = "3D preview unavailable";
