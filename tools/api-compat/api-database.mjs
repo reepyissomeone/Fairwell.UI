@@ -65,6 +65,8 @@ export function getMemberAccess(member, context = "unknown") {
     isScriptable: member?.IsScriptable ?? null,
     capabilities: member?.Capabilities ?? [],
     writeCapabilities: member?.WriteCapabilities ?? [],
+    threadSafety: member?.ThreadSafety ?? null,
+    currentThreadSafety: member?.CurrentThreadSafety ?? null,
     releaseState: member?.ReleaseState ?? null,
     replacedWith: member?.ReplacedWith ?? null,
     deprecated: member?.Deprecated === true || tags.includes("Deprecated")
@@ -133,6 +135,8 @@ export function suggestMembers(className, prefix = "", options = {}) {
       isScriptable: member.IsScriptable ?? null,
       capabilities: member.Capabilities ?? [],
       writeCapabilities: member.WriteCapabilities ?? [],
+      threadSafety: member.ThreadSafety ?? null,
+      currentThreadSafety: member.CurrentThreadSafety ?? null,
       releaseState: member.ReleaseState ?? null,
       replacedWith: member.ReplacedWith ?? null,
       deprecated: member.Deprecated === true
