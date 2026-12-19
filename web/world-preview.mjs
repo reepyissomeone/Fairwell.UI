@@ -135,6 +135,17 @@ export function renderWorld(snapshot, canvas, options = {}) {
   const matrixLocation = gl.getUniformLocation(program, "uMvp");
   const colorLocation = gl.getUniformLocation(program, "uColor");
   const camera = { yaw: 0.75, pitch: 0.55, distance: 24, target: [0, 0, 0] };
+  if (parts.length) {
+    const minimum = [Infinity, Infinity, Infinity], maximum = [-Infinity, -Infinity, -Infinity];
+    for (const part of parts) {
+      for (let axis = 0; axis < 3; axis++) {
+        minimum[axis] = Math.min(minimum[axis], part.position[axis] - part.size[axis] / 2);
+        maximum[axis] = Math.max(maximum[axis], part.position[axis] + part.size[axis] / 2);
+      }
+    }
+    camera.target = minimum.map((value, axis) => (value + maximum[axis]) / 2);
+    camera.distance = Math.max(8, Math.hypot(...maximum.map((value, axis) => value - minimum[axis])) * 1.8);
+  }
   let dragging = false, previousX = 0, previousY = 0, disposed = false;
   const activePointers = new Map();
   let pinchStartDistance = 0, pinchStartZoom = camera.distance;
