@@ -46,3 +46,33 @@ After the runtime has been installed once, you can edit scripts in the Fairwell 
 ## Safety and boundaries
 
 Fairwell uses standard Roblox Luau and supported experience APIs. It does not execute code inside unrelated games, inject into the Roblox player, bypass Roblox permissions, or publish on your behalf.
+
+## Publish from GitHub after the initial Studio setup
+
+Roblox's Open Cloud Assets API can publish an existing XML place file. Fairwell includes a manual GitHub Actions workflow at **Actions > Publish Fairwell place to Roblox > Run workflow**. This is useful from the GitHub mobile app or a phone browser.
+
+### One-time setup
+
+1. In Roblox Studio, open the experience you intend to update.
+2. Install the Fairwell ModuleScript and demo LocalScript using the Studio setup above.
+3. Test the place, then use **File > Save to File** and choose the XML `.rbxlx` format. Do not use a blank template; this file is the complete place that will be published.
+4. Add that file to this repository at exactly `roblox/place.rbxlx`.
+5. In Creator Dashboard, create a user-owned Open Cloud API key scoped to the target experience with the **universe:publish** permission. Keep the key private. Roblox's current guide says group-owned keys cannot be granted this publish permission.
+6. In GitHub repository Settings > Secrets and variables > Actions:
+   - Add repository secret `ROBLOX_API_KEY` containing the key.
+   - Add repository variable `ROBLOX_PLACE_ID` containing the numeric Place ID for the place you intend to update.
+
+### Publish from your phone
+
+1. Open the repository's **Actions** tab.
+2. Select **Publish Fairwell place to Roblox**.
+3. Tap **Run workflow** on the `main` branch.
+4. Wait for the workflow to report a confirmed published version.
+
+The workflow is manual-only. It checks for the secret, place ID, and `roblox/place.rbxlx`; uploads the XML place file to Roblox; polls the asynchronous operation; and reports success only when Roblox confirms `isPublished: true`. It does not print or store the API key in the repository.
+
+**Important:** publishing replaces the target place with the contents of `roblox/place.rbxlx`. Keep the file current and review the commit before running the workflow. The workflow does not merge your current live place with later changes automatically. If you cannot use Studio for the initial export/import, a trusted collaborator with edit/publish access must perform that one-time setup and provide the exported place file. Afterward, you can edit the repository and trigger publishing from Android.
+
+Roblox references:
+- [Place publishing guide](https://create.roblox.com/docs/cloud/guides/usage-place-publishing)
+- [Manage Open Cloud API keys](https://create.roblox.com/docs/cloud/auth/api-keys)
