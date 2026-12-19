@@ -15,7 +15,7 @@ An API name appearing in one family does not imply it is available in another. I
 
 ## 2. Engine API data
 
-The merged Full API Dump is stored at `data/roblox-engine-full-api-dump.json`. It combines precise parameter/return types from the pinned Full-API-Dump with current API-Dump-2 visibility, scriptability, capability, replication, serialization, deprecation, replacement, and release-state metadata. The current API-Dump-2 uses different primary/return type labels for 364 members, including renamed aliases and broader `Instance`/`Object` types; Fairwell retains the more specific typed signatures pending verification against official reference documentation. Use it to inspect exact members and their metadata, not as a blanket allow-list.
+The merged Full API Dump is stored at `data/roblox-engine-full-api-dump.json`. It combines precise parameter/return types from the pinned Full-API-Dump with current API-Dump-2 visibility, scriptability, capability, replication, serialization, deprecation, replacement, and release-state metadata. The current API-Dump-2 uses different primary/return type labels for 363 members and parameter type labels for 567 arguments, including renamed aliases and broader `Instance`/`Object` types. Fairwell retains the more specific typed signatures pending verification against official reference documentation. The complete difference list is stored in `data/roblox-engine-type-differences.json` and can be filtered with the `differences` query. Use it to inspect exact members and their metadata, not as a blanket allow-list.
 
 The public Creator Hub reference index is stored in `data/roblox-engine-api-manifest.json`. It indexes the published reference categories and records provenance. All official class, datatype, enum, global, and library YAML pages are preserved in the 51 generated reference shards listed by the manifest and linked from [the coverage inventory](ROBLOX_API_COVERAGE.md).
 
@@ -39,6 +39,9 @@ node tools/api-compat/query-api.mjs reference library task
 
 # Search class/member/enum/reference names
 node tools/api-compat/query-api.mjs search RenderStepped --limit 30
+
+# Inspect signature labels that differ between the pinned dump and current metadata
+node tools/api-compat/query-api.mjs differences TweenService
 ```
 
 Class output includes the superclass, class tags, current visibility/scriptability metadata, and declared members. Add `--docs` to attach the full official YAML reference page. The scheduled API refresh workflow updates the Open Cloud specification, Engine metadata, and all public Creator Docs reference pages. Add `--inherited` to include members declared on ancestor classes. Member records may include:
