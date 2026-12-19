@@ -158,6 +158,13 @@ if (command === "class") {
       undocumented: undocumentedServices.length
     },
     membersOnUndocumentedClasses: memberCount(undocumented),
+    undocumentedClassMetadata: {
+      public: undocumented.filter(cls => cls.IsPublic === true).length,
+      userFacing: undocumented.filter(cls => cls.IsUserFacing === true).length,
+      scriptCreatable: undocumented.filter(cls => cls.IsScriptCreatable === true).length,
+      deprecated: undocumented.filter(cls => (cls.Tags ?? []).includes("Deprecated")).length,
+      notCreatable: undocumented.filter(cls => (cls.Tags ?? []).includes("NotCreatable")).length
+    },
     undocumentedClassNames: args.includes("--missing") ? undocumented.map(cls => cls.Name).slice(0, limit) : undefined,
     undocumentedServiceNames: args.includes("--services") ? undocumentedServices.map(cls => cls.Name).slice(0, limit) : undefined,
     returnedLimit: limit
