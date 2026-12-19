@@ -3105,6 +3105,14 @@
     "currentMetadataCommit": "b044d34a6e6a5e39fc524ae7ced86f0786fc6311",
     "primaryTypeDifferences": 363,
     "parameterTypeDifferences": 567,
-    "note": "Differences are preserved as a review queue; do not replace the more specific baseline type unless the official reference confirms the change."
+    "note": "Differences are preserved as a review queue; do not replace the more specific baseline type unless the official reference confirms the change.",
+    "referenceAudit": {
+      "primary": {
+        "not-documented": 363
+      },
+      "parameters": {
+        "not-documented": 567
+      }
+    }
   }
 }
