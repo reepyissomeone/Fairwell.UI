@@ -312,11 +312,11 @@ test("mobile editor insertion tools and hardware Tab key insert code at the care
   await editor.focus();
   await editor.evaluate(element => element.setSelectionRange(element.value.length, element.value.length));
   await editor.press("Enter");
-  await expect(editor).toHaveValue("if ready then\\n    ");
+  await expect(editor).toHaveValue("if ready then\n    ");
 
   await editor.press("Tab");
-  await expect(editor).toHaveValue("if ready then\\n        ");
+  await expect(editor).toHaveValue("if ready then\n        ");
   await page.getByRole("button", { name: "Insert parentheses" }).click();
-  await expect(editor).toHaveValue("if ready then\\n        ()");
+  await expect(editor).toHaveValue("if ready then\n        ()");
   await expect.poll(() => editor.evaluate(element => element.selectionStart)).toBe(23);
 });
