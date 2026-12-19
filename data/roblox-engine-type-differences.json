@@ -1728,6 +1728,17 @@
     },
     {
       "class": "Humanoid",
+      "member": "ComputeR15BodyBoundingBox",
+      "kind": "return",
+      "baseline": "CFrame",
+      "current": "CoordinateFrame",
+      "referenceType": null,
+      "referenceStatus": "not-documented",
+      "referenceClassDocumented": true,
+      "referenceMemberDocumented": false
+    },
+    {
+      "class": "Humanoid",
       "member": "GetAppliedDescription",
       "kind": "return",
       "baseline": "HumanoidDescription",
@@ -2363,6 +2374,17 @@
       "referenceStatus": "not-documented",
       "referenceClassDocumented": false,
       "referenceMemberDocumented": false
+    },
+    {
+      "class": "Model",
+      "member": "GetBoundingBox",
+      "kind": "return",
+      "baseline": "CFrame",
+      "current": "CoordinateFrame",
+      "referenceType": "Tuple",
+      "referenceStatus": "matches-neither",
+      "referenceClassDocumented": true,
+      "referenceMemberDocumented": true
     },
     {
       "class": "Model",
@@ -11377,12 +11399,21 @@
       "referenceParameterDocumented": true
     }
   ],
-  "returnArityDifferences": [
+  "returnArityDifferences": [],
+  "multiReturnMethods": [
     {
       "class": "ControllerPartSensor",
       "member": "GetExtents",
-      "baselineCount": 1,
-      "currentCount": 2,
+      "baselineTypes": [
+        {
+          "Category": "DataType",
+          "Name": "Vector3"
+        },
+        {
+          "Category": "DataType",
+          "Name": "Vector3"
+        }
+      ],
       "currentTypes": [
         {
           "type": "Vector3",
@@ -11392,17 +11423,21 @@
           "type": "Vector3",
           "isEnum": false
         }
-      ],
-      "referenceClassDocumented": true,
-      "referenceMemberDocumented": false,
-      "referenceReturnTypes": null,
-      "referenceStatus": "not-documented"
+      ]
     },
     {
       "class": "Humanoid",
       "member": "ComputeR15BodyBoundingBox",
-      "baselineCount": 1,
-      "currentCount": 2,
+      "baselineTypes": [
+        {
+          "Category": "DataType",
+          "Name": "CFrame"
+        },
+        {
+          "Category": "DataType",
+          "Name": "Vector3"
+        }
+      ],
       "currentTypes": [
         {
           "type": "CoordinateFrame",
@@ -11412,17 +11447,21 @@
           "type": "Vector3",
           "isEnum": false
         }
-      ],
-      "referenceClassDocumented": true,
-      "referenceMemberDocumented": false,
-      "referenceReturnTypes": null,
-      "referenceStatus": "not-documented"
+      ]
     },
     {
       "class": "Model",
       "member": "GetBoundingBox",
-      "baselineCount": 1,
-      "currentCount": 2,
+      "baselineTypes": [
+        {
+          "Category": "DataType",
+          "Name": "CFrame"
+        },
+        {
+          "Category": "DataType",
+          "Name": "Vector3"
+        }
+      ],
       "currentTypes": [
         {
           "type": "CoordinateFrame",
@@ -11432,19 +11471,21 @@
           "type": "Vector3",
           "isEnum": false
         }
-      ],
-      "referenceClassDocumented": true,
-      "referenceMemberDocumented": true,
-      "referenceReturnTypes": [
-        "Tuple"
-      ],
-      "referenceStatus": "tuple-documented"
+      ]
     },
     {
       "class": "TweenService",
       "member": "SmoothDamp",
-      "baselineCount": 1,
-      "currentCount": 2,
+      "baselineTypes": [
+        {
+          "Category": "Group",
+          "Name": "Variant"
+        },
+        {
+          "Category": "Group",
+          "Name": "Variant"
+        }
+      ],
       "currentTypes": [
         {
           "type": "Variant",
@@ -11454,13 +11495,7 @@
           "type": "Variant",
           "isEnum": false
         }
-      ],
-      "referenceClassDocumented": true,
-      "referenceMemberDocumented": true,
-      "referenceReturnTypes": [
-        "Tuple"
-      ],
-      "referenceStatus": "tuple-documented"
+      ]
     }
   ],
   "referenceCommit": "ee698cc691486d4f20a726559c1bcf5b1940e3ef",
@@ -11468,10 +11503,11 @@
     "primary": {
       "statuses": {
         "baseline-matches": 240,
-        "not-documented": 123
+        "not-documented": 124,
+        "matches-neither": 1
       },
-      "entriesWithClassDocs": 308,
-      "entriesWithMemberDocs": 240
+      "entriesWithClassDocs": 310,
+      "entriesWithMemberDocs": 241
     },
     "parameters": {
       "statuses": {
@@ -11483,12 +11519,9 @@
       "entriesWithParameterDocs": 148
     },
     "returnArity": {
-      "statuses": {
-        "not-documented": 2,
-        "tuple-documented": 2
-      },
-      "entriesWithClassDocs": 4,
-      "entriesWithMethodDocs": 2
+      "statuses": {},
+      "entriesWithClassDocs": 0,
+      "entriesWithMethodDocs": 0
     }
   }
 }

@@ -96,9 +96,10 @@
       "scriptableMembers": 3844,
       "nonScriptableMembers": 589,
       "ephemeralMembers": 79,
-      "primaryTypeDifferences": 363,
+      "primaryTypeDifferences": 365,
       "parameterTypeDifferences": 567,
-      "returnArityDifferences": 4,
+      "returnArityDifferences": 0,
+      "multiReturnMethods": 4,
       "apiDump2ReturnTypeRecords": 3678
     },
     "publicDocumentation": {
@@ -3099,24 +3100,26 @@
     "libraries": "All 11 official library reference YAML pages are bundled.",
     "enums": "All 522 official public enum reference YAML pages are bundled; the Studio dump separately contains 682 enum definitions and 3952 enum items.",
     "openCloud": "Open Cloud is cataloged separately from Engine APIs.",
-    "fullApiDump": "The Full-API-Dump supplies precise named parameter and primary return signatures; API-Dump-2 supplies current visibility, scriptability, capability, replication, serialization, simulation, deprecation, replacement, and ephemeral metadata. API-Dump-2 argument entries omit parameter names, and its full return-type lists are preserved separately as ApiDump2ReturnTypes.",
+    "fullApiDump": "The Full-API-Dump supplies precise named parameter and multi-return signatures; API-Dump-2 supplies current visibility, scriptability, capability, replication, serialization, simulation, deprecation, replacement, and ephemeral metadata. API-Dump-2 argument entries omit parameter names, and its raw return-type lists are preserved separately as ApiDump2ReturnTypes.",
     "classes": "All 649 official public Engine class reference YAML pages are bundled."
   },
   "typeComparison": {
     "baselineCommit": "ddcf74d555ced9240abd534f421ea8d9449a86e2",
     "currentMetadataCommit": "b044d34a6e6a5e39fc524ae7ced86f0786fc6311",
-    "primaryTypeDifferences": 363,
+    "primaryTypeDifferences": 365,
     "parameterTypeDifferences": 567,
-    "returnArityDifferences": 4,
-    "note": "Primary and parameter names/types are retained from the precise Full-API-Dump because API-Dump-2 argument entries omit names and may generalize types; complete API-Dump-2 return lists are preserved separately so additional tuple return values are not lost.",
+    "returnArityDifferences": 0,
+    "multiReturnMethods": 4,
+    "note": "Precise named parameter and multi-return signatures are retained from the Full-API-Dump; API-Dump-2 argument entries omit names, and its raw return lists are preserved separately for comparison.",
     "referenceAudit": {
       "primary": {
         "statuses": {
           "baseline-matches": 240,
-          "not-documented": 123
+          "not-documented": 124,
+          "matches-neither": 1
         },
-        "entriesWithClassDocs": 308,
-        "entriesWithMemberDocs": 240
+        "entriesWithClassDocs": 310,
+        "entriesWithMemberDocs": 241
       },
       "parameters": {
         "statuses": {
@@ -3128,12 +3131,9 @@
         "entriesWithParameterDocs": 148
       },
       "returnArity": {
-        "statuses": {
-          "not-documented": 2,
-          "tuple-documented": 2
-        },
-        "entriesWithClassDocs": 4,
-        "entriesWithMethodDocs": 2
+        "statuses": {},
+        "entriesWithClassDocs": 0,
+        "entriesWithMethodDocs": 0
       }
     }
   }
