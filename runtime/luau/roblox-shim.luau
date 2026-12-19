@@ -220,6 +220,12 @@ function Instance.new(className, parent)
         instance._props.VerticalAlignment = Enum.VerticalAlignment.Top
         instance._props.SortOrder = Enum.SortOrder.LayoutOrder
         instance._props.Padding = UDim.new(0, 0)
+    elseif className == "UICorner" then
+        instance._props.CornerRadius = UDim.new(0, 0)
+    elseif className == "UIStroke" then
+        instance._props.Color = Color3.new(1, 1, 1)
+        instance._props.Thickness = 1
+        instance._props.Transparency = 0
     elseif className == "UIPadding" then
         instance._props.PaddingLeft = UDim.new(0, 0)
         instance._props.PaddingRight = UDim.new(0, 0)
@@ -382,7 +388,8 @@ local function encodeInstance(instance)
         "Image", "ImageColor3", "ImageTransparency", "Rotation",
         "LayoutOrder", "BorderSizePixel", "TextWrapped", "TextXAlignment",
         "TextYAlignment", "Padding", "PaddingLeft", "PaddingRight", "PaddingTop",
-        "PaddingBottom", "FillDirection", "HorizontalAlignment", "VerticalAlignment", "SortOrder"
+        "PaddingBottom", "FillDirection", "HorizontalAlignment", "VerticalAlignment", "SortOrder",
+        "CornerRadius", "Color", "Thickness", "Transparency"
     }
     for _, propertyName in ipairs(propertyNames) do
         local value = instance[propertyName]
