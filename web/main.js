@@ -260,6 +260,14 @@ editor.addEventListener("keydown", event => {
 document.querySelector("#clear-output").addEventListener("click", () => {
   output.textContent = "";
 });
+document.querySelector("#copy-for-studio").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(editor.value);
+    setStatus("Copied for Studio");
+  } catch {
+    setStatus("Copy unavailable — use Save .luau", "error");
+  }
+});
 document.querySelector("#copy-output").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(output.textContent);
