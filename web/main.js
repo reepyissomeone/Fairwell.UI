@@ -11,6 +11,24 @@ const fileInput = document.querySelector("#file-input");
 const filenameLabel = document.querySelector("#script-filename");
 let currentFilename = "main.luau";
 
+const workspaceTabs = [...document.querySelectorAll("[data-workspace-panel]")];
+const workspacePanels = {
+  editor: document.querySelector("#editor-panel"),
+  preview: document.querySelector("#preview-panel"),
+  output: document.querySelector("#output-panel")
+};
+for (const tab of workspaceTabs) {
+  tab.addEventListener("click", () => {
+    const selected = tab.dataset.workspacePanel;
+    for (const candidate of workspaceTabs) {
+      candidate.setAttribute("aria-pressed", String(candidate === tab));
+    }
+    for (const [name, panel] of Object.entries(workspacePanels)) {
+      panel.classList.toggle("is-active", name === selected);
+    }
+  });
+}
+
 const example = `local Players = game:GetService("Players")
 local player = Players.LocalPlayer
 
