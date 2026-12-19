@@ -11,7 +11,7 @@ const result = getCompletions(source, cursorOffset, { limit: 50 });
 ```
 
 Supported completion contexts:
-- Roblox class members after a known receiver, such as `Players.`, `frame.An`, or `player.`.
+- Roblox class members after a known receiver, such as `Players.`, `frame.An`, or `player.`, including colon-form method completion such as `player:Ki`.
 - Enum items after `Enum.EnumName.`.
 - Receiver types inferred from `game:GetService()`, `Instance.new()`, explicit class annotations, and short documented property-return chains.
 
