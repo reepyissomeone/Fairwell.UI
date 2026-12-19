@@ -50,15 +50,16 @@ export function getCompletions(source, cursorOffset = source.length, options = {
   const before = source.slice(0, offset);
   if (isCommentOrString(source, offset)) return { kind: "none", prefix: "", results: [] };
   const limit = Math.max(1, Math.min(100, options.limit ?? 50));
+  const lineBefore = before.slice(before.lastIndexOf("\n") + 1);
 
-  const enumMatch = before.match(/\bEnum\.([A-Za-z_]\w*)\.([A-Za-z_]\w*)?$/);
+  const enumMatch = lineBefore.match(/\bEnum\.([A-Za-z_]\w*)\.([A-Za-z_]\w*)?$/);
   if (enumMatch) {
     const [, enumName, prefix = ""] = enumMatch;
     if (!getEnum(enumName)) return { kind: "enum", enumName, prefix, results: [] };
     return { kind: "enum", enumName, prefix, results: suggestEnumItems(enumName, prefix, limit) };
   }
 
-  const memberMatch = before.match(/\b([A-Za-z_]\w*)\s*\.\s*([A-Za-z_]\w*)?$/);
+  const memberMatch = lineBefore.match(/\b([A-Za-z_]\w*)\s*\.\s*([A-Za-z_]\w*)?$/);
   if (!memberMatch) return { kind: "none", prefix: "", results: [] };
   const [, receiver, prefix = ""] = memberMatch;
   const bindings = inferBindings(source.slice(0, offset));
