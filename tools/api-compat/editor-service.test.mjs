@@ -3,7 +3,7 @@ import { getCompletions, getEditorDiagnostics } from "./editor-service.mjs";
 
 const source = `
 local Players = game:GetService("Players")
-local player = Players.
+local player = Players.Local
 `.trimEnd();
 const completion = getCompletions(source);
 assert.equal(completion.kind, "member");
