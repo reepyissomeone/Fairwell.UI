@@ -177,23 +177,25 @@ local model: Model
 model.GetBoundingBox
 `.trimEnd());
 assert.equal(multiReturnHover.returnTypes.length, 2);
-assert.equal(multiReturnHover.returnTypes[1].type, "Vector3");
+assert.equal(multiReturnHover.returnTypes[1].Name, "Vector3");
+assert.equal(multiReturnHover.apiDump2ReturnTypes[1].type, "Vector3");
 const multiReturnSignature = getSignatureHelp(`
 local model: Model
 model:GetBoundingBox(
 `.trimEnd());
 assert.equal(multiReturnSignature.signature.returnType, "CFrame");
 assert.equal(multiReturnSignature.signature.returnTypes.length, 2);
-assert.equal(multiReturnSignature.signature.returnTypes[0].type, "CoordinateFrame");
-assert.equal(multiReturnSignature.signature.returnTypes[1].type, "Vector3");
+assert.equal(multiReturnSignature.signature.returnTypes[0].Name, "CFrame");
+assert.equal(multiReturnSignature.signature.apiDump2ReturnTypes[0].type, "CoordinateFrame");
+assert.equal(multiReturnSignature.signature.returnTypes[1].Name, "Vector3");
 
 const smoothDampSignature = getSignatureHelp(`
 local service = game:GetService("TweenService")
 service:SmoothDamp(
 `.trimEnd());
 assert.equal(smoothDampSignature.signature.returnTypes.length, 2);
-assert.equal(smoothDampSignature.signature.returnTypes[0].type, "Variant");
-assert.equal(smoothDampSignature.signature.returnTypes[1].type, "Variant");
+assert.equal(smoothDampSignature.signature.returnTypes[0].Name, "Variant");
+assert.equal(smoothDampSignature.signature.returnTypes[1].Name, "Variant");
 const ephemeralCompletion = getCompletions(`
 local service: BranchService
 service:Archive
