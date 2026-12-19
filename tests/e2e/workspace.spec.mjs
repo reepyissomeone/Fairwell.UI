@@ -45,3 +45,31 @@ frame.Parent = gui
   await expect(page.locator("#preview-stage .preview-node")).toHaveCount(0);
   await expect(page.locator("#preview-stage")).toContainText("No supported GUI objects");
 });
+
+test("UICorner and UIStroke render as rounded outlined GUI nodes", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#source-editor").fill(`
+local gui = Instance.new("ScreenGui")
+gui.Parent = game:GetService("Players").LocalPlayer.PlayerGui
+local panel = Instance.new("Frame")
+panel.Name = "DecoratedPanel"
+panel.Size = UDim2.fromOffset(240, 120)
+panel.BackgroundColor3 = Color3.fromRGB(10, 20, 40)
+panel.Parent = gui
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 12)
+corner.Parent = panel
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(40, 150, 255)
+stroke.Thickness = 3
+stroke.Transparency = 0.25
+stroke.Parent = panel
+`);
+  await page.locator("#run-script").click();
+  await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
+  const panel = page.locator('#preview-stage .preview-node[data-class-name="Frame"]');
+  await expect(panel).toHaveCount(1);
+  await expect(panel).toHaveCSS("border-radius", "12px");
+  await expect(panel).toHaveCSS("outline-width", "3px");
+  await expect(panel).toHaveCSS("outline-style", "solid");
+});
