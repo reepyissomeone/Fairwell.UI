@@ -227,16 +227,29 @@ document.querySelector("#save-file").addEventListener("click", () => {
 editor.addEventListener("keydown", event => {
   if (event.key === "Tab" && !event.ctrlKey && !event.metaKey && !event.altKey) {
     event.preventDefault();
-    insertAtSelection("    ");
+    if (event.shiftKey) {
+      const lineStart = editor.value.lastIndexOf("\n", editor.selectionStart - 1) + 1;
+      const indent = editor.value.slice(lineStart).match(/^ {1,4}/)?.[0] ?? "";
+      if (indent) {
+        editor.setRangeText("", lineStart, lineStart + indent.length, "preserve");
+        updateCount();
+      }
+    } else {
+      insertAtSelection("    ");
+    }
     return;
   }
   if (event.key === "Enter" && !event.shiftKey && !event.ctrlKey && !event.metaKey) {
     event.preventDefault();
     const lineStart = editor.value.lastIndexOf("\n", editor.selectionStart - 1) + 1;
     const beforeCursor = editor.value.slice(lineStart, editor.selectionStart);
+    const trimmed = beforeCursor.trim();
     const indent = beforeCursor.match(/^\s*/)?.[0] ?? "";
-    const opensBlock = /(?:\bthen|\bdo|\bfunction|\brepeat|\{)\s*$/.test(beforeCursor.trimEnd());
-    insertAtSelection("\n" + indent + (opensBlock ? "    " : ""));
+    const closesBlock = /^(?:end|until)\b/.test(trimmed);
+    const changesBranch = /^(?:else|elseif)\b/.test(trimmed);
+    const baseIndent = closesBlock || changesBranch ? indent.slice(0, Math.max(0, indent.length - 4)) : indent;
+    const opensBlock = /(?:\bthen|\bdo|\bfunction\b|\brepeat|\{)\s*$/.test(beforeCursor.trimEnd());
+    insertAtSelection("\n" + baseIndent + (opensBlock || changesBranch ? "    " : ""));
     return;
   }
   if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
