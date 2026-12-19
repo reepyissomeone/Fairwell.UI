@@ -13,6 +13,11 @@ local player = game:GetService("Players").LocalPlayer
 local gui = Instance.new("ScreenGui", player.PlayerGui)
 local panel = Instance.new("Frame", gui)
 panel.Name = "Panel"
+local list = Instance.new("UIListLayout", panel)
+list.Padding = UDim.new(0, 8)
+list.HorizontalAlignment = Enum.HorizontalAlignment.Center
+local padding = Instance.new("UIPadding", panel)
+padding.PaddingLeft = UDim.new(0, 4)
 local label = Instance.new("TextLabel", panel)
 label.Name = "Greeting"
 label.Text = "Hello"
@@ -36,7 +41,10 @@ assert.equal(robloxPreview.ok, true, robloxPreview.error);
 assert.deepEqual(robloxPreview.output, ["Roblox preview primitives passed"]);
 assert.equal(robloxPreview.preview.roots[0].className, "ScreenGui");
 assert.equal(robloxPreview.preview.roots[0].children[0].properties.Name, "Panel");
-assert.equal(robloxPreview.preview.roots[0].children[0].children[0].properties.Text, "Tweened");
+assert.equal(robloxPreview.preview.roots[0].children[0].children[0].className, "UIListLayout");
+assert.equal(robloxPreview.preview.roots[0].children[0].children[0].properties.Padding.Offset, 8);
+assert.equal(robloxPreview.preview.roots[0].children[0].children[1].properties.PaddingLeft.Offset, 4);
+assert.equal(robloxPreview.preview.roots[0].children[0].children[2].properties.Text, "Tweened");
 
 const syntax = await runLuau("local =");
 assert.equal(syntax.ok, false);
