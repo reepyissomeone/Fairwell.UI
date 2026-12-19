@@ -49,7 +49,9 @@ export function collectWorldParts(snapshot, options = {}) {
       const orientation = properties.Orientation ? vector3(properties.Orientation, [0, 0, 0], "Part orientation") : [0, 0, 0];
       parts.push({
         name: typeof properties.Name === "string" ? properties.Name : node.className,
-        position, size, color, alpha: 1 - transparency, orientation
+        position, size, color, alpha: 1 - transparency, orientation,
+        anchored: properties.Anchored === true,
+        canCollide: properties.CanCollide !== false
       });
     }
     for (const child of node.children ?? []) visit(child);
@@ -120,7 +122,7 @@ function modelMatrix(part) {
 /** Create a small WebGL Part renderer with mouse and touch orbit controls. */
 export function renderWorld(snapshot, canvas, options = {}) {
   if (!canvas || typeof canvas.getContext !== "function") throw new TypeError("renderWorld requires a canvas element.");
-  const parts = collectWorldParts(snapshot, options);
+  let parts = collectWorldParts(snapshot, options);
   const gl = canvas.getContext("webgl", { alpha: false, antialias: true, powerPreference: "low-power" });
   if (!gl) throw new Error("WebGL is unavailable in this browser.");
   const vertex = compileShader(gl, gl.VERTEX_SHADER, "attribute vec3 aPosition; uniform mat4 uMvp; void main(){ gl_Position = uMvp * vec4(aPosition, 1.0); }");
@@ -216,6 +218,11 @@ export function renderWorld(snapshot, canvas, options = {}) {
   render();
   return {
     render,
+    setParts(nextSnapshot) {
+      parts = collectWorldParts(nextSnapshot, options);
+      render();
+      return parts.length;
+    },
     dispose() {
       if (disposed) return;
       disposed = true;
