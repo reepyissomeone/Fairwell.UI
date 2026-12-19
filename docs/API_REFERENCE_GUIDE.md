@@ -75,9 +75,11 @@ The Studio dump and Creator Hub reference index have different scopes. Use the c
 node tools/api-compat/query-api.mjs coverage
 node tools/api-compat/query-api.mjs coverage --missing --limit 100
 node tools/api-compat/query-api.mjs coverage --services --limit 100
+node tools/api-compat/query-api.mjs coverage --missing-enums --limit 100
+node tools/api-compat/query-api.mjs coverage --docs-only-enums --limit 100
 ```
 
-The report separates undocumented classes from undocumented services, counts members attached to undocumented classes, and breaks down their `IsPublic`, `IsUserFacing`, `IsScriptCreatable`, `Deprecated`, and `NotCreatable` metadata. These flags are distinct: a class marked public is not necessarily intended for ordinary experience scripts. Many entries are internal, hidden, plugin-only, deprecated, or otherwise restricted. Treat the report as a documentation-coverage gap list, not an availability allowlist.
+The report separates undocumented classes from undocumented services, counts members attached to undocumented classes, breaks down their `IsPublic`, `IsUserFacing`, `IsScriptCreatable`, `Deprecated`, and `NotCreatable` metadata, and compares the Studio dump's enums with the published enum index. It also identifies documentation-only enums absent from the pinned Studio dump. These flags are distinct: a class marked public is not necessarily intended for ordinary experience scripts. Many entries are internal, hidden, plugin-only, deprecated, or otherwise restricted. Treat the report as a documentation-coverage gap list, not an availability allowlist.
 
 ### Inheritance
 
