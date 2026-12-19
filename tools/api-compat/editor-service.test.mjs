@@ -4,7 +4,7 @@ import { getCompletions, getEditorDiagnostics } from "./editor-service.mjs";
 const source = `
 local Players = game:GetService("Players")
 local player = Players.
-`;
+`.trimEnd();
 const completion = getCompletions(source);
 assert.equal(completion.kind, "member");
 assert.equal(completion.className, "Players");
@@ -13,7 +13,7 @@ assert.ok(completion.results.some(item => item.name === "LocalPlayer"));
 const prefixCompletion = getCompletions(`
 local panel = Instance.new("Frame")
 panel.An
-`);
+`.trimEnd());
 assert.equal(prefixCompletion.className, "Frame");
 assert.equal(prefixCompletion.prefix, "An");
 assert.ok(prefixCompletion.results.some(item => item.name === "AnchorPoint"));
@@ -22,7 +22,7 @@ const chainedCompletion = getCompletions(`
 local Players = game:GetService("Players")
 local player = Players.LocalPlayer
 player.
-`);
+`.trimEnd());
 assert.equal(chainedCompletion.className, "Player");
 assert.ok(chainedCompletion.results.length > 0);
 
