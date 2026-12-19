@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { analyze } from "./index.mjs";
-import { suggestMembers, suggestEnumItems, getMemberType, getMemberAccess, getClassAccess } from "./api-database.mjs";
+import { suggestMembers, suggestEnumItems, getMemberType, getMemberAccess, getClassAccess, resolveMember } from "./api-database.mjs";
 
 const clientScript = `
 local Players = game:GetService("Players")
@@ -219,6 +219,14 @@ assert.equal(ephemeralApi.replacedWith, "ReplacementMethod");
 
 const nonCreatableMetadata = getClassAccess("Tween");
 assert.equal(nonCreatableMetadata.allowed, false);
+const branchMethod = resolveMember("BranchService", "ArchiveBranchAsync");
+assert.equal(branchMethod?.ReleaseState, "Ephemeral");
+const ephemeralDiagnostic = analyze(`
+local BranchService = game:GetService("BranchService")
+BranchService:ArchiveBranchAsync(123)
+`);
+assert.ok(ephemeralDiagnostic.diagnostics.some(d => d.code === "FWAPI108"));
+
 
 console.log("Fairwell API compatibility engine tests passed.");
 
