@@ -26,13 +26,16 @@ The public Creator Hub reference index is stored in `data/roblox-engine-api-mani
 node tools/api-compat/query-api.mjs class Players
 node tools/api-compat/query-api.mjs class GuiObject --inherited
 
-# Enum and its items
-node tools/api-compat/query-api.mjs enum UserInputType
+# Attach full official Creator Docs YAML to class or enum output
+node tools/api-compat/query-api.mjs class Frame --docs
+node tools/api-compat/query-api.mjs enum UserInputType --docs
 
-# Official datatype, global, and library reference pages
-node tools/api-compat/query-api.mjs datatype CFrame
-node tools/api-compat/query-api.mjs global LuaGlobals
-node tools/api-compat/query-api.mjs library task
+# Retrieve any official Engine reference page by category and name
+node tools/api-compat/query-api.mjs reference class Frame
+node tools/api-compat/query-api.mjs reference enum ZIndexBehavior
+node tools/api-compat/query-api.mjs reference datatype CFrame
+node tools/api-compat/query-api.mjs reference global LuaGlobals
+node tools/api-compat/query-api.mjs reference library task
 
 # Search class/member/enum/reference names
 node tools/api-compat/query-api.mjs search RenderStepped --limit 30
