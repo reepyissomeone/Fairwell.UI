@@ -108,6 +108,13 @@ assert.equal(gridProps.CellSize.Y.Offset, 50);
 assert.equal(gridProps.CellPadding.X.Offset, 10);
 assert.equal(gridProps.StartCorner.Name, "TopLeft");
 
+
+const gridDefaults = await runLuau(`
+local grid = Instance.new("UIGridLayout")
+assert(grid.CellPadding.X.Offset == 5 and grid.CellPadding.Y.Offset == 5)
+`);
+assert.equal(gridDefaults.ok, true, gridDefaults.error);
+
 const syntax = await runLuau("local =");
 assert.equal(syntax.ok, false);
 assert.match(syntax.error, /syntax|expected|local/i);
