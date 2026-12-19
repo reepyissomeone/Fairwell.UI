@@ -7,6 +7,9 @@ const output = document.querySelector("#output-log");
 const stage = document.querySelector("#preview-stage");
 const previewCount = document.querySelector("#preview-count");
 const sourceCount = document.querySelector("#source-count");
+const fileInput = document.querySelector("#file-input");
+const filenameLabel = document.querySelector("#script-filename");
+let currentFilename = "main.luau";
 
 const example = `local Players = game:GetService("Players")
 local player = Players.LocalPlayer
@@ -95,7 +98,34 @@ runButton.addEventListener("click", () => {
 
 document.querySelector("#load-example").addEventListener("click", () => {
   editor.value = example;
+  currentFilename = "main.luau";
+  filenameLabel.textContent = currentFilename;
   updateCount();
+});
+document.querySelector("#open-file").addEventListener("click", () => fileInput.click());
+fileInput.addEventListener("change", async () => {
+  const file = fileInput.files?.[0];
+  if (!file) return;
+  editor.value = await file.text();
+  currentFilename = file.name.endsWith(".luau") || file.name.endsWith(".lua") ? file.name : `${file.name}.luau`;
+  filenameLabel.textContent = currentFilename;
+  updateCount();
+  setStatus("Script loaded");
+});
+document.querySelector("#save-file").addEventListener("click", () => {
+  const blob = new Blob([editor.value], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = currentFilename.endsWith(".luau") || currentFilename.endsWith(".lua") ? currentFilename : `${currentFilename}.luau`;
+  link.click();
+  URL.revokeObjectURL(url);
+});
+editor.addEventListener("keydown", event => {
+  if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+    event.preventDefault();
+    runButton.click();
+  }
 });
 document.querySelector("#clear-output").addEventListener("click", () => {
   output.textContent = "";
