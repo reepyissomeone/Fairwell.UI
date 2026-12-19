@@ -13,6 +13,9 @@ assert.equal(dump.Enums.reduce((n, e) => n + e.Items.length, 0), manifest.counts
 const typeDifferences = JSON.parse(fs.readFileSync(path.join(root, "data/roblox-engine-type-differences.json"), "utf8"));
 assert.equal(typeDifferences.primaryTypeDifferences.length, manifest.typeComparison.primaryTypeDifferences, "Primary type difference count does not match the manifest.");
 assert.equal(typeDifferences.parameterTypeDifferences.length, manifest.typeComparison.parameterTypeDifferences, "Parameter type difference count does not match the manifest.");
+assert.equal(typeDifferences.returnArityDifferences.length, manifest.typeComparison.returnArityDifferences, "Return arity difference count does not match the manifest.");
+assert.equal(manifest.counts.fullDump.apiDump2ReturnTypeRecords, dump.Classes.reduce((sum, cls) => sum + cls.Members.reduce((count, member) => count + (member.ApiDump2ReturnTypes?.length ?? 0), 0), 0), "API-Dump-2 return type record count does not match the manifest.");
+assert.deepEqual(manifest.typeComparison.referenceAudit, typeDifferences.referenceAudit, "Signature audit summary does not match the manifest.");
 assert.equal(typeDifferences.baseline.commit, manifest.typeComparison.baselineCommit);
 assert.equal(typeDifferences.currentMetadata.commit, manifest.typeComparison.currentMetadataCommit);
 assert.equal(typeDifferences.referenceCommit, manifest.sources.officialCreatorDocs.commit, "Engine signature audit does not match the official reference snapshot.");
@@ -32,6 +35,14 @@ for (const [label, entries, counts] of [
 assert.ok(typeDifferences.referenceAudit.primary.entriesWithMemberDocs <= typeDifferences.primaryTypeDifferences.length);
 assert.ok(typeDifferences.referenceAudit.parameters.entriesWithMethodDocs <= typeDifferences.parameterTypeDifferences.length);
 assert.ok(typeDifferences.referenceAudit.parameters.entriesWithParameterDocs <= typeDifferences.parameterTypeDifferences.length);
+const arityEntries = typeDifferences.returnArityDifferences;
+const arityStatuses = typeDifferences.referenceAudit.returnArity.statuses;
+assert.equal(Object.values(arityStatuses).reduce((sum, count) => sum + count, 0), arityEntries.length, "Return arity audit count is incomplete.");
+for (const entry of arityEntries) {
+  assert.ok(["current-arity-matches", "baseline-arity-matches", "tuple-documented", "matches-neither", "not-documented"].includes(entry.referenceStatus), "Invalid return arity audit status.");
+  assert.equal(typeof entry.referenceClassDocumented, "boolean");
+  assert.equal(typeof entry.referenceMemberDocumented, "boolean");
+}
 assert.equal(new Set(dump.Classes.map(c => c.Name)).size, dump.Classes.length, "Duplicate class names.");
 assert.equal(new Set(dump.Enums.map(e => e.Name)).size, dump.Enums.length, "Duplicate enum names.");
 const classMap = new Map(dump.Classes.map(c => [c.Name, c]));
