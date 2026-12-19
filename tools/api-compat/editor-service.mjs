@@ -13,7 +13,6 @@ function maskComments(source) {
     return source[p] === "[" ? { end: p + 1, close: "]" + source.slice(at + 1, p) + "]" } : null;
   };
   let i = 0;
-  let line = 1;
   while (i < source.length) {
     const ch = source[i];
     if (ch === "'" || ch === '"' || ch === "\`") {
@@ -55,6 +54,7 @@ function maskComments(source) {
 function tokenize(source) {
   const tokens = [];
   let i = 0;
+  let line = 1;
   while (i < source.length) {
     const ch = source[i];
     if (ch === "\\n") { line++; i++; continue; }
