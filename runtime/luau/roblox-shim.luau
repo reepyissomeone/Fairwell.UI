@@ -33,7 +33,7 @@ function Signal.new()
 end
 
 local classParents = {
-    Folder = "Instance", Model = "PVInstance", PVInstance = "Instance",
+    Folder = "Instance", Players = "Instance", Workspace = "Instance", RunService = "Instance",\n    UserInputService = "Instance", TweenService = "Instance", ReplicatedStorage = "Instance",\n    Lighting = "Instance", SoundService = "Instance", CollectionService = "Instance",\n    HttpService = "Instance", StarterGui = "Instance", StarterPlayer = "Instance",\n    GuiService = "Instance", ProximityPromptService = "Instance", Tween = "Instance",\n    Model = "PVInstance", PVInstance = "Instance",
     BasePart = "PVInstance", Part = "BasePart", MeshPart = "BasePart",
     Camera = "Instance", Player = "Instance",
     GuiBase2d = "Instance", LayerCollector = "GuiBase2d",
