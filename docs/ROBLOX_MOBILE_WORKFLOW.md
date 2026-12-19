@@ -31,17 +31,15 @@ This is an initial, intentionally small runtime API. It is not yet a full implem
 
 1. Open the experience in Roblox Studio.
 2. Create a **ModuleScript** under `ReplicatedStorage` and name it `FairwellUI`.
-3. Replace its contents with `roblox/FairwellUI.luau` from this repository.
-4. Create a **LocalScript** under `StarterPlayer > StarterPlayerScripts`.
-5. Paste `roblox/examples/BasicMobileDemo.client.luau` into that LocalScript.
-6. Press **Play** in Studio and check the UI at desktop and phone-like viewport sizes.
-7. Publish the experience using Studio's normal **File > Publish to Roblox** flow.
+3. Name the ModuleScript exactly `FairwellUI`. You can leave its source empty; the GitHub publishing workflow injects the current source.
+4. Create a **LocalScript** under `StarterPlayer > StarterPlayerScripts` and name it exactly `FairwellClient`. You can leave its source empty too.
+5. Save the full place as an XML `.rbxlx` file and add it to this repository at `roblox/place.rbxlx` (the publishing section below explains the phone-based publish step).
 
 Once published, open the experience in the Roblox Android app to test touch behavior on the actual device. The web editor's preview is a separate simulation; it does not connect to a live Roblox session.
 
 ## Updating Fairwell from a phone
 
-After the runtime has been installed once, you can edit scripts in the Fairwell web client on Android and use **Save .luau** or **Copy for Roblox** to hand updated source to the experience maintainer. The actual place file still needs to be updated and republished through Studio. A Studio-capable collaborator can do this if you do not have access to a desktop.
+After the one-time place export, edit `roblox/FairwellUI.luau` and `roblox/examples/BasicMobileDemo.client.luau` in the repository from your phone (or draft code in Fairwell.UI, save it, then replace the corresponding GitHub file). The publish workflow injects those two current files into `roblox/place.rbxlx` before uploading, so you do not need to reopen Studio for ordinary script updates.
 
 ## Safety and boundaries
 
@@ -69,9 +67,9 @@ Roblox's Open Cloud Assets API can publish an existing XML place file. Fairwell 
 3. Tap **Run workflow** on the `main` branch.
 4. Wait for the workflow to report a confirmed published version.
 
-The workflow is manual-only. It checks for the secret, place ID, and `roblox/place.rbxlx`; uploads the XML place file to Roblox; polls the asynchronous operation; and reports success only when Roblox confirms `isPublished: true`. It does not print or store the API key in the repository.
+The workflow is manual-only. It checks for the secret, place ID, and `roblox/place.rbxlx`; replaces the source of the `FairwellUI` ModuleScript and `FairwellClient` LocalScript in the XML place file with the latest repository files; uploads the result to Roblox; polls the asynchronous operation; and reports success only when Roblox confirms `isPublished: true`. It does not print or store the API key in the repository.
 
-**Important:** publishing replaces the target place with the contents of `roblox/place.rbxlx`. Keep the file current and review the commit before running the workflow. The workflow does not merge your current live place with later changes automatically. If you cannot use Studio for the initial export/import, a trusted collaborator with edit/publish access must perform that one-time setup and provide the exported place file. Afterward, you can edit the repository and trigger publishing from Android.
+**Important:** publishing replaces the target place with the contents of `roblox/place.rbxlx`. Keep the file current and review the commit before running the workflow. The workflow does not merge your current live place with later changes automatically. If you cannot use Studio for the initial export/import, a trusted collaborator with edit/publish access must perform that one-time setup and provide the exported place file. Afterward, you can edit the two `.luau` source files in the repository and trigger publishing from Android.
 
 Roblox references:
 - [Place publishing guide](https://create.roblox.com/docs/cloud/guides/usage-place-publishing)
