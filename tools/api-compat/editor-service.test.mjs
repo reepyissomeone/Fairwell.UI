@@ -101,6 +101,23 @@ panel.An
 assert.equal(statementBoundary.className, "Frame");
 assert.ok(statementBoundary.results.some(item => item.name === "AnchorPoint"));
 
+
+const loopScope = getCompletions(`
+for index = 1, 3 do
+  local panel = Instance.new("Frame")
+  panel.An
+end
+index.
+`.trimEnd());
+assert.equal(loopScope.className, null);
+
+const loopBody = getCompletions(`
+for index = 1, 3 do
+  local panel = Instance.new("Frame")
+  panel.An
+`.trimEnd());
+assert.equal(loopBody.className, "Frame");
+
 const enumCompletion = getCompletions("local input = Enum.UserInputType.Mouse");
 assert.equal(enumCompletion.kind, "enum");
 assert.ok(enumCompletion.results.some(item => item.Name === "MouseButton1"));
