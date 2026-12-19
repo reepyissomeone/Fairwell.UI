@@ -11377,6 +11377,92 @@
       "referenceParameterDocumented": true
     }
   ],
+  "returnArityDifferences": [
+    {
+      "class": "ControllerPartSensor",
+      "member": "GetExtents",
+      "baselineCount": 1,
+      "currentCount": 2,
+      "currentTypes": [
+        {
+          "type": "Vector3",
+          "isEnum": false
+        },
+        {
+          "type": "Vector3",
+          "isEnum": false
+        }
+      ],
+      "referenceClassDocumented": true,
+      "referenceMemberDocumented": false,
+      "referenceReturnTypes": null,
+      "referenceStatus": "not-documented"
+    },
+    {
+      "class": "Humanoid",
+      "member": "ComputeR15BodyBoundingBox",
+      "baselineCount": 1,
+      "currentCount": 2,
+      "currentTypes": [
+        {
+          "type": "CoordinateFrame",
+          "isEnum": false
+        },
+        {
+          "type": "Vector3",
+          "isEnum": false
+        }
+      ],
+      "referenceClassDocumented": true,
+      "referenceMemberDocumented": false,
+      "referenceReturnTypes": null,
+      "referenceStatus": "not-documented"
+    },
+    {
+      "class": "Model",
+      "member": "GetBoundingBox",
+      "baselineCount": 1,
+      "currentCount": 2,
+      "currentTypes": [
+        {
+          "type": "CoordinateFrame",
+          "isEnum": false
+        },
+        {
+          "type": "Vector3",
+          "isEnum": false
+        }
+      ],
+      "referenceClassDocumented": true,
+      "referenceMemberDocumented": true,
+      "referenceReturnTypes": [
+        "Tuple"
+      ],
+      "referenceStatus": "tuple-documented"
+    },
+    {
+      "class": "TweenService",
+      "member": "SmoothDamp",
+      "baselineCount": 1,
+      "currentCount": 2,
+      "currentTypes": [
+        {
+          "type": "Variant",
+          "isEnum": false
+        },
+        {
+          "type": "Variant",
+          "isEnum": false
+        }
+      ],
+      "referenceClassDocumented": true,
+      "referenceMemberDocumented": true,
+      "referenceReturnTypes": [
+        "Tuple"
+      ],
+      "referenceStatus": "tuple-documented"
+    }
+  ],
   "referenceCommit": "ee698cc691486d4f20a726559c1bcf5b1940e3ef",
   "referenceAudit": {
     "primary": {
@@ -11395,6 +11481,14 @@
       "entriesWithClassDocs": 425,
       "entriesWithMethodDocs": 148,
       "entriesWithParameterDocs": 148
+    },
+    "returnArity": {
+      "statuses": {
+        "not-documented": 2,
+        "tuple-documented": 2
+      },
+      "entriesWithClassDocs": 4,
+      "entriesWithMethodDocs": 2
     }
   }
 }

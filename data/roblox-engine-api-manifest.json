@@ -97,7 +97,9 @@
       "nonScriptableMembers": 589,
       "ephemeralMembers": 79,
       "primaryTypeDifferences": 363,
-      "parameterTypeDifferences": 567
+      "parameterTypeDifferences": 567,
+      "returnArityDifferences": 4,
+      "apiDump2ReturnTypeRecords": 3678
     },
     "publicDocumentation": {
       "classes": 649,
@@ -3105,7 +3107,8 @@
     "currentMetadataCommit": "b044d34a6e6a5e39fc524ae7ced86f0786fc6311",
     "primaryTypeDifferences": 363,
     "parameterTypeDifferences": 567,
-    "note": "Differences are preserved as a review queue; do not replace the more specific baseline type unless the official reference confirms the change.",
+    "returnArityDifferences": 4,
+    "note": "Primary types are retained from the precise Full-API-Dump; API-Dump-2 return lists are preserved separately so additional tuple return values are not lost.",
     "referenceAudit": {
       "primary": {
         "docs-confirm-baseline": 238,
