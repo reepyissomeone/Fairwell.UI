@@ -25,7 +25,7 @@ const noCollision = createWorldPhysics([{
   ...part("Ghost", [0, 3, 0], [1, 1, 1]), canCollide: false
 }]);
 noCollision.step(0.1);
-assert.equal(noCollision.getParts()[0].position[1], 3, "CanCollide=false disables gravity response in this first preview model");
+assert.ok(noCollision.getParts()[0].position[1] < 3, "CanCollide=false still allows gravity");
 
 const anchored = createWorldPhysics([part("Anchor", [0, 10, 0], [1, 1, 1], true)]);
 anchored.step(0.1);
