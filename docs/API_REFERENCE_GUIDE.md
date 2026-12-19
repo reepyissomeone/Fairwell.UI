@@ -1,0 +1,126 @@
+# Roblox API Reference Guide
+
+This guide explains the reference datasets stored in Fairwell.UI, how to query them, and how to interpret their availability. It is a navigation and data-usage guide; the source snapshots remain the authoritative content within this repository.
+
+## 1. API families are not interchangeable
+
+| Family | Main use | Where it runs |
+|---|---|---|
+| Engine API | Roblox instances, services, datatypes, enums, globals, and libraries used by experience scripts | Roblox client/server runtime, subject to each member's context and security |
+| Studio plugin API | Studio authoring and plugin operations | Studio plugin process with plugin permissions |
+| Open Cloud API | External management and automation of Roblox resources | External application or authorized backend using the operation's declared authentication |
+| Nonstandard executor APIs | Functions supplied by third-party exploit/executor environments | Not part of the official documented Roblox API; not implemented by this project |
+
+An API name appearing in one family does not imply it is available in another. In particular, Open Cloud operations are not LocalScript methods, and Studio plugin permissions are not player-client permissions.
+
+## 2. Engine API data
+
+The Full API Dump is stored at `data/roblox-engine-full-api-dump.json`. It contains class definitions, inheritance, member signatures, enums, and metadata emitted by the Studio API dump. Use it to inspect exact members and their metadata, not as a blanket allow-list.
+
+The public Creator Hub reference index is stored in `data/roblox-engine-api-manifest.json`. It indexes the published reference categories and records provenance. Official datatype/global/library pages are preserved in the bundled JSON files linked from [the coverage inventory](ROBLOX_API_COVERAGE.md).
+
+### Query commands
+
+```sh
+# Class members and signatures
+node tools/api-compat/query-api.mjs class Players
+node tools/api-compat/query-api.mjs class GuiObject --inherited
+
+# Enum and its items
+node tools/api-compat/query-api.mjs enum UserInputType
+
+# Official datatype, global, and library reference pages
+node tools/api-compat/query-api.mjs datatype CFrame
+node tools/api-compat/query-api.mjs global LuaGlobals
+node tools/api-compat/query-api.mjs library task
+
+# Search class/member/enum/reference names
+node tools/api-compat/query-api.mjs search RenderStepped --limit 30
+```
+
+Class output includes the superclass, class tags, and declared members. Add `--inherited` to include members declared on ancestor classes. Member records may include:
+- parameter and return types;
+- read/write security;
+- tags such as Hidden or Deprecated;
+- capabilities and thread-safety metadata;
+- serialization and replication metadata when present in the dump.
+
+### Inheritance
+
+A class can use members declared by its superclasses. For example, a `Frame` inherits GUI behavior from its ancestor classes. Fairwell's database helper resolves the inheritance chain and prefers the member declared closest to the queried class. When a member is inherited, the helper reports its declaring class.
+
+### Security and availability
+
+Interpret member metadata before presenting an API as available:
+- `NotScriptable` and `NotAccessible` indicate that ordinary script access is unavailable.
+- `PluginSecurity` indicates Studio plugin-only access, not general player-client access.
+- `RobloxScriptSecurity`, `RobloxSecurity`, `LocalUserSecurity`, and `NotAccessibleSecurity` are restricted security levels.
+- `Hidden` and `Deprecated` tags must be surfaced to tooling and should not be treated as normal public APIs.
+- Read and write security can differ for properties.
+- Capabilities and thread-safety metadata are relevant to sandboxed and parallel execution and must not be discarded.
+
+Class tags also matter. For example, `NotCreatable` means the class cannot be constructed with `Instance.new()`; it does not necessarily mean that instances of that class can never be encountered.
+
+## 3. Open Cloud data
+
+The official OpenAPI document is stored at `data/roblox-open-cloud-openapi.json`; the compact searchable operation index is `data/roblox-open-cloud-api-manifest.json`.
+
+```sh
+node tools/api-compat/query-open-cloud.mjs search "data store"
+node tools/api-compat/query-open-cloud.mjs tag Assets
+node tools/api-compat/query-open-cloud.mjs path "/cloud/v2/universes"
+```
+
+The query tool supports:
+- `search`: matches path, HTTP method, operation ID, summary, and tags;
+- `tag`: matches an exact API category/tag;
+- `path`: matches a path fragment.
+
+Results are limited for display; use `--limit` to change the number returned. The OpenAPI source contains each operation's security declaration and scope requirements. Authentication counts in the inventory overlap because one operation can declare multiple security schemes. Always inspect the individual operation rather than assuming a single authentication method applies to every endpoint.
+
+Open Cloud is an external API family. It requires an authorized external client and the authentication scopes declared by the operation. It does not grant a LocalScript access to server-owned data or bypass experience security.
+
+## 4. How Fairwell tools use the data
+
+| Tool | Reads | Provides |
+|---|---|---|
+| `api-database.mjs` | Studio Full API Dump | Class/member lookup, inheritance, type metadata, security metadata, enum suggestions |
+| `query-api.mjs` | Studio dump and Creator Hub reference bundles | CLI reference lookup |
+| `query-open-cloud.mjs` | Open Cloud manifest | Operation search |
+| `autocomplete.mjs` | API database | Class-member and enum prefix suggestions |
+| `index.mjs` | API database | Source-level compatibility diagnostics |
+| `editor-service.mjs` | API database and analyzer | Completions, diagnostics, signature help, and hover information |
+| `validate-api-dump.mjs` | Stored dump and manifest | Structural and count validation |
+
+The editor and analyzer use a deliberately limited set of static inference patterns. Unknown or dynamic types should remain unknown; tooling must not invent a type or claim an API is invalid merely because the analyzer cannot resolve it.
+
+## 5. Compatibility labels
+
+Use the labels in [the client API database](CLIENT_API_DATABASE.md) consistently:
+- **Supported**: implemented in a named Fairwell runtime and covered by behavior tests.
+- **Partial**: only the documented subset is implemented.
+- **Planned**: a target, not a working feature.
+- **Unsupported**: intentionally unavailable.
+- **Context-restricted**: valid only in a specific execution context or permission boundary.
+- **Deprecated**: Roblox marks the API or pattern as deprecated.
+
+A documentation record, autocomplete result, signature display, or successful static analysis is not evidence of runtime implementation.
+
+## 6. Updating the snapshots
+
+When refreshing the reference data:
+
+1. Record the source URL, retrieval date, and exact source commit/build where available.
+2. Keep official Creator Hub reference data separate from the broader Studio dump.
+3. Regenerate manifests and update every documented count from the actual files.
+4. Preserve security, capabilities, thread-safety, deprecation, and inheritance metadata.
+5. Run `node tools/api-compat/validate-api-dump.mjs`.
+6. Run both analyzer and editor-service test suites.
+7. Review diffs for unexpected deletions, count changes, or newly restricted members.
+8. Update [the coverage inventory](ROBLOX_API_COVERAGE.md) with the new provenance and snapshot date.
+
+Do not replace missing metadata with guessed values. If a source is unavailable or a category is not covered, document the gap explicitly.
+
+## 7. Scope limits
+
+This repository contains the stored published reference snapshots described in [the coverage inventory](ROBLOX_API_COVERAGE.md). It does not claim to contain every undocumented backend route, private protocol, internal engine interface, or third-party executor function. The snapshots are pinned research artifacts, not a live feed. Their completeness is relative to the named sources and snapshot versions.
