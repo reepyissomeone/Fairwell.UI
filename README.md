@@ -14,6 +14,12 @@ A reusable UI library and Roblox API tooling foundation for Fairwell projects. T
 - [Declarative compatibility rule metadata](tools/api-compat/rules.json) — context rules, known services, and unsupported executor-global names.
 - [Machine-readable client API index](data/client-api-index.json) — compact structured starter index.
 
+## UI runtime foundation
+
+- [UI runtime geometry](docs/UI_RUNTIME_GEOMETRY.md) — executable UDim, UDim2, Vector2, AnchorPoint, rectangle intersection, and hit-test primitives.
+- [Geometry module](runtime/ui/geometry.mjs) — dependency-free implementation.
+- [Geometry regression tests](runtime/ui/geometry.test.mjs) — direct Node.js tests.
+
 ## Stored reference data
 
 | Dataset | File | Purpose |
