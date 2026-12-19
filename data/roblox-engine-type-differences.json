@@ -2382,7 +2382,7 @@
       "baseline": "CFrame",
       "current": "CoordinateFrame",
       "referenceType": "Tuple",
-      "referenceStatus": "matches-neither",
+      "referenceStatus": "tuple-documented",
       "referenceClassDocumented": true,
       "referenceMemberDocumented": true
     },
@@ -11423,7 +11423,11 @@
           "type": "Vector3",
           "isEnum": false
         }
-      ]
+      ],
+      "referenceClassDocumented": true,
+      "referenceMemberDocumented": false,
+      "referenceReturnTypes": null,
+      "referenceStatus": "not-documented"
     },
     {
       "class": "Humanoid",
@@ -11447,7 +11451,11 @@
           "type": "Vector3",
           "isEnum": false
         }
-      ]
+      ],
+      "referenceClassDocumented": true,
+      "referenceMemberDocumented": false,
+      "referenceReturnTypes": null,
+      "referenceStatus": "not-documented"
     },
     {
       "class": "Model",
@@ -11471,7 +11479,13 @@
           "type": "Vector3",
           "isEnum": false
         }
-      ]
+      ],
+      "referenceClassDocumented": true,
+      "referenceMemberDocumented": true,
+      "referenceReturnTypes": [
+        "Tuple"
+      ],
+      "referenceStatus": "tuple-documented"
     },
     {
       "class": "TweenService",
@@ -11495,7 +11509,13 @@
           "type": "Variant",
           "isEnum": false
         }
-      ]
+      ],
+      "referenceClassDocumented": true,
+      "referenceMemberDocumented": true,
+      "referenceReturnTypes": [
+        "Tuple"
+      ],
+      "referenceStatus": "tuple-documented"
     }
   ],
   "referenceCommit": "ee698cc691486d4f20a726559c1bcf5b1940e3ef",
@@ -11504,7 +11524,7 @@
       "statuses": {
         "baseline-matches": 240,
         "not-documented": 124,
-        "matches-neither": 1
+        "tuple-documented": 1
       },
       "entriesWithClassDocs": 310,
       "entriesWithMemberDocs": 241
@@ -11522,6 +11542,14 @@
       "statuses": {},
       "entriesWithClassDocs": 0,
       "entriesWithMethodDocs": 0
+    },
+    "multiReturnMethods": {
+      "statuses": {
+        "not-documented": 2,
+        "tuple-documented": 2
+      },
+      "entriesWithClassDocs": 4,
+      "entriesWithMethodDocs": 2
     }
   }
 }

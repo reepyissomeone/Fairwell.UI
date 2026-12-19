@@ -3116,7 +3116,7 @@
         "statuses": {
           "baseline-matches": 240,
           "not-documented": 124,
-          "matches-neither": 1
+          "tuple-documented": 1
         },
         "entriesWithClassDocs": 310,
         "entriesWithMemberDocs": 241
@@ -3134,6 +3134,14 @@
         "statuses": {},
         "entriesWithClassDocs": 0,
         "entriesWithMethodDocs": 0
+      },
+      "multiReturnMethods": {
+        "statuses": {
+          "not-documented": 2,
+          "tuple-documented": 2
+        },
+        "entriesWithClassDocs": 4,
+        "entriesWithMethodDocs": 2
       }
     }
   }
