@@ -281,7 +281,7 @@ export function getCompletions(source, cursorOffset = source.length, options = {
   if (!memberMatch) return { kind: "none", prefix: "", results: [] };
   const [, receiver, separator, prefix = ""] = memberMatch;
   const bindings = inferVisibleBindings(source, offset);
-  const className = bindings.get(receiver) ?? (receiver === "workspace" ? "Workspace" : null);
+  const className = bindings.get(receiver)?.type ?? (receiver === "workspace" ? "Workspace" : null);
   if (!className) return { kind: "member", receiver, prefix, className: null, results: [] };
   return { kind: "member", receiver, separator, className, prefix, results: suggestMembers(className, prefix, { limit }) ?? [] };
 }
