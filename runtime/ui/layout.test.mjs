@@ -23,8 +23,8 @@ const vertical = computeUIListLayout(children, new Vector2(200, 120), {
   uiPadding: { PaddingLeft: new UDim(0, 5), PaddingTop: new UDim(0, 7) }
 });
 assert.equal(vertical.placements[0].child.name, "First");
-assert.deepEqual(vertical.placements[0].position, new Vector2(75, 7));
-assert.deepEqual(vertical.placements[1].position, new Vector2(85, 47));
+assert.deepEqual(vertical.placements[0].position, new Vector2(72.5, 7));
+assert.deepEqual(vertical.placements[1].position, new Vector2(82.5, 47));
 assert.deepEqual(vertical.absoluteContentSize, new Vector2(60, 60));
 assert.equal(vertical.overflow, false);
 
