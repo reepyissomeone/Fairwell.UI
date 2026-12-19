@@ -68,6 +68,8 @@ jobs:
           node tools/api-compat/query-api.mjs reference global LuaGlobals
           node tools/api-compat/query-api.mjs reference library task
           node tools/api-compat/query-api.mjs differences TweenService
+          node tools/api-compat/query-api.mjs coverage --missing --limit 5
+          node tools/api-compat/query-api.mjs coverage --services --limit 5
       - name: Smoke test autocomplete
         run: |
           node tools/api-compat/autocomplete.mjs members Frame an
