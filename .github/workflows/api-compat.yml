@@ -59,6 +59,8 @@ jobs:
           node tools/api-compat/query-open-cloud.mjs scope ad.campaign:read --limit 1
           node tools/api-compat/query-open-cloud.mjs auth roblox-api-key --limit 1
           node tools/api-compat/query-open-cloud.mjs engine-usable true --limit 1
+          node tools/api-compat/query-open-cloud.mjs operation ListAdvertisableUniverses
+          node tools/api-compat/query-open-cloud.mjs schema AdvertisableUniverse
           node tools/api-compat/query-api.mjs datatype CFrame
           node tools/api-compat/query-api.mjs library task
           node tools/api-compat/query-api.mjs global LuaGlobals
