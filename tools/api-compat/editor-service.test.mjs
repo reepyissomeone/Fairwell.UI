@@ -83,12 +83,10 @@ do
 `.trimEnd());
 assert.equal(unknownShadowing.className, null);
 
-const typedParameterSource = `
+const typedParameter = getCompletions(`
 local function inspect(player: Player)
   player:Ki
-end
-`.trimEnd();
-const typedParameter = getCompletions(typedParameterSource, typedParameterSource.indexOf("\nend"));
+`.trimEnd());
 assert.equal(typedParameter.className, "Player");
 assert.ok(typedParameter.results.some(item => item.name === "Kick"));
 
