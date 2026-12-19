@@ -3,7 +3,7 @@
 **Status:** Implemented and regression-tested geometry primitives  
 **Module:** `runtime/ui/geometry.mjs`
 
-This is the first executable slice of the Fairwell UI runtime. It implements the numeric layout primitives needed to resolve Roblox-style GUI coordinates independently of any renderer. It does not yet create native Roblox Instances, draw pixels, measure text, handle input, or implement the full Roblox GUI object model.
+This is the first executable slice of the Fairwell UI runtime. It implements Roblox-style GUI coordinates, a parent/child GUI node tree, recursive layout, visibility propagation, clipping, and basic hit testing independently of any renderer. It does not yet create native Roblox Instances, draw pixels, measure text, or implement the full Roblox GUI object model.
 
 ## Coordinate model
 
@@ -60,12 +60,26 @@ AnchorPoint components must be in the inclusive range 0 through 1. Size is clamp
 
 `intersectRectangles` can be used to propagate clipping bounds through nested containers. `containsPoint` uses a half-open rectangle: left/top edges are included; right/bottom edges are excluded. This prevents adjacent controls from both claiming the same boundary pixel during hit testing.
 
+## GUI node tree and layout
+
+The `runtime/ui/tree.mjs` module exports `GuiNode`, `layoutGuiTree`, and `hitTestGuiTree`.
+
+- `GuiNode` accepts a known Roblox `ScreenGui` or a class inheriting from `GuiObject`. It uses the stored Studio API class hierarchy to reject unrelated classes.
+- Nodes own children and have one parent. Reparenting detaches the old parent; cycles and nested ScreenGui nodes are rejected.
+- `destroy()` recursively destroys descendants and detaches the node. Operations on destroyed nodes fail.
+- `layoutGuiTree(screenGui, viewportSize)` resolves descendants in preorder using the geometry primitives. It propagates visibility and ancestor clipping, and reports each node's absolute geometry, depth, and ZIndex value.
+- `ClipsDescendants` clips descendants to the node's visible intersection; a node itself remains clipped by its ancestors.
+- `hitTestGuiTree(layout, point)` searches in reverse tree order, checks visibility and clipping, and returns the deepest last-added matching node.
+
+This first pass does not yet implement Roblox ZIndexBehavior ordering, ScreenGui safe-area insets, UIListLayout, UIPadding, constraints, text measurement, input event dispatch, or renderer adapters. Reverse tree order is a deterministic starter hit-test rule, not a claim of exact Roblox draw ordering.
+
 ## Validation
 
 Run:
 
 ```sh
 node runtime/ui/geometry.test.mjs
+node runtime/ui/tree.test.mjs
 ```
 
 The regression suite covers scale and offset, parent origins, AnchorPoint, minimum size, point containment, rectangle intersection, empty intersections, and invalid numeric inputs.
