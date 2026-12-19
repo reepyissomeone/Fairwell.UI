@@ -462,10 +462,10 @@ test("Luau editor outdents block closers and supports Shift+Tab", async ({ page 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   const editor = page.locator("#source-editor");
-  await editor.fill("if ready then\\n    end");
+  await editor.fill("if ready then\n    end");
   await editor.evaluate(element => element.setSelectionRange(element.value.length, element.value.length));
   await editor.press("Enter");
-  await expect(editor).toHaveValue("if ready then\\n    end\\n");
+  await expect(editor).toHaveValue("if ready then\n    end\n");
 
   await editor.fill("    print('inside')");
   await editor.evaluate(element => element.setSelectionRange(element.value.length, element.value.length));
