@@ -46,6 +46,32 @@ assert.equal(robloxPreview.preview.roots[0].children[0].children[0].properties.P
 assert.equal(robloxPreview.preview.roots[0].children[0].children[1].properties.PaddingLeft.Offset, 4);
 assert.equal(robloxPreview.preview.roots[0].children[0].children[2].properties.Text, "Tweened");
 
+const decorations = await runLuau(`
+local gui = Instance.new("ScreenGui")
+gui.Parent = game:GetService("Players").LocalPlayer.PlayerGui
+local frame = Instance.new("Frame")
+frame.Name = "DecoratedPanel"
+frame.Size = UDim2.fromOffset(240, 120)
+frame.BackgroundColor3 = Color3.fromRGB(10, 20, 40)
+frame.Parent = gui
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 12)
+corner.Parent = frame
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(40, 150, 255)
+stroke.Thickness = 3
+stroke.Transparency = 0.25
+stroke.Parent = frame
+`);
+assert.equal(decorations.ok, true, decorations.error);
+const decoratedFrame = decorations.preview.roots[0].children[0];
+assert.equal(decoratedFrame.children[0].className, "UICorner");
+assert.equal(decoratedFrame.children[0].properties.CornerRadius.Offset, 12);
+assert.equal(decoratedFrame.children[1].className, "UIStroke");
+assert.equal(decoratedFrame.children[1].properties.Thickness, 3);
+assert.equal(decoratedFrame.children[1].properties.Transparency, 0.25);
+assert.equal(decoratedFrame.children[1].properties.Color.R, 40 / 255);
+
 const syntax = await runLuau("local =");
 assert.equal(syntax.ok, false);
 assert.match(syntax.error, /syntax|expected|local/i);
