@@ -23,7 +23,7 @@ A standalone Luau development client foundation for Fairwell projects: isolated 
 
 ## Fairwell web client
 
-A responsive, installable browser client is available at the repository root. It includes a Luau editor, isolated browser worker, console, initial Roblox-style GUI preview, and local .luau file open/save controls. Press Ctrl+Enter to run the current script. Start it with `npm run dev` or create a production build with `npm run build`. On Android, open the deployed site in a supported browser and use its Add to Home Screen option. The CI workflow uploads the built site as the `fairwell-luau-web-client` artifact.
+A responsive, installable browser client is available at the repository root. It includes a Luau editor, isolated browser worker, console, initial Roblox-style GUI preview, and local .luau file open/save controls. On narrow screens, use the Code, Preview, and Output tabs to switch between full-height panels; the desktop layout remains side-by-side. Press Ctrl+Enter to run the current script. Start it with `npm run dev` or create a production build with `npm run build`. On Android, open the deployed site in a supported browser and use its Add to Home Screen option. Mobile browser layout is covered by a narrow-viewport Playwright test; real-device keyboard, touch, and offline behavior still require device validation. The CI workflow uploads the built site as the `fairwell-luau-web-client` artifact.
 
 ## Luau execution foundation
 
