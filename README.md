@@ -4,6 +4,8 @@ A standalone Luau development client foundation for Fairwell projects: isolated 
 
 ## Start here
 
+- [Roblox Studio bridge setup](docs/STUDIO_BRIDGE.md) — import a Fairwell Luau script into a Studio LocalScript and test it with Play.
+- [Studio bridge plugin source](studio-plugin/FairwellStudioPlugin.lua)
 - [Full Roblox API inventory](docs/ROBLOX_API_COVERAGE.md) — dataset scope, source provenance, coverage counts, restrictions, and refresh process.
 - [Engine type-difference report](data/roblox-engine-type-differences.json) — exact signature-label differences between the typed baseline and current Studio metadata.
 - [Engine API query tool](tools/api-compat/query-api.mjs) — inspect classes, inherited members, enums, official reference pages, and documentation coverage.
@@ -69,6 +71,7 @@ node tools/api-compat/editor-service.test.mjs
 node runtime/ui/geometry.test.mjs
 node runtime/ui/tree.test.mjs
 node runtime/ui/layout.test.mjs
+npm run test:studio-bridge
 node tools/api-compat/validate-api-dump.mjs
 ```
 
