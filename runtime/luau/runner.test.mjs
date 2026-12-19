@@ -115,6 +115,23 @@ assert(grid.CellPadding.X.Offset == 5 and grid.CellPadding.Y.Offset == 5)
 `);
 assert.equal(gridDefaults.ok, true, gridDefaults.error);
 
+
+const aspectSnapshot = await runLuau(`
+local gui = Instance.new("ScreenGui")
+gui.Parent = game:GetService("Players").LocalPlayer.PlayerGui
+local frame = Instance.new("Frame")
+frame.Size = UDim2.fromOffset(200, 200)
+frame.Parent = gui
+local constraint = Instance.new("UIAspectRatioConstraint")
+constraint.AspectRatio = 2
+constraint.Parent = frame
+`);
+assert.equal(aspectSnapshot.ok, true, aspectSnapshot.error);
+const aspectProps = aspectSnapshot.preview.roots[0].children[0].children[0].properties;
+assert.equal(aspectProps.AspectRatio, 2);
+assert.equal(aspectProps.AspectType.Name, "FitWithinMaxSize");
+assert.equal(aspectProps.DominantAxis.Name, "Width");
+
 const syntax = await runLuau("local =");
 assert.equal(syntax.ok, false);
 assert.match(syntax.error, /syntax|expected|local/i);
