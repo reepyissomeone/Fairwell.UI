@@ -51,6 +51,55 @@ Players.Loc
 assert.equal(stringCommentMarker.className, "Players");
 assert.ok(stringCommentMarker.results.some(item => item.name === "LocalPlayer"));
 
+
+const scopedShadowing = getCompletions(`
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+do
+  local player = Instance.new("Frame")
+  player.An
+end
+player:Ki
+`.trimEnd());
+assert.equal(scopedShadowing.className, "Player");
+assert.ok(scopedShadowing.results.some(item => item.name === "Kick"));
+
+const scopedFrame = getCompletions(`
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+do
+  local player = Instance.new("Frame")
+  player.An
+`.trimEnd());
+assert.equal(scopedFrame.className, "Frame");
+assert.ok(scopedFrame.results.some(item => item.name === "AnchorPoint"));
+
+const unknownShadowing = getCompletions(`
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+do
+  local player = nil
+  player.
+`.trimEnd());
+assert.equal(unknownShadowing.className, null);
+
+const typedParameter = getCompletions(`
+local function inspect(player: Player)
+  player:Ki
+end
+`.trimEnd());
+assert.equal(typedParameter.className, "Player");
+assert.ok(typedParameter.results.some(item => item.name === "Kick"));
+
+const statementBoundary = getCompletions(`
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local panel = Instance.new("Frame")
+panel.An
+`.trimEnd());
+assert.equal(statementBoundary.className, "Frame");
+assert.ok(statementBoundary.results.some(item => item.name === "AnchorPoint"));
+
 const enumCompletion = getCompletions("local input = Enum.UserInputType.Mouse");
 assert.equal(enumCompletion.kind, "enum");
 assert.ok(enumCompletion.results.some(item => item.Name === "MouseButton1"));
