@@ -33,5 +33,6 @@ jobs:
             echo "Open Cloud API snapshot is already current."
           else
             git commit -m "Refresh Roblox Open Cloud API snapshot"
+            git pull --rebase origin main
             git push
           fi
