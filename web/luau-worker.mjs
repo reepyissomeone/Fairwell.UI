@@ -1,7 +1,6 @@
-// luau-web 1.5.1 ships its browser WASM host with a guard that rejects
-// WorkerGlobalScope, even though its WEB host branch only needs fetch and has
-// no DOM dependency. Adapt the worker globals before importing the package so
-// it selects that browser host branch while execution remains worker-isolated.
+// luau-web's browser WASM host rejects WorkerGlobalScope, although its
+// WEB branch uses only fetch and has no DOM dependency. Adapt the worker globals
+// before loading the package so it selects the supported browser host branch.
 const workerGlobal = globalThis;
 if (typeof workerGlobal.window === "undefined") {
   workerGlobal.window = workerGlobal;
@@ -15,7 +14,27 @@ try {
   throw new Error("Unable to configure the Luau WebAssembly host for worker execution.");
 }
 
-const { LuauState } = await import("luau-web");
+// Force the Asyncify build during luau-web's feature detection. Its JSPI build
+// has a known protected-call inconsistency in current upstream releases.
+const originalWebAssembly = globalThis.WebAssembly;
+const asyncifyWebAssembly = new Proxy(originalWebAssembly, {
+  has(target, property) {
+    if (property === "Suspending" || property === "promising") return false;
+    return Reflect.has(target, property);
+  },
+  get(target, property) {
+    const value = Reflect.get(target, property, target);
+    return typeof value === "function" ? value.bind(target) : value;
+  }
+});
+let LuauState;
+try {
+  globalThis.WebAssembly = asyncifyWebAssembly;
+  ({ LuauState } = await import("luau-web"));
+} finally {
+  globalThis.WebAssembly = originalWebAssembly;
+}
+
 import shimSource from "../runtime/luau/roblox-shim.luau?raw";
 
 self.addEventListener("message", async (event) => {
@@ -38,16 +57,16 @@ self.addEventListener("message", async (event) => {
     }
   };
 
+  let state;
   try {
-    const state = await LuauState.createAsync({
+    state = await LuauState.createAsync({
       print: (...values) => writeOutput(values),
       warn: (...values) => writeOutput(["[WARN]", ...values])
     });
     const bootstrap = state.loadstring(shimSource, "@FairwellRobloxCompat", true);
     await bootstrap();
 
-    // Tell the host that WASM initialization and the compatibility bootstrap
-    // are complete. The host now starts the separate script execution deadline.
+    // The host starts the user-script execution deadline only after this signal.
     self.postMessage({ type: "ready" });
 
     const chunk = state.loadstring(source, "FairwellWebScript", true);
@@ -57,11 +76,12 @@ self.addEventListener("message", async (event) => {
     const snapshotValues = await snapshotChunk();
     const preview = JSON.parse(snapshotValues[0]);
     self.postMessage({ ok: true, output, values, preview, truncated });
-    state.destroy();
   } catch (error) {
     self.postMessage({
       ok: false, output, values: [], preview: { roots: [] }, truncated,
       error: error instanceof Error ? error.message : String(error)
     });
+  } finally {
+    if (state && !state.destroyed) state.destroy();
   }
 });
