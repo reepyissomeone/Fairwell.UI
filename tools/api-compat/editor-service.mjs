@@ -358,11 +358,13 @@ export function getSignatureHelp(source, cursorOffset = source.length, options =
     defaultValue: parameter.Default ?? null,
     description: parameter.Description ?? null
   }));
+  const baselineReturnTypes = Array.isArray(member.ReturnType) ? member.ReturnType : member.ReturnType ? [member.ReturnType] : [];
   const signature = {
     label: `${className}${separator}${memberName}(${parameters.map(parameter => `${parameter.name}: ${parameter.type}${parameter.optional ? "?" : ""}`).join(", ")})`,
     parameters,
-    returnType: member.ReturnType?.Name ?? member.ReturnType?.Category ?? "unknown",
-    returnTypes: member.ApiDump2ReturnTypes ?? member.ReturnTypes ?? (member.ReturnType ? [member.ReturnType] : []),
+    returnType: baselineReturnTypes[0]?.Name ?? baselineReturnTypes[0]?.Category ?? "unknown",
+    returnTypes: baselineReturnTypes.length ? baselineReturnTypes : (member.ApiDump2ReturnTypes ?? member.ReturnTypes ?? []),
+    apiDump2ReturnTypes: member.ApiDump2ReturnTypes ?? [],
     tags: Array.isArray(member.Tags) ? member.Tags : [],
     isPublic: member.IsPublic ?? null,
     isUserFacing: member.IsUserFacing ?? null,
@@ -403,7 +405,8 @@ export function getHoverInfo(source, cursorOffset = source.length, options = {})
   const member = resolveMember(className, memberName);
   if (!member) return { kind: "none" };
   const access = getMemberAccess(member, options.context ?? "unknown");
-  const type = member.MemberType === "Property" ? member.ValueType : member.ReturnType;
+  const baselineReturnTypes = Array.isArray(member.ReturnType) ? member.ReturnType : member.ReturnType ? [member.ReturnType] : [];
+  const type = member.MemberType === "Property" ? member.ValueType : baselineReturnTypes[0] ?? null;
   return {
     kind: "hover",
     receiver,
@@ -414,7 +417,8 @@ export function getHoverInfo(source, cursorOffset = source.length, options = {})
     definedOn: member.DefinedOn ?? className,
     valueType: member.MemberType === "Property" ? type ?? null : null,
     returnType: member.MemberType === "Function" ? type ?? null : null,
-    returnTypes: member.MemberType === "Function" ? (member.ApiDump2ReturnTypes ?? member.ReturnTypes ?? (member.ReturnType ? [member.ReturnType] : [])) : [],
+    returnTypes: member.MemberType === "Function" ? (baselineReturnTypes.length ? baselineReturnTypes : (member.ApiDump2ReturnTypes ?? member.ReturnTypes ?? [])) : [],
+    apiDump2ReturnTypes: member.MemberType === "Function" ? (member.ApiDump2ReturnTypes ?? []) : [],
     parameters: (member.Parameters ?? []).map(parameter => ({
       name: parameter.Name,
       type: parameter.Type ?? null,
