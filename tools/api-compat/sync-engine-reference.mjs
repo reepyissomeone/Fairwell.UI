@@ -113,13 +113,14 @@ manifest.coverageNotes = {
   openCloud: "Open Cloud is cataloged separately from Engine APIs."
 };
 
-// Remove the previous partial reference bundles only after every current page was fetched and written.
+// Remove old partial bundles and stale generated shards only after every current page was fetched and written.
 for (const name of fs.readdirSync(dataDir)) {
-  if (/^roblox-datatypes-reference-\d+\.json$/.test(name) ||
-      /^roblox-datatypes-globals-libraries-reference-\d+\.json$/.test(name) ||
-      /^roblox-libraries-reference-\d+\.json$/.test(name)) {
-    fs.rmSync(path.join(dataDir, name));
-  }
+  const isOldBundle = /^roblox-datatypes-reference-\d+\.json$/.test(name) ||
+    /^roblox-datatypes-globals-libraries-reference-\d+\.json$/.test(name) ||
+    /^roblox-libraries-reference-\d+\.json$/.test(name);
+  const isStaleShard = /^roblox-engine-reference-(classes|datatypes|enums|globals|libraries)-\d+\.json$/.test(name) &&
+    !referenceFiles.includes(`data/${name}`);
+  if (isOldBundle || isStaleShard) fs.rmSync(path.join(dataDir, name));
 }
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
 console.log(`Bundled ${contents.size} official Engine reference pages from ${commit.sha}: ${categories.map(category => `${category}=${grouped[category].length}`).join(", ")}.`);
