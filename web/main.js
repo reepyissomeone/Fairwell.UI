@@ -25,6 +25,11 @@ panel.Position = UDim2.new(0.5, -160, 0.5, -90)
 panel.BackgroundColor3 = Color3.fromRGB(10, 24, 48)
 panel.Parent = screen
 
+local layout = Instance.new("UIListLayout")
+layout.Padding = UDim.new(0, 8)
+layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+layout.Parent = panel
+
 local title = Instance.new("TextLabel")
 title.Name = "Title"
 title.Text = "Fairwell Luau is running"
@@ -35,7 +40,6 @@ title.Parent = panel
 local button = Instance.new("TextButton")
 button.Name = "Action"
 button.Text = "Preview button"
-button.Position = UDim2.new(0, 16, 0, 70)
 button.Size = UDim2.new(0, 180, 0, 36)
 button.Parent = panel
 
