@@ -5,7 +5,7 @@
 **Dump commit date:** 2026-12-14  
 **Official Creator Docs snapshot:** 2026-12-18
 
-This inventory is the broadest engine-level API snapshot currently stored in Fairwell.UI. It combines the full Studio API dump with the official Creator Hub reference index.
+This inventory describes the broadest engine-level API snapshot currently stored in Fairwell.UI. It combines the full Studio API dump with the official Creator Hub reference index. The snapshot remains pinned to the source versions listed below; it is not a live API feed.
 
 ## Dataset
 
@@ -13,6 +13,8 @@ This inventory is the broadest engine-level API snapshot currently stored in Fai
 - [API manifest](../data/roblox-engine-api-manifest.json) — class and enum name indexes, public documentation category indexes, source provenance, and coverage counts.
 - [Query tool](../tools/api-compat/query-api.mjs) — inspect classes, inherited members, enums, or search the catalog.
 - [Validator](../tools/api-compat/validate-api-dump.mjs) — checks structural integrity and snapshot counts.
+- [API reference guide](API_REFERENCE_GUIDE.md) — explains API families, security interpretation, and query commands.
+- [Reference data schema](REFERENCE_DATA_SCHEMA.md) — documents the JSON structures and metadata fields.
 
 ## Coverage in the stored Full API Dump
 
@@ -91,6 +93,10 @@ node tools/api-compat/validate-api-dump.mjs
 - `RunContext` and replication behavior: client, server, and plugin execution are different environments.
 
 Do not turn restricted or hidden engine members into Fairwell-exposed APIs just because they appear in a full dump.
+
+## How to use this inventory
+
+Use the [API reference guide](API_REFERENCE_GUIDE.md) to query classes, inherited members, enums, datatypes, globals, libraries, and Open Cloud operations. Use the [reference data schema](REFERENCE_DATA_SCHEMA.md) when writing tools that consume the stored JSON. The [compatibility engine](API_COMPATIBILITY_ENGINE.md) and [editor service](LUAU_EDITOR_SERVICE.md) consume selected parts of the Studio dump; they do not expose every documented API as an implemented runtime feature.
 
 ## Provenance and limitations
 
