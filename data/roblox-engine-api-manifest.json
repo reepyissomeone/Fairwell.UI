@@ -3037,7 +3037,7 @@
     "threadSafety": "ThreadSafety metadata must be respected by parallel Luau/Actor execution.",
     "releaseState": "Ephemeral methods can change or be removed without the normal deprecation guarantee; surface ReleaseState and ReplacedWith metadata.",
     "scriptability": "IsPublic, IsUserFacing, IsScriptable, and IsScriptCreatable are distinct metadata signals and must not be conflated.",
-    "signaturePrecedence": "The current API-Dump-2 snapshot uses different primary/return type labels for 364 members, including renamed aliases and broader Instance/Object types. Keep the more specific Full-API-Dump signatures until each difference is verified against official Creator reference documentation or a newer precise source."
+    "signaturePrecedence": "The current API-Dump-2 snapshot uses different primary/return type labels for 363 members and parameter type labels for 567 arguments, including renamed aliases and broader Instance/Object types. Its argument entries omit parameter names. Retain precise Full-API-Dump primary and parameter signatures while preserving the complete API-Dump-2 return list separately."
   },
   "referenceFiles": [
     "data/roblox-engine-reference-classes-01.json",
@@ -3099,7 +3099,7 @@
     "libraries": "All 11 official library reference YAML pages are bundled.",
     "enums": "All 522 official public enum reference YAML pages are bundled; the Studio dump separately contains 682 enum definitions and 3952 enum items.",
     "openCloud": "Open Cloud is cataloged separately from Engine APIs.",
-    "fullApiDump": "The Full-API-Dump supplies typed class/member signatures and enum names; the current API-Dump-2 overlay adds public/user-facing/scriptable flags, capabilities, replication, serialization, simulation access, deprecation, replacement, and ephemeral release state.",
+    "fullApiDump": "The Full-API-Dump supplies precise named parameter and primary return signatures; API-Dump-2 supplies current visibility, scriptability, capability, replication, serialization, simulation, deprecation, replacement, and ephemeral metadata. API-Dump-2 argument entries omit parameter names, and its full return-type lists are preserved separately as ApiDump2ReturnTypes.",
     "classes": "All 649 official public Engine class reference YAML pages are bundled."
   },
   "typeComparison": {
@@ -3108,7 +3108,7 @@
     "primaryTypeDifferences": 363,
     "parameterTypeDifferences": 567,
     "returnArityDifferences": 4,
-    "note": "Primary types are retained from the precise Full-API-Dump; API-Dump-2 return lists are preserved separately so additional tuple return values are not lost.",
+    "note": "Primary and parameter names/types are retained from the precise Full-API-Dump because API-Dump-2 argument entries omit names and may generalize types; complete API-Dump-2 return lists are preserved separately so additional tuple return values are not lost.",
     "referenceAudit": {
       "primary": {
         "statuses": {
