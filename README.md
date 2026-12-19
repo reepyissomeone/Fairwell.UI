@@ -15,6 +15,7 @@ A reusable UI library and Roblox API tooling foundation for Fairwell projects. T
 - [Machine-readable client API index](data/client-api-index.json) — compact structured starter index.
 - [Open Cloud snapshot sync](tools/api-compat/sync-open-cloud.mjs) — refreshes the official OpenAPI document and manifest.
 - [Studio Engine API sync](tools/api-compat/sync-engine-api.mjs) — merges current visibility, scriptability, capability, and release-state metadata without losing precise typed signatures.
+- [Official Engine reference sync](tools/api-compat/sync-engine-reference.mjs) — bundles every public class, datatype, enum, global, and library reference page from Creator Docs.
 
 ## UI runtime foundation
 
