@@ -70,6 +70,22 @@ function updateCount() { sourceCount.textContent = `${editor.value.length.toLoca
 updateCount();
 editor.addEventListener("input", updateCount);
 
+function insertAtSelection(value, selectInside = false) {
+  const start = editor.selectionStart;
+  const end = editor.selectionEnd;
+  editor.setRangeText(value, start, end, "end");
+  if (selectInside) editor.setSelectionRange(start + 1, start + value.length - 1);
+  updateCount();
+  editor.focus();
+}
+
+document.querySelectorAll("[data-editor-insert]").forEach(button => {
+  button.addEventListener("click", () => insertAtSelection(button.dataset.editorInsert));
+});
+document.querySelectorAll("[data-editor-pair]").forEach(button => {
+  button.addEventListener("click", () => insertAtSelection(button.dataset.editorPair, true));
+});
+
 function appendOutput(lines) {
   output.textContent = lines.length ? lines.join("\n") : "(no output)";
 }
