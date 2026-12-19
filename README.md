@@ -1,37 +1,72 @@
 # Fairwell.UI
 
-A reusable UI library for Fairwell projects, with an initial focus on Roblox-style interfaces and compatibility documentation.
+A reusable UI library and Roblox API tooling foundation for Fairwell projects. The current repository focuses on a pinned Roblox API knowledge base, Luau editor assistance, and conservative API compatibility analysis. It is not a Roblox executor or a complete Roblox runtime.
 
-## Documentation
+## Start here
 
-- [Fairwell Client API Database](docs/CLIENT_API_DATABASE.md) — catalog of official Roblox client APIs, execution contexts, compatibility labels, and security boundaries.
-- [Client API Research Notes](docs/CLIENT_API_RESEARCH.md) — deeper research findings, behavior details, design implications, and a compatibility test matrix.
-- [Machine-readable API index](data/client-api-index.json) — structured starter index for tooling.
-- [API Compatibility Engine](docs/API_COMPATIBILITY_ENGINE.md) — database-backed Luau source checker, bounded type inference, CLI, rule catalog, and tests.
-- [Luau Editor Service](docs/LUAU_EDITOR_SERVICE.md) — context-aware API and enum completions plus source-ranged diagnostics.\n- [Roblox API autocomplete](tools/api-compat/autocomplete.mjs) — prefix suggestions for inherited class members and enum items.
-- [Full Roblox API Inventory](docs/ROBLOX_API_COVERAGE.md) — full Studio API dump, public reference index, query tool, and coverage notes.
-- [Full API dump](data/roblox-engine-full-api-dump.json) — structured classes, members, enums, signatures, security, capabilities, and thread-safety metadata.
-- [API manifest](data/roblox-engine-api-manifest.json) — class/enum indexes, public reference category names, and provenance.
-- [Roblox Open Cloud OpenAPI specification](data/roblox-open-cloud-openapi.json) — 1,184 documented operations and 2,063 schemas.
-- [Open Cloud endpoint manifest](data/roblox-open-cloud-api-manifest.json) and [query tool](tools/api-compat/query-open-cloud.mjs).
-- [Official data type references](data/roblox-datatypes-reference-01.json) (parts [2](data/roblox-datatypes-reference-02.json), [3](data/roblox-datatypes-reference-03.json), and [remaining types/globals/libraries](data/roblox-datatypes-globals-libraries-reference-01.json), [libraries](data/roblox-libraries-reference-02.json)).
+- [Full Roblox API inventory](docs/ROBLOX_API_COVERAGE.md) — dataset scope, source provenance, coverage counts, restrictions, and refresh process.
+- [API reference guide](docs/API_REFERENCE_GUIDE.md) — how the stored Engine, datatype, global, library, and Open Cloud references fit together.
+- [Client API database](docs/CLIENT_API_DATABASE.md) — client/server/plugin context, security boundaries, and compatibility labels.
+- [Client API research notes](docs/CLIENT_API_RESEARCH.md) — behavior findings and implementation implications.
+- [API compatibility engine](docs/API_COMPATIBILITY_ENGINE.md) — diagnostic rules, inference behavior, CLI, output contract, and limitations.
+- [Luau editor service](docs/LUAU_EDITOR_SERVICE.md) — completions, diagnostics, signature help, and hover information.
+- [Machine-readable client API index](data/client-api-index.json) — compact structured starter index.
 
-## Run the compatibility checker
+## Stored reference data
 
-Requires Node.js 18 or newer. From the repository root:
+| Dataset | File | Purpose |
+|---|---|---|
+| Studio Full API Dump | `data/roblox-engine-full-api-dump.json` | Classes, members, signatures, enums, security, capabilities, and thread-safety metadata |
+| Engine API manifest | `data/roblox-engine-api-manifest.json` | Name indexes, official reference categories, provenance, and counts |
+| Official Engine datatype references | `data/roblox-datatypes-reference-01.json` through `03.json` | Data type reference pages |
+| Official globals and libraries | `data/roblox-datatypes-globals-libraries-reference-01.json`, `data/roblox-libraries-reference-02.json` | Global and library reference pages |
+| Open Cloud OpenAPI | `data/roblox-open-cloud-openapi.json` | Published Open Cloud paths, operations, schemas, auth declarations, and scopes |
+| Open Cloud manifest | `data/roblox-open-cloud-api-manifest.json` | Searchable operation index |
+
+The Studio dump and official public Creator Hub reference are different scopes. The dump includes hidden, internal, deprecated, and restricted metadata; its presence does not make a member publicly scriptable.
+
+## Run the tools
+
+Requires Node.js 18 or newer. Run commands from the repository root.
 
 ```sh
+# Run analyzer and editor-service regression suites
 node tools/api-compat/test.mjs
+node tools/api-compat/editor-service.test.mjs
+
+# Validate the pinned Studio API dump and manifest
+node tools/api-compat/validate-api-dump.mjs
+
+# Query Engine API data
+node tools/api-compat/query-api.mjs class UserInputService
+node tools/api-compat/query-api.mjs class ScreenGui --inherited
+node tools/api-compat/query-api.mjs enum UserInputType
+node tools/api-compat/query-api.mjs datatype CFrame
+node tools/api-compat/query-api.mjs global LuaGlobals
+node tools/api-compat/query-api.mjs library task
+node tools/api-compat/query-api.mjs search TouchEnabled
+
+# Query Open Cloud operations
+node tools/api-compat/query-open-cloud.mjs search "data store"
+node tools/api-compat/query-open-cloud.mjs tag Assets
+node tools/api-compat/query-open-cloud.mjs path "/cloud/v2/universes"
+
+# API-backed autocomplete
 node tools/api-compat/autocomplete.mjs members Frame an
 node tools/api-compat/autocomplete.mjs enum UserInputType Mouse
-node tools/api-compat/validate-api-dump.mjs
-node tools/api-compat/query-api.mjs class UserInputService --inherited
-node tools/api-compat/query-api.mjs datatype CFrame
-node tools/api-compat/query-open-cloud.mjs search "data store"
+
+# Analyze a Luau file in a declared execution context
 node tools/api-compat/index.mjs path/to/script.lua --context client
+node tools/api-compat/index.mjs path/to/script.lua --context client --json
 ```
 
-## Status
+## Current implementation status
 
-The API catalog is a pinned research baseline. The compatibility checker resolves inherited class members, inspects security and deprecation metadata, and performs bounded type inference from class annotations, Instance.new(), service aliases, and simple property-return expressions. It checks missing required method arguments and obvious primitive literal mismatches, and exposes member and enum autocomplete. It remains a lexical analyzer, not a full Luau parser, type checker, or Roblox emulator. Entries marked `planned` are not implemented or tested runtime features. Only mark an API `supported` after adding a working implementation and Roblox-side tests.
+The repository currently provides:
+- A pinned Studio API metadata database with inherited member lookup.
+- API class, enum, datatype, global, library, and Open Cloud query tools.
+- Prefix autocomplete for inherited class members and enum items.
+- Editor completions, source-ranged diagnostics, signature help, and hover information.
+- A conservative analyzer for selected execution-context mistakes, restricted/deprecated members, unknown members/classes, missing required arguments, primitive argument mismatches, and statically known class argument mismatches.
 
+The analyzer performs bounded static inference; it does not execute scripts and is not a full Luau parser or type checker. The API catalogue is a specification and research baseline, not proof of runtime support. Entries marked planned are not implemented runtime features. Only label an API supported after its behavior is implemented and tested in the relevant Fairwell runtime.
