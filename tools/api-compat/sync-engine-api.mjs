@@ -181,6 +181,8 @@ manifest.sources.fullApiDump = {
   path: sourcePath,
   note: "Third-party automated mirror of Roblox Studio's API-Dump-2 output; not a Roblox-operated repository. This source adds explicit public, user-facing, scriptable, replication, serialization, capability, and release-state metadata."
 };
+manifest.fullDumpClassNames = classes.map(cls => cls.Name).sort();
+manifest.fullDumpEnumNames = enums.map(en => en.Name).sort();
 manifest.counts.fullDump = {
   classes: classes.length,
   enums: enums.length,
