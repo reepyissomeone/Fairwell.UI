@@ -58,6 +58,9 @@ The member query supports exact or partial filters over the stored member metada
 
 ```sh
 node tools/api-compat/query-api.mjs members --class DataStore --security RobloxScriptSecurity
+node tools/api-compat/query-api.mjs members --class-user-facing true
+node tools/api-compat/query-api.mjs members --class-public true
+node tools/api-compat/query-api.mjs members --class-creatable true
 node tools/api-compat/query-api.mjs members --tag NotScriptable
 node tools/api-compat/query-api.mjs members --capability Assistant
 node tools/api-compat/query-api.mjs members --write-capability InternalTest
