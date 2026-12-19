@@ -1,4 +1,5 @@
 import shimSource from "../runtime/luau/roblox-shim.luau?raw";
+import { serializeWorld } from "../runtime/world/snapshot.mjs";
 
 self.addEventListener("message", async (event) => {
   const { source, maxOutputBytes = 65536, inputCapabilities = {} } = event.data ?? {};
@@ -79,7 +80,10 @@ self.addEventListener("message", async (event) => {
     const snapshotChunk = state.loadstring("return __fairwellSnapshot()", "@FairwellSnapshot", true);
     const snapshotValues = await snapshotChunk();
     const preview = JSON.parse(snapshotValues[0]);
-    self.postMessage({ ok: true, output, values, preview, truncated });
+    const worldChunk = state.loadstring("return __fairwellWorldSnapshot()", "@FairwellWorldSnapshot", true);
+    const worldValues = await worldChunk();
+    const world = serializeWorld(JSON.parse(worldValues[0]));
+    self.postMessage({ ok: true, output, values, preview, world, truncated });
   } catch (error) {
     self.postMessage({
       ok: false, output, values: [], preview: { roots: [] }, truncated,
