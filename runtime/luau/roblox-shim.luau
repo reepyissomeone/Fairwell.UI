@@ -232,6 +232,19 @@ function Instance.new(className, parent)
         instance._props.ScrollingEnabled = true
         instance._props.ScrollBarThickness = 12
     end
+    if className == "Part" or className == "MeshPart" then
+        instance._props.Size = Vector3.new(4, 1, 2)
+        instance._props.Position = Vector3.zero
+        instance._props.CFrame = CFrame.new()
+        instance._props.Color = Color3.new(0.639, 0.635, 0.647)
+        instance._props.Anchored = false
+        instance._props.Transparency = 0
+        instance._props.Material = Enum.Material.Plastic
+        instance._props.CanCollide = true
+        instance._props.CanTouch = true
+        instance._props.CanQuery = true
+        instance._props.CastShadow = true
+    end
     if className == "UIGridLayout" then
         instance._props.FillDirection = Enum.FillDirection.Horizontal
         instance._props.FillDirectionMaxCells = 0
@@ -433,7 +446,8 @@ local function encodeInstance(instance)
         "CornerRadius", "Color", "Thickness", "Transparency",
         "AspectRatio", "AspectType", "DominantAxis",
         "CanvasSize", "CanvasPosition", "ScrollingDirection", "ScrollingEnabled", "ScrollBarThickness",
-        "MinSize", "MaxSize"
+        "MinSize", "MaxSize", "CFrame", "Anchored", "Material", "CanCollide",
+        "CanTouch", "CanQuery", "CastShadow", "Orientation"
     }
     for _, propertyName in ipairs(propertyNames) do
         local value = instance[propertyName]
@@ -467,6 +481,8 @@ encodeJson = function(value)
     elseif typeName == "Color3" then
         return '{"__type":"Color3","R":' .. encodeJson(value.R) ..
             ',"G":' .. encodeJson(value.G) .. ',"B":' .. encodeJson(value.B) .. '}'
+    elseif typeName == "CFrame" then
+        return '{"__type":"CFrame","Position":' .. encodeJson(value.Position) .. '}'
     elseif typeName == "EnumItem" then
         return '{"__type":"EnumItem","Name":' .. jsonString(value.Name) ..
             ',"Value":' .. encodeJson(value.Value) .. ',"EnumType":' .. jsonString(value.EnumType.Name) .. '}'
@@ -485,3 +501,35 @@ function __fairwellSnapshot()
     end
     return '{"roots":[' .. table.concat(roots, ",") .. ']}'
 end
+local function encodeWorldInstance(instance)
+    if not instance:IsA("Model") and not instance:IsA("BasePart") then return nil end
+    local properties = {}
+    local propertyNames = {
+        "Name", "Size", "Position", "CFrame", "Color", "Transparency", "Anchored",
+        "Material", "CanCollide", "CanTouch", "CanQuery", "CastShadow", "Orientation"
+    }
+    for _, propertyName in ipairs(propertyNames) do
+        local value = instance[propertyName]
+        if value ~= nil then
+            table.insert(properties, jsonString(propertyName) .. ":" .. encodeJson(value))
+        end
+    end
+    local children = {}
+    for _, child in ipairs(instance:GetChildren()) do
+        local encoded = encodeWorldInstance(child)
+        if encoded then table.insert(children, encoded) end
+    end
+    return '{"className":' .. jsonString(instance.ClassName) ..
+        ',"properties":{' .. table.concat(properties, ",") ..
+        '},"children":[' .. table.concat(children, ",") .. ']}'
+end
+
+function __fairwellWorldSnapshot()
+    local roots = {}
+    for _, child in ipairs(workspace:GetChildren()) do
+        local encoded = encodeWorldInstance(child)
+        if encoded then table.insert(roots, encoded) end
+    end
+    return '{"roots":[' .. table.concat(roots, ",") .. ']}'
+end
+
