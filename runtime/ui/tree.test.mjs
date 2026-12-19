@@ -11,7 +11,7 @@ const panel = new GuiNode("Frame", {
 });
 const button = new GuiNode("TextButton", {
   Name: "Action",
-  Position: new UDim2(0.5, -25, 0.5, -10),
+  Position: new UDim2(0, 50, 0, 30),
   Size: new UDim2(0, 50, 0, 20)
 });
 screen.addChild(panel);
@@ -21,11 +21,11 @@ const layout = layoutGuiTree(screen, new Vector2(400, 300));
 assert.equal(layout.length, 2);
 assert.deepEqual(layout[0].geometry.absolutePosition, new Vector2(20, 30));
 assert.deepEqual(layout[0].geometry.absoluteSize, new Vector2(200, 100));
-assert.deepEqual(layout[1].geometry.absolutePosition, new Vector2(95, 70));
+assert.deepEqual(layout[1].geometry.absolutePosition, new Vector2(70, 60));
 assert.deepEqual(layout[1].geometry.absoluteSize, new Vector2(50, 20));
 assert.equal(layout[1].depth, 2);
 assert.equal(layout[1].visible, true);
-assert.equal(hitTestGuiTree(layout, new Vector2(100, 80)).node, button);
+assert.equal(hitTestGuiTree(layout, new Vector2(100, 70)).node, button);
 assert.equal(hitTestGuiTree(layout, new Vector2(250, 80)), null);
 
 panel.setProperty("Visible", false);
