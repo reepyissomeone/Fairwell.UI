@@ -88,6 +88,7 @@ function documentedParameterType(yaml, className, memberName, parameterName) {
 function statusFor(referenceType, baseline, current) {
   if (!referenceType) return "not-documented";
   const comparableType = referenceType.endsWith("?") ? referenceType.slice(0, -1) : referenceType;
+  if (comparableType.toLowerCase() === "tuple") return "tuple-documented";
   if (comparableType === baseline) return "baseline-matches";
   if (comparableType === current) return "current-matches";
   return "matches-neither";
