@@ -1,6 +1,6 @@
 # Fairwell Client API Database
 
-**Status:** Initial catalog  
+**Status:** Curated client-context guide  
 **Scope:** Official Roblox engine APIs usable from client-side experience code, plus compatibility notes for Fairwell tooling.  
 **Last reviewed:** 2026-12-18
 
@@ -149,7 +149,15 @@ Fairwell should classify these as **nonstandard / unsupported dependencies** rat
 | Context-restricted | Valid only in specific Roblox execution contexts or permissions. |
 | Deprecated | Roblox marks the member or pattern as deprecated; prefer its documented replacement. |
 
-**Current baseline:** All APIs in this initial document are research/catalog entries. They are not claims of completed ScriptBench runtime support.
+**Current baseline:** All APIs in this guide are research/catalog entries. They are not claims of completed ScriptBench runtime support. This is a curated client-context guide, not an exhaustive class/member listing. For the complete stored Studio dump, public Creator Hub reference index, Open Cloud specification, counts, provenance, and query commands, see [Full Roblox API Inventory](ROBLOX_API_COVERAGE.md) and [API Reference Guide](API_REFERENCE_GUIDE.md). The machine-readable dataset also includes many Studio-only, hidden, deprecated, non-scriptable, and restricted members; these must not be promoted into ordinary client APIs.
+
+## Related reference documentation
+
+- [Full Roblox API inventory](ROBLOX_API_COVERAGE.md)
+- [API reference guide](API_REFERENCE_GUIDE.md)
+- [Reference data schema](REFERENCE_DATA_SCHEMA.md)
+- [API compatibility engine and diagnostic rules](API_COMPATIBILITY_ENGINE.md)
+- [Luau editor service](LUAU_EDITOR_SERVICE.md)
 
 ## Official references
 
