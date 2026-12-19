@@ -7,7 +7,7 @@ import { join } from "node:path";
 const directory = await mkdtemp(join(tmpdir(), "fairwell-luau-"));
 const script = join(directory, "cli-test.luau");
 try {
-  await writeFile(script, 'print("CLI works")\\nreturn 42', "utf8");
+  await writeFile(script, 'print("CLI works")\nreturn 42', "utf8");
   const run = spawnSync(process.execPath, ["runtime/luau/cli.mjs", script], { encoding: "utf8" });
   assert.equal(run.status, 0, run.stderr);
   assert.match(run.stdout, /CLI works/);
