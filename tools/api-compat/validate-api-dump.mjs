@@ -10,6 +10,11 @@ assert.equal(dump.Classes.length, manifest.counts.fullDump.classes, "Engine API 
 assert.equal(dump.Enums.length, manifest.counts.fullDump.enums, "Engine API enum count does not match the manifest.");
 assert.equal(dump.Classes.reduce((n, c) => n + c.Members.length, 0), manifest.counts.fullDump.members, "Engine API member count does not match the manifest.");
 assert.equal(dump.Enums.reduce((n, e) => n + e.Items.length, 0), manifest.counts.fullDump.enumItems, "Engine API enum item count does not match the manifest.");
+const typeDifferences = JSON.parse(fs.readFileSync(path.join(root, "data/roblox-engine-type-differences.json"), "utf8"));
+assert.equal(typeDifferences.primaryTypeDifferences.length, manifest.typeComparison.primaryTypeDifferences, "Primary type difference count does not match the manifest.");
+assert.equal(typeDifferences.parameterTypeDifferences.length, manifest.typeComparison.parameterTypeDifferences, "Parameter type difference count does not match the manifest.");
+assert.equal(typeDifferences.baseline.commit, manifest.typeComparison.baselineCommit);
+assert.equal(typeDifferences.currentMetadata.commit, manifest.typeComparison.currentMetadataCommit);
 assert.equal(new Set(dump.Classes.map(c => c.Name)).size, dump.Classes.length, "Duplicate class names.");
 assert.equal(new Set(dump.Enums.map(e => e.Name)).size, dump.Enums.length, "Duplicate enum names.");
 const classMap = new Map(dump.Classes.map(c => [c.Name, c]));
