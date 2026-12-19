@@ -136,6 +136,8 @@ export function renderWorld(snapshot, canvas, options = {}) {
   const colorLocation = gl.getUniformLocation(program, "uColor");
   const camera = { yaw: 0.75, pitch: 0.55, distance: 24, target: [0, 0, 0] };
   let dragging = false, previousX = 0, previousY = 0, disposed = false;
+  const activePointers = new Map();
+  let pinchStartDistance = 0, pinchStartZoom = camera.distance;
 
   const render = () => {
     if (disposed) return;
@@ -159,20 +161,47 @@ export function renderWorld(snapshot, canvas, options = {}) {
       gl.drawArrays(gl.TRIANGLES, 0, 36);
     }
   };
-  const onPointerDown = event => { dragging = true; previousX = event.clientX; previousY = event.clientY; canvas.setPointerCapture?.(event.pointerId); };
+  const pointerDistance = () => {
+    const points = [...activePointers.values()];
+    return points.length < 2 ? 0 : Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y);
+  };
+  const onPointerDown = event => {
+    activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    canvas.setPointerCapture?.(event.pointerId);
+    if (activePointers.size === 1) {
+      dragging = true; previousX = event.clientX; previousY = event.clientY;
+    } else if (activePointers.size === 2) {
+      dragging = false; pinchStartDistance = pointerDistance(); pinchStartZoom = camera.distance;
+    }
+  };
   const onPointerMove = event => {
+    if (!activePointers.has(event.pointerId)) return;
+    activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (activePointers.size >= 2) {
+      const distance = pointerDistance();
+      if (pinchStartDistance > 0 && distance > 0) camera.distance = Math.max(3, Math.min(2_000, pinchStartZoom * pinchStartDistance / distance));
+      render(); return;
+    }
     if (!dragging) return;
     camera.yaw -= (event.clientX - previousX) * 0.008;
     camera.pitch = Math.max(-1.45, Math.min(1.45, camera.pitch + (event.clientY - previousY) * 0.008));
     previousX = event.clientX; previousY = event.clientY; render();
   };
-  const onPointerUp = () => { dragging = false; };
+  const onPointerUp = event => {
+    activePointers.delete(event.pointerId);
+    if (activePointers.size === 1) {
+      const remaining = [...activePointers.values()][0];
+      previousX = remaining.x; previousY = remaining.y; dragging = true;
+    } else dragging = false;
+  };
   const onWheel = event => { event.preventDefault(); camera.distance = Math.max(3, Math.min(2_000, camera.distance * Math.exp(event.deltaY * 0.001))); render(); };
   canvas.addEventListener("pointerdown", onPointerDown);
   canvas.addEventListener("pointermove", onPointerMove);
   canvas.addEventListener("pointerup", onPointerUp);
   canvas.addEventListener("pointercancel", onPointerUp);
   canvas.addEventListener("wheel", onWheel, { passive: false });
+  const resizeObserver = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(render);
+  resizeObserver?.observe(canvas);
   render();
   return {
     render,
@@ -184,6 +213,8 @@ export function renderWorld(snapshot, canvas, options = {}) {
       canvas.removeEventListener("pointerup", onPointerUp);
       canvas.removeEventListener("pointercancel", onPointerUp);
       canvas.removeEventListener("wheel", onWheel);
+      resizeObserver?.disconnect();
+      activePointers.clear();
       gl.deleteBuffer(buffer); gl.deleteProgram(program); gl.deleteShader(vertex); gl.deleteShader(fragment);
     },
     camera
