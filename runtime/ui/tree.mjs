@@ -120,9 +120,8 @@ export function layoutGuiTree(screenGui, viewportSize) {
       anchorPoint: node.properties.AnchorPoint
     });
     const visible = parentVisible && node.properties.Visible;
-    const clipRect = node.properties.ClipsDescendants
-      ? intersectRectangles(inheritedClip, geometry)
-      : inheritedClip;
+    const visibleRect = intersectRectangles(inheritedClip, geometry);
+    const childClip = node.properties.ClipsDescendants ? visibleRect : inheritedClip;
     const record = Object.freeze({
       node,
       className: node.className,
@@ -130,12 +129,12 @@ export function layoutGuiTree(screenGui, viewportSize) {
       visible,
       depth,
       zIndex: node.properties.ZIndex,
-      clipRect,
-      clippedOut: clipRect.isEmpty
+      clipRect: visibleRect,
+      clippedOut: visibleRect.isEmpty
     });
     records.push(record);
     for (const child of node.children) {
-      visit(child, geometry, clipRect, visible, depth + 1);
+      visit(child, geometry, childClip, visible, depth + 1);
     }
   };
 
