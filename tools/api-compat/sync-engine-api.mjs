@@ -215,7 +215,7 @@ manifest.typeComparison = {
   primaryTypeDifferences: primaryTypeDifferences.length,
   parameterTypeDifferences: parameterTypeDifferences.length,
   returnArityDifferences: returnArityDifferences.length,
-  note: "Primary types are retained from the precise Full-API-Dump; API-Dump-2 return lists are preserved separately so additional tuple return values are not lost."
+  note: "Primary and parameter names/types are retained from the precise Full-API-Dump because API-Dump-2 argument entries omit names and may generalize types; complete API-Dump-2 return lists are preserved separately so additional tuple return values are not lost."
 };
 manifest.interpretation = {
   publicDocsVsDump: "The public Creator Hub index lists documented APIs. The Studio Full-API-Dump includes additional internal, hidden, deprecated, non-scriptable, or otherwise undocumented engine entries. Presence in the dump does not imply availability to ordinary experience scripts.",
@@ -224,9 +224,9 @@ manifest.interpretation = {
   threadSafety: "ThreadSafety metadata must be respected by parallel Luau/Actor execution.",
   releaseState: "Ephemeral methods can change or be removed without the normal deprecation guarantee; surface ReleaseState and ReplacedWith metadata.",
   scriptability: "IsPublic, IsUserFacing, IsScriptable, and IsScriptCreatable are distinct metadata signals and must not be conflated.",
-  signaturePrecedence: "The current API-Dump-2 snapshot uses different primary/return type labels for 364 members, including renamed aliases and broader Instance/Object types. Keep the more specific Full-API-Dump signatures until each difference is verified against official Creator reference documentation or a newer precise source."
+  signaturePrecedence: "The current API-Dump-2 snapshot uses different primary/return type labels for 363 members and parameter type labels for 567 arguments, including renamed aliases and broader Instance/Object types. Its argument entries omit parameter names. Retain precise Full-API-Dump primary and parameter signatures while preserving the complete API-Dump-2 return list separately."
 };
-manifest.coverageNotes.fullApiDump = "The Full-API-Dump supplies typed class/member signatures and enum names; the current API-Dump-2 overlay adds public/user-facing/scriptable flags, capabilities, replication, serialization, simulation access, deprecation, replacement, and ephemeral release state.";
+manifest.coverageNotes.fullApiDump = "The Full-API-Dump supplies precise named parameter and primary return signatures; API-Dump-2 supplies current visibility, scriptability, capability, replication, serialization, simulation, deprecation, replacement, and ephemeral metadata. API-Dump-2 argument entries omit parameter names, and its full return-type lists are preserved separately as ApiDump2ReturnTypes.";
 fs.writeFileSync(path.join(root, "data/roblox-engine-full-api-dump.json"), JSON.stringify({ Version: 2, Classes: classes, Enums: enums }, null, 2) + "\n");
 fs.writeFileSync(path.join(root, "data/roblox-engine-type-differences.json"), JSON.stringify({ baseline: { repository: sourceRepo, commit: signatureCommit, path: "Full-API-Dump.json" }, currentMetadata: { repository: sourceRepo, commit: commit.sha, path: metadataPath }, primaryTypeDifferences, parameterTypeDifferences, returnArityDifferences }, null, 2) + "\n");
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
