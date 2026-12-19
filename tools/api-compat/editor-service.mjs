@@ -190,12 +190,14 @@ function inferVisibleBindings(source, cursorOffset = source.length) {
         continue;
       }
       const names = [];
+      const declarationLine = token.line;
       let p = i + 1;
-      while (tokens[p]?.kind === "identifier") {
+      while (tokens[p]?.kind === "identifier" &&
+          (tokens[p].line === declarationLine || tokens[p - 1]?.value === ",")) {
         const name = tokens[p++];
         let annotation = null;
-        if (tokens[p]?.value === ":") {
-          if (tokens[p + 1]?.kind === "identifier") {
+        if (tokens[p]?.value === ":" && tokens[p].line === name.line) {
+          if (tokens[p + 1]?.kind === "identifier" && tokens[p + 1].line === name.line) {
             annotation = tokens[p + 1].value;
             p += 2;
           }
