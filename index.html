@@ -44,9 +44,26 @@
         <div class="editor-footer"><span>Luau · isolated preview runtime</span><span id="source-count">0 chars</span></div>
       </section>
       <section id="preview-panel" class="preview-pane panel" role="tabpanel" aria-labelledby="workspace-tab-preview">
-        <div class="panel-heading"><div><span class="eyebrow">LIVE OUTPUT</span><h2>UI Preview</h2></div><span id="preview-count" class="file-label">No UI yet</span></div>
-        <div class="preview-frame"><div id="preview-stage" class="preview-stage"><div class="preview-empty"><div class="empty-icon">▧</div><strong>Waiting for a ScreenGui</strong><span>Run a script that creates GUI instances under LocalPlayer.PlayerGui.</span></div></div></div>
-        <div class="preview-footer"><span>Viewport simulation</span><span>Not connected to a live Roblox session</span></div>
+        <div class="panel-heading">
+          <div><span class="eyebrow">LIVE OUTPUT</span><h2>Scene Preview</h2></div>
+          <div class="preview-heading-actions">
+            <div class="preview-mode-tabs" role="tablist" aria-label="Preview mode">
+              <button type="button" id="world-mode-tab" role="tab" aria-selected="true">World</button>
+              <button type="button" id="ui-mode-tab" role="tab" aria-selected="false">UI</button>
+            </div>
+            <span id="preview-count" class="file-label">No UI yet</span>
+          </div>
+        </div>
+        <div class="preview-frame">
+          <div id="world-stage" class="world-stage is-active">
+            <canvas id="world-canvas" aria-label="Interactive 3D world preview. Drag to orbit and use the wheel or pinch gesture to zoom."></canvas>
+            <div id="world-empty" class="world-empty"><strong>Workspace is empty</strong><span>Create Parts under workspace to build a 3D scene.</span></div>
+          </div>
+          <div id="preview-stage" class="preview-stage">
+            <div class="preview-empty"><div class="empty-icon">▧</div><strong>Waiting for a ScreenGui</strong><span>Run a script that creates GUI instances under LocalPlayer.PlayerGui.</span></div>
+          </div>
+        </div>
+        <div class="preview-footer"><span id="world-count">0 world parts</span><span>Local simulation · no live Roblox connection</span></div>
       </section>
       <section id="output-panel" class="output-pane panel" role="tabpanel" aria-labelledby="workspace-tab-output">
         <div class="panel-heading compact"><div><span class="eyebrow">CONSOLE</span><h2>Output</h2></div><div class="output-actions"><button id="copy-output" class="quiet-button">Copy</button><button id="clear-output" class="quiet-button">Clear</button></div></div>
