@@ -18,7 +18,7 @@ Fairwell is a standalone Luau development client: an editor, API-aware diagnosti
 - Wall-clock execution is bounded and the worker is terminated on timeout.
 - Captured output is bounded; oversized output is truncated and marked.
 - Syntax and runtime errors are returned as structured results.
-- This first runtime is **base Luau only**. Roblox globals such as game, workspace, Instance, Enum, task, and Roblox datatypes are not implemented by this runner yet. The API catalogue is not injected as fake runtime objects.
+- The runner loads a deliberately small Luau compatibility shim. It currently models a limited Instance tree, selected GUI classes, signals, basic datatypes/enums, a few services, and immediate TweenService property application. This is a deterministic preview model, not full Roblox behavior. task scheduling, physics, networking, replication, real input, rendering, and most engine APIs are not implemented. The API catalogue is not treated as executable support.
 
 ## Compatibility labels
 
