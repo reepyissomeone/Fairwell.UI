@@ -62,9 +62,32 @@ const cloudSpec = JSON.parse(fs.readFileSync(path.join(root, "data/roblox-open-c
 const cloudManifest = JSON.parse(fs.readFileSync(path.join(root, "data/roblox-open-cloud-api-manifest.json"), "utf8"));
 const operationCount = Object.values(cloudSpec.paths).reduce((n, pathItem) =>
   n + Object.keys(pathItem).filter(k => ["get", "post", "put", "patch", "delete", "options", "head", "trace"].includes(k)).length, 0);
-assert.equal(Object.keys(cloudSpec.paths).length, 1010, "Unexpected Open Cloud path count.");
-assert.equal(operationCount, 1184, "Unexpected Open Cloud operation count.");
-assert.equal(Object.keys(cloudSpec.components.schemas).length, 2063, "Unexpected Open Cloud schema count.");
+assert.equal(Object.keys(cloudSpec.paths).length, cloudManifest.counts.paths, "Open Cloud path count does not match its manifest.");
+assert.equal(operationCount, cloudManifest.counts.operations, "Open Cloud operation count does not match its manifest.");
+assert.equal(Object.keys(cloudSpec.components.schemas).length, cloudManifest.counts.schemas, "Open Cloud schema count does not match its manifest.");
 assert.equal(cloudManifest.counts.operations, operationCount);
-assert.equal(cloudManifest.counts.distinctScopes, 49);
+const actualScopes = new Set();
+const actualMethods = {};
+const actualTags = {};
+const actualSecurity = {};
+for (const pathItem of Object.values(cloudSpec.paths)) {
+  for (const [method, operation] of Object.entries(pathItem)) {
+    if (!["get", "post", "put", "patch", "delete", "options", "head", "trace"].includes(method)) continue;
+    actualMethods[method.toUpperCase()] = (actualMethods[method.toUpperCase()] ?? 0) + 1;
+    for (const tag of operation.tags ?? []) actualTags[tag] = (actualTags[tag] ?? 0) + 1;
+    for (const requirement of operation.security ?? cloudSpec.security ?? []) {
+      for (const [scheme, scopes] of Object.entries(requirement)) {
+        actualSecurity[scheme] = (actualSecurity[scheme] ?? 0) + 1;
+        if (scheme === "roblox-oauth2") for (const scope of scopes ?? []) actualScopes.add(scope);
+      }
+    }
+  }
+}
+assert.deepEqual(actualMethods, cloudManifest.counts.methods, "Open Cloud HTTP method counts do not match the manifest.");
+assert.deepEqual(actualTags, cloudManifest.counts.byTag, "Open Cloud tag counts do not match the manifest.");
+assert.deepEqual(actualSecurity, cloudManifest.counts.securitySchemeUseCounts, "Open Cloud auth scheme counts do not match the manifest.");
+assert.equal(actualScopes.size, cloudManifest.counts.distinctScopes, "Open Cloud OAuth scope count does not match the manifest.");
+assert.equal(cloudManifest.operations.length, operationCount, "Open Cloud manifest operation list is incomplete.");
+assert.equal(cloudManifest.source.repository, "Roblox/creator-docs");
+assert.equal(cloudManifest.source.path, "content/en-us/reference/cloud/openapi.json");
 console.log("Roblox Engine and Open Cloud API database validation passed.");
