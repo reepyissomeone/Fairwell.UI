@@ -16,12 +16,12 @@
       <div class="brand-copy"><strong>Fairwell</strong><span>Luau Studio</span></div>
       <div class="topbar-spacer"></div>
       <span id="runtime-status" class="status-pill">Runtime ready</span>
-      <button id="load-example" class="quiet-button">Load example</button>
+      <button id="open-file" class="quiet-button">Open .luau</button>\n      <button id="save-file" class="quiet-button">Save .luau</button>\n      <button id="load-example" class="quiet-button">Example</button>\n      <input id="file-input" type="file" accept=".luau,.lua,.txt,text/plain" hidden>
       <button id="run-script" class="run-button">▶ Run</button>
     </header>
     <main class="workspace">
       <section class="editor-pane panel">
-        <div class="panel-heading"><div><span class="eyebrow">EDITOR</span><h1>Script</h1></div><span class="file-label">main.luau</span></div>
+        <div class="panel-heading"><div><span class="eyebrow">EDITOR</span><h1>Script</h1></div><span id="script-filename" class="file-label">main.luau</span></div>
         <textarea id="source-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Luau script editor"></textarea>
         <div class="editor-footer"><span>Luau · isolated preview runtime</span><span id="source-count">0 chars</span></div>
       </section>
