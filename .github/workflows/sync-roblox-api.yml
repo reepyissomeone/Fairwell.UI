@@ -31,7 +31,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/roblox-open-cloud-openapi.json data/roblox-open-cloud-api-manifest.json
+          git add data/roblox-open-cloud-openapi.json data/roblox-open-cloud-api-manifest.json data/roblox-engine-full-api-dump.json data/roblox-engine-api-manifest.json
           if git diff --cached --quiet; then
             echo "Open Cloud API snapshot is already current."
           else
