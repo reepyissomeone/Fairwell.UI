@@ -291,6 +291,10 @@ export function analyze(source, options = {}) {
       if (access.tags.includes("Deprecated") && !hasDedicatedDeprecationRule) {
         add("FWAPI103", "warning", `${apiClass}.${member.value} is deprecated in the pinned Studio API snapshot.`, member, { className: apiClass, member: member.value, tags: access.tags });
       }
+      if (access.releaseState === "Ephemeral") {
+        const replacement = access.replacedWith ? " Roblox lists " + access.replacedWith + " as a replacement." : "";
+        add("FWAPI108", "warning", `${apiClass}.${member.value} is marked Ephemeral by the Studio API dump. Its name or behavior can change, or it can be removed without a deprecation period.` + replacement, member, { className: apiClass, member: member.value, releaseState: access.releaseState, replacedWith: access.replacedWith });
+      }
     }
 
     if (resolved?.MemberType === "Function" && tokens[i + 3]?.value === "(") {
