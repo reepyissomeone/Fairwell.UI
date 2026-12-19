@@ -172,6 +172,12 @@ player.Kick
 `.trimEnd());
 assert.equal(methodHover.memberType, "Function");
 assert.equal(methodHover.parameters[0].name, "message");
+const multiReturnHover = getHoverInfo(`
+local model: Model
+model.GetBoundingBox
+`.trimEnd());
+assert.equal(multiReturnHover.returnTypes.length, 2);
+assert.equal(multiReturnHover.returnTypes[1].type, "Vector3");
 const multiReturnSignature = getSignatureHelp(`
 local model: Model
 model:GetBoundingBox(
