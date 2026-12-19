@@ -1,6 +1,7 @@
 import { parentPort, workerData } from "node:worker_threads";
 import { readFile } from "node:fs/promises";
 import { LuauState } from "luau-web";
+import { serializeWorld } from "../world/snapshot.mjs";
 
 const output = [];
 let outputBytes = 0;
@@ -47,7 +48,10 @@ try {
   const snapshotChunk = state.loadstring("return __fairwellSnapshot()", "@FairwellSnapshot", true);
   const snapshotValues = await snapshotChunk();
   const preview = JSON.parse(snapshotValues[0]);
-  parentPort.postMessage({ ok: true, output, values: Array.isArray(values) ? values : [], preview, truncated });
+  const worldChunk = state.loadstring("return __fairwellWorldSnapshot()", "@FairwellWorldSnapshot", true);
+  const worldValues = await worldChunk();
+  const world = serializeWorld(JSON.parse(worldValues[0]));
+  parentPort.postMessage({ ok: true, output, values: Array.isArray(values) ? values : [], preview, world, truncated });
 } catch (error) {
   parentPort.postMessage({
     ok: false,
