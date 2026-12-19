@@ -39,25 +39,28 @@ for (const en of dump.Enums) {
 }
 assert.equal(manifest.counts.fullDump.classes, dump.Classes.length);
 assert.equal(manifest.counts.fullDump.enums, dump.Enums.length);
-const referenceFiles = [
-  "roblox-datatypes-reference-01.json",
-  "roblox-datatypes-reference-02.json",
-  "roblox-datatypes-reference-03.json",
-  "roblox-datatypes-globals-libraries-reference-01.json",
-  "roblox-libraries-reference-02.json"
-];
+const referenceFiles = manifest.referenceFiles ?? [];
+assert.ok(referenceFiles.length > 0, "Reference bundle list is empty.");
 const referenceItems = {};
-for (const file of referenceFiles) {
-  const data = JSON.parse(fs.readFileSync(path.join(root, "data", file), "utf8"));
-  for (const [key, value] of Object.entries(data.items)) {
-    const normalizedKey = key.includes("/") ? key : "datatypes/" + key;
-    referenceItems[normalizedKey] = value;
+const referenceCounts = {};
+for (const relativePath of referenceFiles) {
+  const data = JSON.parse(fs.readFileSync(path.join(root, relativePath), "utf8"));
+  const category = ({ datatype: "datatypes", global: "globals", library: "libraries" })[data.category] ?? data.category;
+  assert.ok(["classes", "datatypes", "enums", "globals", "libraries"].includes(category), `Unknown reference category: ${data.category}`);
+  referenceCounts[category] = (referenceCounts[category] ?? 0) + Object.keys(data.items ?? {}).length;
+  for (const [key, value] of Object.entries(data.items ?? {})) {
+    referenceItems[`${category}/${key.includes("/") ? key.split("/").at(-1) : key}`] = value;
   }
 }
-assert.equal(Object.keys(referenceItems).filter(k => k.startsWith("datatypes/")).length, 49, "Missing official datatype references.");
-assert.equal(Object.keys(referenceItems).filter(k => k.startsWith("globals/")).length, 2, "Missing official global references.");
-assert.equal(Object.keys(referenceItems).filter(k => k.startsWith("libraries/")).length, 11, "Missing official library references.");
-assert.ok(referenceItems["datatypes/CFrame.yaml"].includes("CFrame"), "CFrame reference missing.");
+assert.deepEqual(referenceCounts, manifest.counts.publicDocumentation, "Official reference page counts do not match the manifest.");
+assert.equal(Object.keys(referenceItems).filter(k => k.startsWith("classes/")).length, manifest.counts.publicDocumentation.classes);
+assert.equal(Object.keys(referenceItems).filter(k => k.startsWith("datatypes/")).length, manifest.counts.publicDocumentation.datatypes);
+assert.equal(Object.keys(referenceItems).filter(k => k.startsWith("enums/")).length, manifest.counts.publicDocumentation.enums);
+assert.equal(Object.keys(referenceItems).filter(k => k.startsWith("globals/")).length, manifest.counts.publicDocumentation.globals);
+assert.equal(Object.keys(referenceItems).filter(k => k.startsWith("libraries/")).length, manifest.counts.publicDocumentation.libraries);
+assert.ok(referenceItems["classes/Frame.yaml"]?.includes("Frame"), "Frame class reference missing.");
+assert.ok(referenceItems["enums/ZIndexBehavior.yaml"]?.includes("ZIndexBehavior"), "ZIndexBehavior enum reference missing.");
+assert.ok(referenceItems["datatypes/CFrame.yaml"]?.includes("CFrame"), "CFrame datatype reference missing.");
 const cloudSpec = JSON.parse(fs.readFileSync(path.join(root, "data/roblox-open-cloud-openapi.json"), "utf8"));
 const cloudManifest = JSON.parse(fs.readFileSync(path.join(root, "data/roblox-open-cloud-api-manifest.json"), "utf8"));
 const operationCount = Object.values(cloudSpec.paths).reduce((n, pathItem) =>
