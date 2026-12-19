@@ -264,14 +264,14 @@ minimumConstraint.Parent = minimum
 test("mobile workspace switches between full-height Code, Preview, and Output panels", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const codeTab = page.getByRole("button", { name: "Code" });
-  const previewTab = page.getByRole("button", { name: "Preview" });
-  const outputTab = page.getByRole("button", { name: "Output" });
+  const codeTab = page.getByRole("tab", { name: "Code" });
+  const previewTab = page.getByRole("tab", { name: "Preview" });
+  const outputTab = page.getByRole("tab", { name: "Output" });
   const editorPanel = page.locator("#editor-panel");
   const previewPanel = page.locator("#preview-panel");
   const outputPanel = page.locator("#output-panel");
 
-  await expect(codeTab).toHaveAttribute("aria-pressed", "true");
+  await expect(codeTab).toHaveAttribute("aria-selected", "true");
   await expect(editorPanel).toBeVisible();
   await expect(previewPanel).toBeHidden();
   await expect(outputPanel).toBeHidden();
@@ -280,14 +280,14 @@ test("mobile workspace switches between full-height Code, Preview, and Output pa
   await page.locator("#run-script").click();
   await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
   await previewTab.click();
-  await expect(previewTab).toHaveAttribute("aria-pressed", "true");
+  await expect(previewTab).toHaveAttribute("aria-selected", "true");
   await expect(previewPanel).toBeVisible();
   await expect(editorPanel).toBeHidden();
   await expect(page.locator("#preview-stage .preview-node")).toHaveCount(3);
   await expect(page.locator("#preview-stage")).toContainText("Fairwell Luau is running");
 
   await outputTab.click();
-  await expect(outputTab).toHaveAttribute("aria-pressed", "true");
+  await expect(outputTab).toHaveAttribute("aria-selected", "true");
   await expect(outputPanel).toBeVisible();
   await expect(outputPanel).toContainText("Created");
   await expect(previewPanel).toBeHidden();
@@ -360,9 +360,23 @@ test("mobile workspace tabs respond to touch input", async ({ browser }) => {
   });
   const page = await context.newPage();
   await page.goto("/");
-  await page.locator('[data-workspace-panel="preview"]').tap();
+  const previewTab = page.locator('[data-workspace-panel="preview"]');
+  await previewTab.tap();
   await expect(page.locator("#preview-panel")).toBeVisible();
+  await previewTab.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator('[data-workspace-panel="output"]')).toHaveAttribute("aria-selected", "true");
   await page.locator('[data-workspace-panel="output"]').tap();
   await expect(page.locator("#output-panel")).toBeVisible();
   await context.close();
+});
+
+
+test("short landscape phones retain the mobile panel layout without horizontal overflow", async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.goto("/");
+  await expect(page.locator(".mobile-workspace-tabs")).toBeVisible();
+  await expect(page.locator("#editor-panel")).toBeVisible();
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(width).toBeLessThanOrEqual(844);
 });
