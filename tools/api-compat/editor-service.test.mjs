@@ -172,6 +172,21 @@ player.Kick
 `.trimEnd());
 assert.equal(methodHover.memberType, "Function");
 assert.equal(methodHover.parameters[0].name, "message");
+const multiReturnSignature = getSignatureHelp(`
+local model: Model
+model:GetBoundingBox(
+`.trimEnd());
+assert.equal(multiReturnSignature.signature.returnTypes.length, 2);
+assert.equal(multiReturnSignature.signature.returnTypes[0].type, "CoordinateFrame");
+assert.equal(multiReturnSignature.signature.returnTypes[1].type, "Vector3");
+
+const smoothDampSignature = getSignatureHelp(`
+local service = game:GetService("TweenService")
+service:SmoothDamp(
+`.trimEnd());
+assert.equal(smoothDampSignature.signature.returnTypes.length, 2);
+assert.equal(smoothDampSignature.signature.returnTypes[0].type, "Variant");
+assert.equal(smoothDampSignature.signature.returnTypes[1].type, "Variant");
 const ephemeralCompletion = getCompletions(`
 local service: BranchService
 service:Archive
