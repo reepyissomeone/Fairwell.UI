@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -78,11 +79,18 @@ function documentedParameterType(yaml, className, memberName, parameterName) {
 
 function statusFor(referenceType, baseline, current) {
   if (!referenceType) return "not-documented";
-  if (referenceType === baseline) return "baseline-matches";
-  if (referenceType === current) return "current-matches";
+  const comparableType = referenceType.endsWith("?") ? referenceType.slice(0, -1) : referenceType;
+  if (comparableType === baseline) return "baseline-matches";
+  if (comparableType === current) return "current-matches";
   return "matches-neither";
 }
 
+const accoutrementDocs = referenceByClass.get("Accoutrement");
+const tweenServiceDocs = referenceByClass.get("TweenService");
+const adServiceDocs = referenceByClass.get("AdService");
+assert.equal(documentedPropertyType(accoutrementDocs, "Accoutrement", "AttachmentPoint"), "CFrame");
+assert.equal(documentedReturnType(tweenServiceDocs, "TweenService", "Create"), "Tween");
+assert.equal(documentedParameterType(adServiceDocs, "AdService", "GetCampaignEligibilityAsync", "player"), "Player?");
 for (const difference of report.primaryTypeDifferences) {
   const yaml = referenceByClass.get(difference.class);
   const referenceType = yaml
