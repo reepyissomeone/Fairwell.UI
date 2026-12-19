@@ -88,9 +88,8 @@ const classes = dump.Classes.map(cls => {
   return cls;
 });
 
-const enums = dump.Enums.map(en => {
-  const latest = metadataEnums.get(en.Name);
-  if (!latest) throw new Error(`Enum missing from current metadata dump: ${en.Name}`);
+const enums = metadata.enums.map(latest => {
+  const en = dump.Enums.find(item => item.Name === latest.name) ?? { Name: latest.name };
   en.IsUserFacing = latest.isUserFacing ?? null;
   en.Items = Object.entries(latest.items ?? {}).map(([Name, Value]) => ({ Name, Value }));
   return en;
