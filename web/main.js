@@ -69,10 +69,12 @@ runButton.addEventListener("click", () => {
     return;
   }
   runButton.disabled = true;
-  setStatus("Running…", "busy");
-  output.textContent = "Starting isolated Luau worker…";
+  setStatus("Starting runtime…", "busy");
+  output.textContent = "Initializing isolated Luau WebAssembly runtime…";
   const worker = new Worker(new URL("./luau-worker.mjs", import.meta.url), { type: "module" });
   let settled = false;
+  let timer;
+  const started = performance.now();
   const finish = (result) => {
     if (settled) return;
     settled = true;
@@ -90,18 +92,35 @@ runButton.addEventListener("click", () => {
     const count = renderPreview(result.preview, stage);
     previewCount.textContent = count ? `${count} root objects` : "No UI yet";
   };
-  const started = performance.now();
-  const timer = setTimeout(() => finish({
-    ok: false, timedOut: true, error: "Execution exceeded 2500 ms; worker terminated.",
-    output: [], values: [], preview: { roots: [] }, durationMs: Math.round(performance.now() - started)
-  }), 2500);
-  worker.addEventListener("message", event => finish({
-    ...event.data, durationMs: Math.round(performance.now() - started)
-  }), { once: true });
+
+  // Runtime startup (module loading + WASM compilation + compatibility bootstrap)
+  // is separate from the bounded time allowed for user script execution.
+  timer = setTimeout(() => finish({
+    ok: false, timedOut: true,
+    error: "Luau runtime initialization exceeded 20000 ms; worker terminated.",
+    output: [], values: [], preview: { roots: [] },
+    durationMs: Math.round(performance.now() - started)
+  }), 20_000);
+
+  worker.addEventListener("message", event => {
+    if (event.data?.type === "ready") {
+      clearTimeout(timer);
+      setStatus("Running…", "busy");
+      output.textContent = "Luau runtime ready. Executing script…";
+      timer = setTimeout(() => finish({
+        ok: false, timedOut: true,
+        error: "Script execution exceeded 2500 ms; worker terminated.",
+        output: [], values: [], preview: { roots: [] },
+        durationMs: Math.round(performance.now() - started)
+      }), 2500);
+      return;
+    }
+    finish({ ...event.data, durationMs: Math.round(performance.now() - started) });
+  });
   worker.addEventListener("error", event => finish({
     ok: false, error: event.message, output: [], values: [], preview: { roots: [] },
     durationMs: Math.round(performance.now() - started)
-  }), { once: true });
+  }));
   worker.postMessage({ source, maxOutputBytes: 65536 });
 });
 
