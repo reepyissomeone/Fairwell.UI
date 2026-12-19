@@ -98,3 +98,34 @@ lowLabel.Parent = low
   await expect(labels.nth(0)).toContainText("Lower layer");
   await expect(labels.nth(1)).toContainText("Higher layer");
 });
+
+test("UIGridLayout positions and sizes children in fixed cells", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#source-editor").fill(`
+local gui = Instance.new("ScreenGui")
+gui.Parent = game:GetService("Players").LocalPlayer.PlayerGui
+local panel = Instance.new("Frame")
+panel.Size = UDim2.fromOffset(220, 140)
+panel.Parent = gui
+local grid = Instance.new("UIGridLayout")
+grid.CellSize = UDim2.fromOffset(100, 50)
+grid.CellPadding = UDim2.fromOffset(10, 10)
+grid.SortOrder = Enum.SortOrder.LayoutOrder
+grid.Parent = panel
+for i = 1, 3 do
+  local item = Instance.new("Frame")
+  item.Name = "Item" .. i
+  item.LayoutOrder = i
+  item.Size = UDim2.fromOffset(20, 20)
+  item.Parent = panel
+end
+`);
+  await page.locator("#run-script").click();
+  await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
+  const items = page.locator('#preview-stage .preview-node[data-class-name="Frame"] .preview-node');
+  await expect(items).toHaveCount(3);
+  await expect(items.nth(0)).toHaveCSS("width", "100px");
+  await expect(items.nth(0)).toHaveCSS("height", "50px");
+  await expect(items.nth(1)).toHaveCSS("left", "110px");
+  await expect(items.nth(2)).toHaveCSS("top", "60px");
+});
