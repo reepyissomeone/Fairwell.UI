@@ -166,3 +166,28 @@ scaleConstraint.Parent = scaled
   await expect(scaled).toHaveCSS("width", "300px");
   await expect(scaled).toHaveCSS("height", "150px");
 });
+
+
+test("TextLabel wrapping and alignment map to browser text layout", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#source-editor").fill(`
+local gui = Instance.new("ScreenGui")
+gui.Parent = game:GetService("Players").LocalPlayer.PlayerGui
+local label = Instance.new("TextLabel")
+label.Name = "WrappedCentered"
+label.Size = UDim2.fromOffset(180, 80)
+label.Text = "A long preview label that should wrap onto multiple lines."
+label.TextWrapped = true
+label.TextXAlignment = Enum.TextXAlignment.Center
+label.TextYAlignment = Enum.TextYAlignment.Top
+label.Parent = gui
+`);
+  await page.locator("#run-script").click();
+  await expect(page.locator("#runtime-status")).toHaveText("Run complete", { timeout: 25000 });
+  const label = page.locator('#preview-stage .preview-node[data-class-name="TextLabel"]');
+  await expect(label).toHaveCount(1);
+  await expect(label).toHaveCSS("white-space", "pre-wrap");
+  await expect(label).toHaveCSS("overflow-wrap", "anywhere");
+  await expect(label).toHaveCSS("justify-content", "center");
+  await expect(label).toHaveCSS("align-items", "flex-start");
+});
