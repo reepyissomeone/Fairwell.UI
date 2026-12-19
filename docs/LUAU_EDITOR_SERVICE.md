@@ -31,6 +31,16 @@ This wraps the compatibility analyzer and adds a source range to every diagnosti
 - zero-based UTF-16 source offsets;
 - start and end positions suitable for editor underlines and navigation.
 
+## API-backed signature help
+
+```js
+import { getSignatureHelp } from "./tools/api-compat/editor-service.mjs";
+
+const result = getSignatureHelp(source, cursorOffset, { context: "client" });
+```
+
+For a statically inferred receiver inside a method call, signature help returns the documented parameter names and types, optional/default metadata, return type, API tags, access status, and the currently active parameter. Nested calls and table/array literals are accounted for when identifying the active argument. Unknown receivers and non-method calls return `{ kind: "none", signatures: [] }`.
+
 ## Limitations
 
 This is an editor integration layer, not a full Luau language server. Binding inference is deliberately bounded: it tracks common lexical block scopes and shadowing, but does not fully model control-flow narrowing, arbitrary expressions, generic types, multiple-return semantics, or complete Luau syntax. It must not be treated as a replacement for the official Luau parser/type checker. The existing analyzer's documented false-positive and coverage limitations still apply.
