@@ -1,0 +1,30 @@
+import assert from "node:assert/strict";
+import { runLuau, runtimeLimits } from "./runner.mjs";
+
+const basic = await runLuau('print("Fairwell runtime ready")\nreturn 6 * 7');
+assert.equal(basic.ok, true);
+assert.deepEqual(basic.output, ["Fairwell runtime ready"]);
+assert.deepEqual(basic.values, [42]);
+assert.equal(basic.timedOut, false);
+
+const syntax = await runLuau("local =");
+assert.equal(syntax.ok, false);
+assert.match(syntax.error, /syntax|expected|local/i);
+
+const runtimeError = await runLuau('error("intentional test error")');
+assert.equal(runtimeError.ok, false);
+assert.match(runtimeError.error, /intentional test error/);
+
+const timeout = await runLuau("while true do end", { timeoutMs: 250 });
+assert.equal(timeout.ok, false);
+assert.equal(timeout.timedOut, true);
+
+const outputLimit = await runLuau('print(string.rep("x", 1000))', { maxOutputBytes: 32 });
+assert.equal(outputLimit.ok, true);
+assert.equal(outputLimit.truncated, true);
+assert.ok(Buffer.byteLength(outputLimit.output.join("\n"), "utf8") <= 32);
+
+assert.throws(() => runLuau("return 1", { timeoutMs: runtimeLimits.maxTimeoutMs + 1 }), RangeError);
+assert.throws(() => runLuau("return 1", { maxOutputBytes: 0 }), RangeError);
+
+console.log("Fairwell isolated Luau runtime tests passed.");
