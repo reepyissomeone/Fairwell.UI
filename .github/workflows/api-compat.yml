@@ -69,6 +69,7 @@ jobs:
           node --check runtime/luau/worker.mjs
           node --check runtime/luau/cli.mjs
           node --check runtime/world/snapshot.mjs
+          node --check runtime/world/physics.mjs
           node --check web/main.js
           node --check web/preview.mjs
           node --check web/luau-worker.mjs
