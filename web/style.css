@@ -98,3 +98,8 @@
   .preview-mode-tabs{gap:2px}
   .preview-mode-tabs button{padding:5px 8px;font-size:10px}
 }
+
+.physics-toggle{min-height:32px;padding:5px 10px;border:1px solid #294b72;border-radius:5px;background:#0c203b;color:#a9d7ff;font-size:11px;white-space:nowrap}
+.physics-toggle:disabled{opacity:.45;cursor:not-allowed}
+.physics-toggle:not(:disabled):active{background:#173d64}
+@media(max-width:420px){.physics-toggle{min-height:40px;padding:5px 7px;font-size:10px}}
