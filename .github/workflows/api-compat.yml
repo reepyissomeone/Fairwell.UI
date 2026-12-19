@@ -80,6 +80,8 @@ jobs:
           node tools/api-compat/query-api.mjs coverage --docs-only-enums --limit 5
           node tools/api-compat/query-api.mjs members --release-state Ephemeral --limit 2
           node tools/api-compat/query-api.mjs members --security RobloxScriptSecurity --limit 2
+          node tools/api-compat/query-api.mjs members --write-capability InternalTest --limit 2
+          node tools/api-compat/query-api.mjs members --scriptable unknown --limit 2
       - name: Smoke test autocomplete
         run: |
           node tools/api-compat/autocomplete.mjs members Frame an
