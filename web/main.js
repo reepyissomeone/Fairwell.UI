@@ -74,6 +74,7 @@ runButton.addEventListener("click", () => {
   const worker = new Worker(new URL("./luau-worker.mjs", import.meta.url), { type: "module" });
   let settled = false;
   let timer;
+  let startupStage = "worker module loading";
   const started = performance.now();
   const finish = (result) => {
     if (settled) return;
@@ -97,12 +98,17 @@ runButton.addEventListener("click", () => {
   // is separate from the bounded time allowed for user script execution.
   timer = setTimeout(() => finish({
     ok: false, timedOut: true,
-    error: "Luau runtime initialization exceeded 20000 ms; worker terminated.",
+    error: `Luau runtime initialization exceeded 20000 ms during ${startupStage}; worker terminated.`,
     output: [], values: [], preview: { roots: [] },
     durationMs: Math.round(performance.now() - started)
   }), 20_000);
 
   worker.addEventListener("message", event => {
+    if (event.data?.type === "stage") {
+      startupStage = event.data.stage;
+      output.textContent = `Initializing Luau runtime: ${startupStage}…`;
+      return;
+    }
     if (event.data?.type === "ready") {
       clearTimeout(timer);
       setStatus("Running…", "busy");
