@@ -13,9 +13,11 @@ const worldEmpty = document.querySelector("#world-empty");
 const worldCount = document.querySelector("#world-count");
 const worldModeTab = document.querySelector("#world-mode-tab");
 const uiModeTab = document.querySelector("#ui-mode-tab");
+const physicsToggle = document.querySelector("#physics-toggle");
 let worldRenderer = null;
 let physicsFrame = 0;
 let worldPhysics = null;
+let physicsPaused = false;
 let latestPreview = { roots: [] };
 const previewCount = document.querySelector("#preview-count");
 const sourceCount = document.querySelector("#source-count");
@@ -68,6 +70,11 @@ function activatePreviewMode(mode) {
 }
 worldModeTab.addEventListener("click", () => activatePreviewMode("world"));
 uiModeTab.addEventListener("click", () => activatePreviewMode("ui"));
+physicsToggle.addEventListener("click", () => {
+  physicsPaused = !physicsPaused;
+  physicsToggle.textContent = physicsPaused ? "Resume physics" : "Pause physics";
+  physicsToggle.setAttribute("aria-pressed", String(physicsPaused));
+});
 
 const example = `local Players = game:GetService("Players")
 local player = Players.LocalPlayer
@@ -213,6 +220,10 @@ runButton.addEventListener("click", () => {
     if (physicsFrame) cancelAnimationFrame(physicsFrame);
     physicsFrame = 0;
     worldPhysics = null;
+    physicsPaused = false;
+    physicsToggle.disabled = true;
+    physicsToggle.textContent = "Pause physics";
+    physicsToggle.setAttribute("aria-pressed", "false");
     worldRenderer?.dispose();
     worldRenderer = null;
     let partCount = 0;
@@ -231,13 +242,16 @@ runButton.addEventListener("click", () => {
       const initialParts = collectWorldParts(worldSnapshot);
       if (initialParts.some(part => !part.anchored)) {
         worldPhysics = createWorldPhysics(initialParts);
+        physicsToggle.disabled = false;
         let previousFrame = 0;
         const animate = timestamp => {
           if (!worldPhysics || !worldRenderer) return;
           const delta = previousFrame ? Math.min((timestamp - previousFrame) / 1000, 0.1) : 0;
           previousFrame = timestamp;
-          worldPhysics.step(delta);
-          worldRenderer.setRenderParts(worldPhysics.getParts());
+          if (!physicsPaused) {
+            worldPhysics.step(delta);
+            worldRenderer.setRenderParts(worldPhysics.getParts());
+          }
           physicsFrame = requestAnimationFrame(animate);
         };
         physicsFrame = requestAnimationFrame(animate);
