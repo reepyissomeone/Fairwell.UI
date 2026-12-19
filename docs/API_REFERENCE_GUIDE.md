@@ -63,7 +63,7 @@ Class tags also matter. For example, `NotCreatable` means the class cannot be co
 
 ## 3. Open Cloud data
 
-The official OpenAPI document is stored at `data/roblox-open-cloud-openapi.json`; the compact searchable operation index is `data/roblox-open-cloud-api-manifest.json`.
+The official OpenAPI document is stored at `data/roblox-open-cloud-openapi.json`; the searchable operation index is `data/roblox-open-cloud-api-manifest.json`. The index retains operation security alternatives, OAuth scopes, Roblox permission-scope metadata, stability labels, rate limits, Engine usability, deprecation information, alternatives, documentation references, and Lua equivalents when present.
 
 ```sh
 node tools/api-compat/query-open-cloud.mjs search "data store"
@@ -76,7 +76,7 @@ The query tool supports:
 - `tag`: matches an exact API category/tag;
 - `path`: matches a path fragment.
 
-Results are limited for display; use `--limit` to change the number returned. The OpenAPI source contains each operation's security declaration and scope requirements. Authentication counts in the inventory overlap because one operation can declare multiple security schemes. Always inspect the individual operation rather than assuming a single authentication method applies to every endpoint.
+Results are limited for display; use `--limit` to change the number returned. The OpenAPI source contains each operation's security declaration and scope requirements. Authentication counts in the inventory overlap because one operation can declare multiple security schemes. Roblox also publishes vendor extensions for endpoint stability, rate limits, required permissions, and whether an operation is usable from the Engine. Always inspect the individual operation rather than assuming a single authentication method or stability level applies to every endpoint.
 
 Open Cloud is an external API family. It requires an authorized external client and the authentication scopes declared by the operation. It does not grant a LocalScript access to server-owned data or bypass experience security.
 
@@ -117,7 +117,7 @@ When refreshing the reference data:
 5. Run `node tools/api-compat/validate-api-dump.mjs`.
 6. Run both analyzer and editor-service test suites.
 7. Review diffs for unexpected deletions, count changes, or newly restricted members.
-8. Update [the coverage inventory](ROBLOX_API_COVERAGE.md) with the new provenance and snapshot date.
+8. Update [the coverage inventory](ROBLOX_API_COVERAGE.md) with the new provenance and snapshot date. The Open Cloud specification and manifest are refreshed automatically by `tools/api-compat/sync-open-cloud.mjs` through the scheduled GitHub Actions workflow.
 
 Do not replace missing metadata with guessed values. If a source is unavailable or a category is not covered, document the gap explicitly.
 
