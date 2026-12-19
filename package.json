@@ -4,6 +4,13 @@
   "private": true,
   "type": "module",
   "description": "Fairwell Luau runtime and Roblox API compatibility tooling",
-  "scripts": { "test:luau": "node runtime/luau/runner.test.mjs" },
-  "dependencies": { "luau-web": "1.5.1" }
+  "scripts": {
+    "test:luau": "node runtime/luau/runner.test.mjs && node runtime/luau/cli.test.mjs"
+  },
+  "dependencies": {
+    "luau-web": "1.5.1"
+  },
+  "bin": {
+    "fairwell-luau": "runtime/luau/cli.mjs"
+  }
 }
