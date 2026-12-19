@@ -41,18 +41,19 @@ export function createWorldPhysics(parts, options = {}) {
       remaining -= dt;
       elapsed += dt;
       for (const body of bodies) {
-        if (body.anchored || !body.canCollide) continue;
+        if (body.anchored) continue;
         body.velocity[1] += gravity * dt;
         body.position[1] += body.velocity[1] * dt;
         body.grounded = false;
 
         const bottom = body.position[1] - body.size[1] / 2;
-        if (bottom < floorY) {
+        if (body.canCollide && bottom < floorY) {
           body.position[1] = floorY + body.size[1] / 2;
           body.velocity[1] = 0;
           body.grounded = true;
         }
 
+        if (!body.canCollide) continue;
         for (const obstacle of staticBodies) {
           if (!overlapsXZ(body, obstacle)) continue;
           const obstacleTop = obstacle.position[1] + obstacle.size[1] / 2;
