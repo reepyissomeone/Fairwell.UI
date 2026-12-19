@@ -15,7 +15,7 @@
       <div class="brand-mark">F</div>
       <div class="brand-copy"><strong>Fairwell</strong><span>Luau Studio</span></div>
       <div class="topbar-spacer"></div>
-      <span id="runtime-status" class="status-pill">Runtime ready</span>
+      <span id="runtime-status" class="status-pill" role="status" aria-live="polite" aria-atomic="true">Runtime ready</span>
       <button id="open-file" class="quiet-button">Open .luau</button>
       <button id="save-file" class="quiet-button">Save .luau</button>
       <button id="load-example" class="quiet-button">Example</button>
@@ -23,12 +23,12 @@
       <button id="run-script" class="run-button">▶ Run</button>
     </header>
     <main class="workspace">
-      <nav class="mobile-workspace-tabs" aria-label="Workspace panels">
-        <button type="button" data-workspace-panel="editor" aria-controls="editor-panel" aria-pressed="true">Code</button>
-        <button type="button" data-workspace-panel="preview" aria-controls="preview-panel" aria-pressed="false">Preview</button>
-        <button type="button" data-workspace-panel="output" aria-controls="output-panel" aria-pressed="false">Output</button>
+      <nav class="mobile-workspace-tabs" role="tablist" aria-label="Workspace panels">
+        <button type="button" id="workspace-tab-editor" data-workspace-panel="editor" role="tab" aria-controls="editor-panel" aria-selected="true" tabindex="0">Code</button>
+        <button type="button" id="workspace-tab-preview" data-workspace-panel="preview" role="tab" aria-controls="preview-panel" aria-selected="false" tabindex="-1">Preview</button>
+        <button type="button" id="workspace-tab-output" data-workspace-panel="output" role="tab" aria-controls="output-panel" aria-selected="false" tabindex="-1">Output</button>
       </nav>
-      <section id="editor-panel" class="editor-pane panel is-active">
+      <section id="editor-panel" class="editor-pane panel is-active" role="tabpanel" aria-labelledby="workspace-tab-editor">
         <div class="panel-heading"><div><span class="eyebrow">EDITOR</span><h1>Script</h1></div><span id="script-filename" class="file-label">main.luau</span></div>
         <div class="editor-mobile-tools" role="toolbar" aria-label="Code insertion tools">
           <button type="button" data-editor-insert="    " aria-label="Insert indentation">Tab</button>
@@ -39,12 +39,12 @@
         <textarea id="source-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Luau script editor"></textarea>
         <div class="editor-footer"><span>Luau · isolated preview runtime</span><span id="source-count">0 chars</span></div>
       </section>
-      <section id="preview-panel" class="preview-pane panel">
+      <section id="preview-panel" class="preview-pane panel" role="tabpanel" aria-labelledby="workspace-tab-preview">
         <div class="panel-heading"><div><span class="eyebrow">LIVE OUTPUT</span><h2>UI Preview</h2></div><span id="preview-count" class="file-label">No UI yet</span></div>
         <div class="preview-frame"><div id="preview-stage" class="preview-stage"><div class="preview-empty"><div class="empty-icon">▧</div><strong>Waiting for a ScreenGui</strong><span>Run a script that creates GUI instances under LocalPlayer.PlayerGui.</span></div></div></div>
         <div class="preview-footer"><span>Viewport simulation</span><span>Not connected to a live Roblox session</span></div>
       </section>
-      <section id="output-panel" class="output-pane panel">
+      <section id="output-panel" class="output-pane panel" role="tabpanel" aria-labelledby="workspace-tab-output">
         <div class="panel-heading compact"><div><span class="eyebrow">CONSOLE</span><h2>Output</h2></div><div class="output-actions"><button id="copy-output" class="quiet-button">Copy</button><button id="clear-output" class="quiet-button">Clear</button></div></div>
         <pre id="output-log" aria-live="polite">Fairwell Luau runtime initialized.
 Scripts run in a fresh worker. No Roblox client connection is used.</pre>
