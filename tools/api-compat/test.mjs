@@ -198,3 +198,19 @@ assert.equal(inferredMethodReturn.diagnostics.filter(d => d.code === "FWAPI101")
 assert.equal(inferredMethodReturn.diagnostics.find(d => d.code === "FWAPI101").className, "Tween");
 
 console.log("Fairwell API compatibility engine tests passed.");
+
+const wrongClassArgument = analyze(`
+local Players = game:GetService("Players")
+local frame = Instance.new("Frame")
+Players:GetPlayerFromCharacter(frame)
+`);
+assert.equal(wrongClassArgument.diagnostics.filter(d => d.code === "FWAPI107").length, 1);
+assert.equal(wrongClassArgument.diagnostics.find(d => d.code === "FWAPI107").expectedType, "Model");
+assert.equal(wrongClassArgument.diagnostics.find(d => d.code === "FWAPI107").actualType, "Frame");
+
+const correctSubclassArgument = analyze(`
+local Players = game:GetService("Players")
+local model = Instance.new("Model")
+Players:GetPlayerFromCharacter(model)
+`);
+assert.equal(correctSubclassArgument.diagnostics.filter(d => d.code === "FWAPI107").length, 0);
