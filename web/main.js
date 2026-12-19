@@ -17,15 +17,28 @@ const workspacePanels = {
   preview: document.querySelector("#preview-panel"),
   output: document.querySelector("#output-panel")
 };
+function activateWorkspaceTab(tab, moveFocus = false) {
+  const selected = tab.dataset.workspacePanel;
+  for (const candidate of workspaceTabs) {
+    const active = candidate === tab;
+    candidate.setAttribute("aria-selected", String(active));
+    candidate.tabIndex = active ? 0 : -1;
+  }
+  for (const [name, panel] of Object.entries(workspacePanels)) {
+    panel.classList.toggle("is-active", name === selected);
+  }
+  if (moveFocus) tab.focus();
+}
 for (const tab of workspaceTabs) {
-  tab.addEventListener("click", () => {
-    const selected = tab.dataset.workspacePanel;
-    for (const candidate of workspaceTabs) {
-      candidate.setAttribute("aria-pressed", String(candidate === tab));
-    }
-    for (const [name, panel] of Object.entries(workspacePanels)) {
-      panel.classList.toggle("is-active", name === selected);
-    }
+  tab.addEventListener("click", () => activateWorkspaceTab(tab));
+  tab.addEventListener("keydown", event => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const current = workspaceTabs.indexOf(tab);
+    const next = event.key === "Home" ? 0
+      : event.key === "End" ? workspaceTabs.length - 1
+      : (current + (event.key === "ArrowRight" ? 1 : -1) + workspaceTabs.length) % workspaceTabs.length;
+    activateWorkspaceTab(workspaceTabs[next], true);
   });
 }
 
