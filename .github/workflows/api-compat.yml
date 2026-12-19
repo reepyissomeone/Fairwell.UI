@@ -53,6 +53,10 @@ jobs:
       - name: Smoke test API query tools
         run: |
           node tools/api-compat/query-open-cloud.mjs search universes --limit 1
+          node tools/api-compat/query-open-cloud.mjs stability STABLE --limit 1
+          node tools/api-compat/query-open-cloud.mjs scope ad.campaign:read --limit 1
+          node tools/api-compat/query-open-cloud.mjs auth roblox-api-key --limit 1
+          node tools/api-compat/query-open-cloud.mjs engine-usable true --limit 1
           node tools/api-compat/query-api.mjs datatype CFrame
           node tools/api-compat/query-api.mjs library task
           node tools/api-compat/query-api.mjs global LuaGlobals
