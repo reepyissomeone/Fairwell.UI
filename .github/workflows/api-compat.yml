@@ -9,6 +9,7 @@ on:
       - "docs/**"
       - "README.md"
       - ".github/workflows/api-compat.yml"
+      - ".github/workflows/sync-roblox-api.yml"
   pull_request:
     paths:
       - "tools/api-compat/**"
@@ -38,6 +39,11 @@ jobs:
           node --check tools/api-compat/index.mjs
           node --check tools/api-compat/autocomplete.mjs
           node --check tools/api-compat/editor-service.mjs
+          node --check tools/api-compat/query-api.mjs
+          node --check tools/api-compat/query-open-cloud.mjs
+          node --check tools/api-compat/audit-engine-signatures.mjs
+          node --check tools/api-compat/sync-engine-api.mjs
+          node --check tools/api-compat/sync-engine-reference.mjs
           node --check runtime/ui/geometry.mjs
           node --check runtime/ui/tree.mjs
           node --check runtime/ui/layout.mjs
