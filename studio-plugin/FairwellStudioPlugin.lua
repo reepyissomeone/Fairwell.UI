@@ -19,7 +19,7 @@ local widgetInfo = DockWidgetPluginGuiInfo.new(
     380,
     420
 )
-local widget = plugin:CreateDockWidgetPluginGui("FairwellStudioBridge", widgetInfo)
+local widget = plugin:CreateDockWidgetPluginGuiAsync("FairwellStudioBridge", widgetInfo)
 widget.Title = "Fairwell Studio Bridge"
 
 local root = Instance.new("Frame")
