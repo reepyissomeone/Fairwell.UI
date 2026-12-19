@@ -2,7 +2,7 @@
 
 **Status:** Curated client-context guide  
 **Scope:** Official Roblox engine APIs usable from client-side experience code, plus compatibility notes for Fairwell tooling.  
-**Last reviewed:** 2026-12-18
+**Last reviewed:** 2026-12-19
 
 This database is a developer reference, not an executor API specification. It documents supported Roblox APIs and their documented execution contexts. It does not provide injection, client tampering, anti-cheat bypass, or exploit functionality.
 
@@ -26,6 +26,20 @@ Each entry records:
 | Studio plugin | Runs in the Studio plugin environment, not the live player's client. |
 
 Client availability is not equivalent to permission to change server-owned state. The server must validate gameplay-critical actions and data.
+
+## Member-level availability metadata
+
+Service-level context labels are only a starting point. The current Studio API metadata overlay distinguishes:
+- `IsPublic`: whether the member is marked public in the source metadata.
+- `IsUserFacing`: whether the member is intended to appear as a user-facing API.
+- `IsScriptable`: whether a property is scriptable; false is a hard restriction.
+- `Security`: read/write security for properties or security level for methods/events.
+- `Capabilities` and `WriteCapabilities`: capability requirements that may further constrain access.
+- `ThreadSafety` and `SimulationAccess`: execution and simulation constraints.
+- `ReleaseState: Ephemeral`: method may change or be removed without the normal deprecation guarantee.
+- `Deprecated` and `ReplacedWith`: migration metadata where supplied.
+
+Do not infer client availability from `IsPublic` or `IsUserFacing` alone. Check security, scriptability, capabilities, and the documented execution context for the individual member. Fairwell's analyzer reports restricted members and emits FWAPI108 warnings for ephemeral methods; it does not yet enforce every capability grant.
 
 ## Core client services
 
