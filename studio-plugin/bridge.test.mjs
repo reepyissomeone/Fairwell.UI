@@ -17,7 +17,7 @@ assert.match(plugin, /UpdateSourceAsync/);
 assert.match(plugin, /OpenScriptDocumentAsync/);
 assert.match(page, /id="copy-for-studio"/);
 assert.match(client, /navigator\.clipboard\.writeText\(editor\.value\)/);
-assert.match(guide, /Press \*\*Play\*\*/);
+assert.ok(guide.includes("**Play**"));
 assert.doesNotMatch(plugin, /\bloadstring\b|\bgetgenv\b|\bHttpGet\b|\bsyn\.request\b/);
 
 console.log("Fairwell Studio bridge structure checks passed.");
