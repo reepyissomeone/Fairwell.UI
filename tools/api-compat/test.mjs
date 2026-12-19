@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { analyze } from "./index.mjs";
-import { suggestMembers, suggestEnumItems, getMemberType } from "./api-database.mjs";
+import { suggestMembers, suggestEnumItems, getMemberType, getMemberAccess, getClassAccess } from "./api-database.mjs";
 
 const clientScript = `
 local Players = game:GetService("Players")
@@ -196,6 +196,29 @@ tween.NotARealTweenMember = true
 `);
 assert.equal(inferredMethodReturn.diagnostics.filter(d => d.code === "FWAPI101").length, 1);
 assert.equal(inferredMethodReturn.diagnostics.find(d => d.code === "FWAPI101").className, "Tween");
+
+const blockedByScriptability = getMemberAccess({
+  Name: "InternalFlag",
+  MemberType: "Property",
+  IsScriptable: false,
+  Security: { Read: "None", Write: "None" }
+}, "client");
+assert.equal(blockedByScriptability.allowed, false);
+assert.match(blockedByScriptability.reason, /non-scriptable/);
+
+const ephemeralApi = getMemberAccess({
+  Name: "TemporaryMethod",
+  MemberType: "Function",
+  IsScriptable: true,
+  ReleaseState: "Ephemeral",
+  ReplacedWith: "ReplacementMethod"
+}, "client");
+assert.equal(ephemeralApi.allowed, true);
+assert.equal(ephemeralApi.releaseState, "Ephemeral");
+assert.equal(ephemeralApi.replacedWith, "ReplacementMethod");
+
+const nonCreatableMetadata = getClassAccess("Tween");
+assert.equal(nonCreatableMetadata.allowed, false);
 
 console.log("Fairwell API compatibility engine tests passed.");
 
