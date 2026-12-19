@@ -3108,10 +3108,14 @@
     "note": "Differences are preserved as a review queue; do not replace the more specific baseline type unless the official reference confirms the change.",
     "referenceAudit": {
       "primary": {
-        "not-documented": 363
+        "docs-confirm-baseline": 238,
+        "not-documented": 123,
+        "docs-other": 2
       },
       "parameters": {
-        "not-documented": 567
+        "docs-other": 5,
+        "not-documented": 286,
+        "docs-confirm-baseline": 276
       }
     }
   }

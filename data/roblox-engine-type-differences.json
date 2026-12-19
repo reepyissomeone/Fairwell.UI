@@ -16,8 +16,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Actor",
@@ -25,8 +25,8 @@
       "kind": "return",
       "baseline": "RBXScriptConnection",
       "current": "Connection",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptConnection",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Actor",
@@ -34,8 +34,8 @@
       "kind": "return",
       "baseline": "RBXScriptConnection",
       "current": "Connection",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptConnection",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AlignOrientation",
@@ -43,8 +43,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AnimationClipProvider",
@@ -52,8 +52,8 @@
       "kind": "return",
       "baseline": "RBXScriptSignal",
       "current": "EventInstance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptSignal",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AnimationClipProvider",
@@ -61,8 +61,8 @@
       "kind": "return",
       "baseline": "AnimationClip",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "AnimationClip",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AnimationClipProvider",
@@ -70,8 +70,8 @@
       "kind": "return",
       "baseline": "AnimationClip",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "AnimationClip",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AnimationClipProvider",
@@ -79,8 +79,8 @@
       "kind": "return",
       "baseline": "AnimationClip",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "AnimationClip",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AnimationClipProvider",
@@ -115,8 +115,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AnimationController",
@@ -124,8 +124,8 @@
       "kind": "return",
       "baseline": "AnimationTrack",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "AnimationTrack",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AnimationTrack",
@@ -133,8 +133,8 @@
       "kind": "return",
       "baseline": "RBXScriptSignal",
       "current": "EventInstance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptSignal",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Animator",
@@ -142,8 +142,8 @@
       "kind": "return",
       "baseline": "AnimationTrack",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "AnimationTrack?",
+      "referenceStatus": "matches-neither"
     },
     {
       "class": "Animator",
@@ -151,8 +151,8 @@
       "kind": "return",
       "baseline": "AnimationTrack",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "AnimationTrack",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Animator",
@@ -223,8 +223,8 @@
       "kind": "return",
       "baseline": "Decal",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Decal",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AssetService",
@@ -232,8 +232,8 @@
       "kind": "return",
       "baseline": "EditableImage",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "EditableImage",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AssetService",
@@ -241,8 +241,8 @@
       "kind": "return",
       "baseline": "EditableImage",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "EditableImage",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AssetService",
@@ -259,8 +259,8 @@
       "kind": "return",
       "baseline": "EditableMesh",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "EditableMesh",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AssetService",
@@ -268,8 +268,8 @@
       "kind": "return",
       "baseline": "EditableMesh",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "EditableMesh",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AssetService",
@@ -277,8 +277,8 @@
       "kind": "return",
       "baseline": "MeshPart",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "MeshPart",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AssetService",
@@ -286,8 +286,8 @@
       "kind": "return",
       "baseline": "SurfaceAppearance",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "SurfaceAppearance",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AssetService",
@@ -304,8 +304,8 @@
       "kind": "return",
       "baseline": "AudioPages",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "AudioPages",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AssetService",
@@ -313,8 +313,8 @@
       "kind": "return",
       "baseline": "AudioPages",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "AudioPages",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Attachment",
@@ -322,8 +322,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Attachment",
@@ -331,8 +331,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AuroraScript",
@@ -358,8 +358,8 @@
       "kind": "return",
       "baseline": "EditableImage",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "EditableImage",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarCreationService",
@@ -367,8 +367,8 @@
       "kind": "return",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarEditorService",
@@ -376,8 +376,8 @@
       "kind": "return",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarEditorService",
@@ -385,8 +385,8 @@
       "kind": "return",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarEditorService",
@@ -394,8 +394,8 @@
       "kind": "return",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarEditorService",
@@ -403,8 +403,8 @@
       "kind": "return",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarEditorService",
@@ -412,8 +412,8 @@
       "kind": "return",
       "baseline": "CatalogPages",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CatalogPages",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarEditorService",
@@ -421,8 +421,8 @@
       "kind": "return",
       "baseline": "InventoryPages",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "InventoryPages",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarEditorService",
@@ -430,8 +430,8 @@
       "kind": "return",
       "baseline": "InventoryPages",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "InventoryPages",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarEditorService",
@@ -439,8 +439,8 @@
       "kind": "return",
       "baseline": "OutfitPages",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "OutfitPages",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarEditorService",
@@ -448,8 +448,8 @@
       "kind": "return",
       "baseline": "OutfitPages",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "OutfitPages",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarEditorService",
@@ -457,8 +457,8 @@
       "kind": "return",
       "baseline": "CatalogPages",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CatalogPages",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarEditorService",
@@ -466,8 +466,8 @@
       "kind": "return",
       "baseline": "CatalogPages",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CatalogPages",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "BasePart",
@@ -475,8 +475,8 @@
       "kind": "return",
       "baseline": "RBXScriptConnection",
       "current": "Connection",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptConnection",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "BasePart",
@@ -484,8 +484,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "BasePart",
@@ -493,8 +493,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "BasePart",
@@ -502,8 +502,8 @@
       "kind": "return",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "BasePart",
@@ -511,8 +511,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "BaseWrap",
@@ -520,8 +520,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "BaseWrap",
@@ -529,8 +529,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "BaseWrap",
@@ -538,8 +538,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "BaseWrap",
@@ -547,8 +547,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "BodyGyro",
@@ -556,8 +556,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "BodyGyro",
@@ -565,8 +565,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Bone",
@@ -574,8 +574,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Bone",
@@ -583,8 +583,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Bone",
@@ -592,8 +592,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "BranchService",
@@ -628,8 +628,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Camera",
@@ -637,8 +637,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Camera",
@@ -646,8 +646,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Camera",
@@ -655,8 +655,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Camera",
@@ -664,8 +664,8 @@
       "kind": "return",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Camera",
@@ -673,8 +673,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "CaptureService",
@@ -700,8 +700,8 @@
       "kind": "return",
       "baseline": "ChatWindowMessageProperties",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "ChatWindowMessageProperties",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Collaborator",
@@ -718,8 +718,8 @@
       "kind": "return",
       "baseline": "RBXScriptSignal",
       "current": "EventInstance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptSignal",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "CollectionService",
@@ -727,8 +727,8 @@
       "kind": "return",
       "baseline": "RBXScriptSignal",
       "current": "EventInstance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptSignal",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "CollectionService",
@@ -754,8 +754,8 @@
       "kind": "return",
       "baseline": "ConfigSnapshot",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "ConfigSnapshot",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ConfigService",
@@ -763,8 +763,8 @@
       "kind": "return",
       "baseline": "ConfigSnapshot",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "ConfigSnapshot",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ConfigSnapshot",
@@ -772,8 +772,8 @@
       "kind": "return",
       "baseline": "RBXScriptSignal",
       "current": "EventInstance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptSignal",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ContentProvider",
@@ -781,8 +781,8 @@
       "kind": "return",
       "baseline": "RBXScriptSignal",
       "current": "EventInstance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptSignal",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ControllerPartSensor",
@@ -790,8 +790,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DataStore",
@@ -799,8 +799,8 @@
       "kind": "return",
       "baseline": "DataStoreKeyPages",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "DataStoreKeyPages",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DataStore",
@@ -808,8 +808,8 @@
       "kind": "return",
       "baseline": "DataStoreVersionPages",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "DataStoreVersionPages",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DataStoreService",
@@ -817,8 +817,8 @@
       "kind": "return",
       "baseline": "DataStore",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "DataStore",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DataStoreService",
@@ -826,8 +826,8 @@
       "kind": "return",
       "baseline": "DataStore",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "DataStore",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DataStoreService",
@@ -835,8 +835,8 @@
       "kind": "return",
       "baseline": "OrderedDataStore",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "OrderedDataStore",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DataStoreService",
@@ -844,8 +844,8 @@
       "kind": "return",
       "baseline": "DataStoreListingPages",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "DataStoreListingPages",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DebuggerConnection",
@@ -934,8 +934,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DigitsRigDescription",
@@ -943,8 +943,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DigitsRigDescription",
@@ -952,8 +952,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DigitsRigDescription",
@@ -961,8 +961,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DigitsRigDescription",
@@ -970,8 +970,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DigitsRigDescription",
@@ -979,8 +979,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DigitsRigDescription",
@@ -988,8 +988,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DigitsRigDescription",
@@ -997,8 +997,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DigitsRigDescription",
@@ -1006,8 +1006,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DigitsRigDescription",
@@ -1015,8 +1015,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DigitsRigDescription",
@@ -1024,8 +1024,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DigitsRigDescription",
@@ -1033,8 +1033,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DigitsRigDescription",
@@ -1042,8 +1042,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DigitsRigDescription",
@@ -1051,8 +1051,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DigitsRigDescription",
@@ -1060,8 +1060,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DragDetector",
@@ -1069,8 +1069,8 @@
       "kind": "return",
       "baseline": "RBXScriptConnection",
       "current": "Connection",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptConnection",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DragDetector",
@@ -1078,8 +1078,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DragDetector",
@@ -1087,8 +1087,8 @@
       "kind": "return",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "DragDetector",
@@ -1105,8 +1105,8 @@
       "kind": "return",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "EulerRotationCurve",
@@ -1114,8 +1114,8 @@
       "kind": "return",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "EulerRotationCurve",
@@ -1123,8 +1123,8 @@
       "kind": "return",
       "baseline": "FloatCurve",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "FloatCurve",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "EulerRotationCurve",
@@ -1132,8 +1132,8 @@
       "kind": "return",
       "baseline": "FloatCurve",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "FloatCurve",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "EulerRotationCurve",
@@ -1141,8 +1141,8 @@
       "kind": "return",
       "baseline": "FloatCurve",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "FloatCurve",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ExperienceService",
@@ -1240,8 +1240,8 @@
       "kind": "return",
       "baseline": "MeshPart",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "MeshPart",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "GenerationService",
@@ -1285,8 +1285,8 @@
       "kind": "return",
       "baseline": "MeshPart",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "MeshPart",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "GlobalDataStore",
@@ -1294,8 +1294,8 @@
       "kind": "return",
       "baseline": "RBXScriptConnection",
       "current": "Connection",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptConnection",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "GroupService",
@@ -1303,8 +1303,8 @@
       "kind": "return",
       "baseline": "StandardPages",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "StandardPages",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "GroupService",
@@ -1312,8 +1312,8 @@
       "kind": "return",
       "baseline": "StandardPages",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "StandardPages",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "GuiBase2d",
@@ -1366,8 +1366,8 @@
       "kind": "return",
       "baseline": "Rect",
       "current": "Rect2D",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Rect",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "GuiService",
@@ -1384,8 +1384,8 @@
       "kind": "property",
       "baseline": "Rect",
       "current": "Rect2D",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Rect",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HandleAdornment",
@@ -1393,8 +1393,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HttpService",
@@ -1402,8 +1402,8 @@
       "kind": "return",
       "baseline": "WebStreamClient",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "WebStreamClient",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HttpService",
@@ -1420,8 +1420,8 @@
       "kind": "return",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Humanoid",
@@ -1429,8 +1429,8 @@
       "kind": "return",
       "baseline": "AnimationTrack",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "AnimationTrack",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Humanoid",
@@ -1438,8 +1438,8 @@
       "kind": "return",
       "baseline": "AnimationTrack",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "AnimationTrack",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -1447,8 +1447,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -1465,8 +1465,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -1474,8 +1474,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -1483,8 +1483,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -1492,8 +1492,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -1501,8 +1501,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -1510,8 +1510,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -1519,8 +1519,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -1528,8 +1528,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -1537,8 +1537,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -1546,8 +1546,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -1555,8 +1555,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -1564,8 +1564,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -1573,8 +1573,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -1582,8 +1582,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -1591,8 +1591,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -1600,8 +1600,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -1609,8 +1609,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -1618,8 +1618,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -1627,8 +1627,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -1636,8 +1636,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -1645,8 +1645,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -1654,8 +1654,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "IKControl",
@@ -1663,8 +1663,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "IKControl",
@@ -1672,8 +1672,8 @@
       "kind": "return",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "IKControl",
@@ -1681,8 +1681,8 @@
       "kind": "return",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "IKControl",
@@ -1690,8 +1690,8 @@
       "kind": "return",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "IKControl",
@@ -1699,8 +1699,8 @@
       "kind": "return",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "IKControl",
@@ -1708,8 +1708,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ImageButton",
@@ -1717,8 +1717,8 @@
       "kind": "property",
       "baseline": "Rect",
       "current": "Rect2D",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Rect",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ImageLabel",
@@ -1726,8 +1726,8 @@
       "kind": "property",
       "baseline": "Rect",
       "current": "Rect2D",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Rect",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "InsertService",
@@ -1735,8 +1735,8 @@
       "kind": "return",
       "baseline": "MeshPart",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "MeshPart",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Instance",
@@ -1744,8 +1744,8 @@
       "kind": "return",
       "baseline": "Actor",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Actor?",
+      "referenceStatus": "matches-neither"
     },
     {
       "class": "Instance",
@@ -1753,8 +1753,8 @@
       "kind": "return",
       "baseline": "RBXScriptSignal",
       "current": "EventInstance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptSignal",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Instance",
@@ -1762,8 +1762,8 @@
       "kind": "return",
       "baseline": "RBXScriptSignal",
       "current": "EventInstance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptSignal",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "JointInstance",
@@ -1771,8 +1771,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "JointInstance",
@@ -1780,8 +1780,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "LinkedInstanceService",
@@ -1807,8 +1807,8 @@
       "kind": "return",
       "baseline": "Logger",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Logger",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Logger",
@@ -1816,8 +1816,8 @@
       "kind": "return",
       "baseline": "Logger",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Logger",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "MLService",
@@ -1825,8 +1825,8 @@
       "kind": "return",
       "baseline": "MLSession",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "MLSession",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "MarketplaceService",
@@ -1834,8 +1834,8 @@
       "kind": "return",
       "baseline": "RBXScriptConnection",
       "current": "Connection",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptConnection",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "MaterialService",
@@ -1852,8 +1852,8 @@
       "kind": "return",
       "baseline": "MaterialVariant",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "MaterialVariant",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "MemStorageService",
@@ -1879,8 +1879,8 @@
       "kind": "return",
       "baseline": "MemoryStoreHashMapPages",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "MemoryStoreHashMapPages",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "MemoryStoreService",
@@ -1897,8 +1897,8 @@
       "kind": "return",
       "baseline": "MemoryStoreHashMap",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "MemoryStoreHashMap",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "MemoryStoreService",
@@ -1906,8 +1906,8 @@
       "kind": "return",
       "baseline": "MemoryStoreQueue",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "MemoryStoreQueue",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "MemoryStoreService",
@@ -1915,8 +1915,8 @@
       "kind": "return",
       "baseline": "MemoryStoreSortedMap",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "MemoryStoreSortedMap",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "MessagingService",
@@ -1924,8 +1924,8 @@
       "kind": "return",
       "baseline": "RBXScriptConnection",
       "current": "Connection",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptConnection",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "MetaBreakpointManager",
@@ -1942,8 +1942,8 @@
       "kind": "return",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Model",
@@ -1951,8 +1951,8 @@
       "kind": "return",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Model",
@@ -1969,8 +1969,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ModerationService",
@@ -1978,8 +1978,8 @@
       "kind": "return",
       "baseline": "RBXScriptConnection",
       "current": "Connection",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptConnection",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ModerationService",
@@ -1996,8 +1996,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Mouse",
@@ -2005,8 +2005,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Mouse",
@@ -2014,8 +2014,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Mouse",
@@ -2023,8 +2023,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "NavigationGenerator",
@@ -2059,8 +2059,8 @@
       "kind": "return",
       "baseline": "RBXScriptSignal",
       "current": "EventInstance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptSignal",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "OmniRecommendationsService",
@@ -2077,8 +2077,8 @@
       "kind": "return",
       "baseline": "OpenCloudApiV1",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "OpenCloudApiV1",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "OrderedDataStore",
@@ -2086,8 +2086,8 @@
       "kind": "return",
       "baseline": "DataStorePages",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "DataStorePages",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "PVInstance",
@@ -2095,8 +2095,8 @@
       "kind": "return",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "PVInstance",
@@ -2104,8 +2104,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "PVInstance",
@@ -2113,8 +2113,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "PackageService",
@@ -2131,8 +2131,8 @@
       "kind": "return",
       "baseline": "Rect",
       "current": "Rect2D",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Rect",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "PathfindingService",
@@ -2140,8 +2140,8 @@
       "kind": "return",
       "baseline": "Path",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Path",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "PathfindingService",
@@ -2149,8 +2149,8 @@
       "kind": "return",
       "baseline": "Path",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Path",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "PathfindingService",
@@ -2158,8 +2158,8 @@
       "kind": "return",
       "baseline": "Path",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Path",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "PathfindingService",
@@ -2167,8 +2167,8 @@
       "kind": "return",
       "baseline": "Path",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Path",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Player",
@@ -2185,8 +2185,8 @@
       "kind": "return",
       "baseline": "Mouse",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Mouse",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "PlayerViewService",
@@ -2194,8 +2194,8 @@
       "kind": "return",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "PlayerViewService",
@@ -2212,8 +2212,8 @@
       "kind": "return",
       "baseline": "Model",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Model",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Players",
@@ -2221,8 +2221,8 @@
       "kind": "return",
       "baseline": "Model",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Model",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Players",
@@ -2230,8 +2230,8 @@
       "kind": "return",
       "baseline": "Model",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Model",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Players",
@@ -2239,8 +2239,8 @@
       "kind": "return",
       "baseline": "Model",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Model",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Players",
@@ -2266,8 +2266,8 @@
       "kind": "return",
       "baseline": "BanHistoryPages",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "BanHistoryPages",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Players",
@@ -2275,8 +2275,8 @@
       "kind": "return",
       "baseline": "Model",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Model",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Players",
@@ -2284,8 +2284,8 @@
       "kind": "return",
       "baseline": "FriendPages",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "FriendPages",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Players",
@@ -2293,8 +2293,8 @@
       "kind": "return",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Players",
@@ -2302,8 +2302,8 @@
       "kind": "return",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Players",
@@ -2311,8 +2311,8 @@
       "kind": "return",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Players",
@@ -2320,8 +2320,8 @@
       "kind": "return",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Players",
@@ -2329,8 +2329,8 @@
       "kind": "return",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Players",
@@ -2338,8 +2338,8 @@
       "kind": "return",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Players",
@@ -2347,8 +2347,8 @@
       "kind": "return",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Plugin",
@@ -2356,8 +2356,8 @@
       "kind": "return",
       "baseline": "DockWidgetPluginGui",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "DockWidgetPluginGui",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Plugin",
@@ -2365,8 +2365,8 @@
       "kind": "return",
       "baseline": "DockWidgetPluginGui",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "DockWidgetPluginGui",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Plugin",
@@ -2374,8 +2374,8 @@
       "kind": "return",
       "baseline": "PluginAction",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "PluginAction",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Plugin",
@@ -2383,8 +2383,8 @@
       "kind": "return",
       "baseline": "PluginMenu",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "PluginMenu",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Plugin",
@@ -2401,8 +2401,8 @@
       "kind": "return",
       "baseline": "PluginToolbar",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "PluginToolbar",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Plugin",
@@ -2410,8 +2410,8 @@
       "kind": "return",
       "baseline": "PluginMouse",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "PluginMouse",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "PluginConnection",
@@ -2419,8 +2419,8 @@
       "kind": "return",
       "baseline": "RBXScriptConnection",
       "current": "Connection",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptConnection",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "PluginGui",
@@ -2437,8 +2437,8 @@
       "kind": "return",
       "baseline": "PluginToolbarButton",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "PluginToolbarButton",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "PluginToolbar",
@@ -2455,8 +2455,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "QueueService",
@@ -2473,8 +2473,8 @@
       "kind": "return",
       "baseline": "RecommendationPages",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RecommendationPages",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "RemoteCommandService",
@@ -2491,8 +2491,8 @@
       "kind": "return",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "RemoteCommandService",
@@ -2500,8 +2500,8 @@
       "kind": "return",
       "baseline": "RBXScriptSignal",
       "current": "EventInstance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptSignal",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "RemoteCommandService",
@@ -2509,8 +2509,8 @@
       "kind": "return",
       "baseline": "RBXScriptSignal",
       "current": "EventInstance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptSignal",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "RenderingTest",
@@ -2527,8 +2527,8 @@
       "kind": "return",
       "baseline": "RBXScriptConnection",
       "current": "Connection",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptConnection",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "RunService",
@@ -2536,8 +2536,8 @@
       "kind": "return",
       "baseline": "RBXScriptConnection",
       "current": "Connection",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptConnection",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "RunService",
@@ -2545,8 +2545,8 @@
       "kind": "return",
       "baseline": "RBXScriptConnection",
       "current": "Connection",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptConnection",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "RunService",
@@ -2554,8 +2554,8 @@
       "kind": "return",
       "baseline": "RBXScriptConnection",
       "current": "Connection",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptConnection",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ScriptDocument",
@@ -2563,8 +2563,8 @@
       "kind": "return",
       "baseline": "LuaSourceContainer",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "LuaSourceContainer",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ScriptEditorService",
@@ -2572,8 +2572,8 @@
       "kind": "return",
       "baseline": "ScriptDocument",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "ScriptDocument",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ScriptEditorService",
@@ -2635,8 +2635,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "StandardQueue",
@@ -2671,8 +2671,8 @@
       "kind": "return",
       "baseline": "StudioScreenshotCapture",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "StudioScreenshotCapture",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "StudioPublishService",
@@ -2689,8 +2689,8 @@
       "kind": "return",
       "baseline": "StudioScreenshotCapture",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "StudioScreenshotCapture",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "StudioWidgetsService",
@@ -2725,8 +2725,8 @@
       "kind": "return",
       "baseline": "TerrainRegion",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "TerrainRegion",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Terrain",
@@ -2833,8 +2833,8 @@
       "kind": "return",
       "baseline": "TestSuite",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "TestSuite",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "TestService",
@@ -2842,8 +2842,8 @@
       "kind": "return",
       "baseline": "TestCase",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "TestCase",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "TestService",
@@ -2860,8 +2860,8 @@
       "kind": "return",
       "baseline": "TestRunResult",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "TestRunResult",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "TestSuite",
@@ -2869,8 +2869,8 @@
       "kind": "return",
       "baseline": "TestCase",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "TestCase",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "TextChannel",
@@ -2878,8 +2878,8 @@
       "kind": "return",
       "baseline": "TextChatMessage",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "TextChatMessage",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "TextChannel",
@@ -2887,8 +2887,8 @@
       "kind": "return",
       "baseline": "TextChatMessage",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "TextChatMessage",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "TextChannel",
@@ -2950,8 +2950,8 @@
       "kind": "return",
       "baseline": "TextFilterResult",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "TextFilterResult",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "TextService",
@@ -2959,8 +2959,8 @@
       "kind": "return",
       "baseline": "TextFilterTranslatedResult",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "TextFilterTranslatedResult",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "TextService",
@@ -2968,8 +2968,8 @@
       "kind": "return",
       "baseline": "TextFilterResult",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "TextFilterResult",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "TextureGenerationService",
@@ -3004,8 +3004,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "TweenService",
@@ -3013,8 +3013,8 @@
       "kind": "return",
       "baseline": "Tween",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Tween",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "UGCValidationService",
@@ -3067,8 +3067,8 @@
       "kind": "return",
       "baseline": "RBXScriptConnection",
       "current": "Connection",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "RBXScriptConnection",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "UserInputService",
@@ -3076,8 +3076,8 @@
       "kind": "return",
       "baseline": "InputObject",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "InputObject",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "UserInputService",
@@ -3085,8 +3085,8 @@
       "kind": "return",
       "baseline": "InputObject",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "InputObject",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "UserInputService",
@@ -3094,8 +3094,8 @@
       "kind": "return",
       "baseline": "TextBox",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "TextBox",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "UserInputService",
@@ -3103,8 +3103,8 @@
       "kind": "return",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "UserInputService",
@@ -3112,8 +3112,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "VRService",
@@ -3121,8 +3121,8 @@
       "kind": "return",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "VRService",
@@ -3139,8 +3139,8 @@
       "kind": "return",
       "baseline": "FloatCurve",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "FloatCurve",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Vector3Curve",
@@ -3148,8 +3148,8 @@
       "kind": "return",
       "baseline": "FloatCurve",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "FloatCurve",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Vector3Curve",
@@ -3157,8 +3157,8 @@
       "kind": "return",
       "baseline": "FloatCurve",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "FloatCurve",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "VideoService",
@@ -3166,8 +3166,8 @@
       "kind": "return",
       "baseline": "VideoSampler",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "VideoSampler",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ViewportFrame",
@@ -3220,8 +3220,8 @@
       "kind": "return",
       "baseline": "EditableMesh",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "EditableMesh",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "WrapDeformer",
@@ -3229,8 +3229,8 @@
       "kind": "return",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "WrapLayer",
@@ -3238,8 +3238,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "WrapLayer",
@@ -3247,8 +3247,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "WrapLayer",
@@ -3256,8 +3256,8 @@
       "kind": "property",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "WrapTarget",
@@ -3265,8 +3265,8 @@
       "kind": "return",
       "baseline": "EditableImage",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "EditableImage",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "WrapTarget",
@@ -3274,8 +3274,8 @@
       "kind": "return",
       "baseline": "EditableImage",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "EditableImage",
+      "referenceStatus": "baseline-matches"
     }
   ],
   "parameterTypeDifferences": [
@@ -8953,7 +8953,9 @@
   "referenceCommit": "ee698cc691486d4f20a726559c1bcf5b1940e3ef",
   "referenceAudit": {
     "primary": {
-      "not-documented": 363
+      "baseline-matches": 238,
+      "not-documented": 123,
+      "matches-neither": 2
     },
     "parameters": {
       "not-documented": 567
