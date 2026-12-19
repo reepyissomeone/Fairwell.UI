@@ -143,7 +143,7 @@
       "baseline": "AnimationTrack",
       "current": "Instance",
       "referenceType": "AnimationTrack?",
-      "referenceStatus": "matches-neither"
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Animator",
@@ -1745,7 +1745,7 @@
       "baseline": "Actor",
       "current": "Instance",
       "referenceType": "Actor?",
-      "referenceStatus": "matches-neither"
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Instance",
@@ -3286,8 +3286,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player?",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AdService",
@@ -3326,8 +3326,8 @@
       "name": "disclosureButton",
       "baseline": "GuiButton",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "GuiButton",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AdService",
@@ -3336,8 +3336,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AnalyticsService",
@@ -3346,8 +3346,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AnalyticsService",
@@ -3356,8 +3356,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AnalyticsService",
@@ -3366,8 +3366,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AnalyticsService",
@@ -3376,8 +3376,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AnalyticsService",
@@ -3386,8 +3386,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AnalyticsService",
@@ -3396,8 +3396,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AnalyticsService",
@@ -3406,8 +3406,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AnalyticsService",
@@ -3416,8 +3416,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AnalyticsService",
@@ -3426,8 +3426,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AnalyticsService",
@@ -3436,8 +3436,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AnimationClipProvider",
@@ -3446,8 +3446,8 @@
       "name": "animationClip",
       "baseline": "AnimationClip",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "AnimationClip",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AnimationClipProvider",
@@ -3456,8 +3456,8 @@
       "name": "animationClip",
       "baseline": "AnimationClip",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "AnimationClip",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AnimationController",
@@ -3476,8 +3476,8 @@
       "name": "animation",
       "baseline": "Animation",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Animation",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Animator",
@@ -3516,8 +3516,8 @@
       "name": "animation",
       "baseline": "Animation",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Animation",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Animator",
@@ -3696,8 +3696,8 @@
       "name": "decal",
       "baseline": "Decal",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Decal",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AssetService",
@@ -3706,8 +3706,8 @@
       "name": "decal",
       "baseline": "Decal",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Decal",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AssetService",
@@ -3716,8 +3716,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AssetService",
@@ -3726,8 +3726,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AssetService",
@@ -3736,8 +3736,8 @@
       "name": "searchParameters",
       "baseline": "AudioSearchParams",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "AudioSearchParams",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AssetService",
@@ -3746,8 +3746,8 @@
       "name": "searchParameters",
       "baseline": "AudioSearchParams",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "AudioSearchParams",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AudioAnalyzer",
@@ -3846,8 +3846,8 @@
       "name": "listener",
       "baseline": "AudioListener",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "AudioListener",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AudioEmitter",
@@ -3926,8 +3926,8 @@
       "name": "emitter",
       "baseline": "AudioEmitter",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "AudioEmitter",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AudioListener",
@@ -4106,8 +4106,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarCreationService",
@@ -4126,8 +4126,8 @@
       "name": "humanoidModel",
       "baseline": "Model",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Model",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarCreationService",
@@ -4136,8 +4136,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarCreationService",
@@ -4146,8 +4146,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarCreationService",
@@ -4156,8 +4156,8 @@
       "name": "humanoidDescription",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarCreationService",
@@ -4166,8 +4166,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarCreationService",
@@ -4176,8 +4176,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarCreationService",
@@ -4186,8 +4186,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarCreationService",
@@ -4206,8 +4206,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player?",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarCreationService",
@@ -4216,8 +4216,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player?",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarCreationService",
@@ -4226,8 +4226,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player?",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarCreationService",
@@ -4236,8 +4236,8 @@
       "name": "humanoidDescription",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarEditorService",
@@ -4246,8 +4246,8 @@
       "name": "humanoidDescription",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarEditorService",
@@ -4256,8 +4256,8 @@
       "name": "humanoidDescription",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarEditorService",
@@ -4266,8 +4266,8 @@
       "name": "humanoidDescription",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarEditorService",
@@ -4276,8 +4276,8 @@
       "name": "humanoidDescription",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarEditorService",
@@ -4376,8 +4376,8 @@
       "name": "outfit",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarEditorService",
@@ -4386,8 +4386,8 @@
       "name": "humanoidDescription",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "AvatarEditorService",
@@ -4406,8 +4406,8 @@
       "name": "updatedOutfit",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "BasePart",
@@ -4416,8 +4416,8 @@
       "name": "part",
       "baseline": "BasePart",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "BasePart",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "BasePart",
@@ -4436,8 +4436,8 @@
       "name": "playerInstance",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "BasePart",
@@ -4496,8 +4496,8 @@
       "name": "endPos",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Camera",
@@ -4506,8 +4506,8 @@
       "name": "endFocus",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Camera",
@@ -4526,8 +4526,8 @@
       "name": "boundingBoxCFrame",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "CaptureService",
@@ -4696,8 +4696,8 @@
       "name": "capture",
       "baseline": "Capture",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Capture",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "CaptureService",
@@ -4726,8 +4726,8 @@
       "name": "capture",
       "baseline": "Capture",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Capture",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "CaptureService",
@@ -4746,8 +4746,8 @@
       "name": "playerFrom",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Chat",
@@ -4756,8 +4756,8 @@
       "name": "playerTo",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Chat",
@@ -4766,8 +4766,8 @@
       "name": "playerFrom",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Chat",
@@ -4776,8 +4776,8 @@
       "name": "playerToFilterFor",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Chat",
@@ -4856,8 +4856,8 @@
       "name": "user",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "CommerceService",
@@ -4876,8 +4876,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ConfigService",
@@ -4886,8 +4886,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ControlState",
@@ -5266,8 +5266,8 @@
       "name": "image",
       "baseline": "EditableImage",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "EditableImage",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "EditableImage",
@@ -5276,8 +5276,8 @@
       "name": "image",
       "baseline": "EditableImage",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "EditableImage",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "EditableImage",
@@ -5286,8 +5286,8 @@
       "name": "sourceTexture",
       "baseline": "EditableImage",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "EditableImage",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "EditableMesh",
@@ -5296,8 +5296,8 @@
       "name": "cframe",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "EditableMesh",
@@ -5306,8 +5306,8 @@
       "name": "cframe",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ExperienceStateRecordingService",
@@ -5376,8 +5376,8 @@
       "name": "cframe",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "GamePassService",
@@ -5386,8 +5386,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "GamepadService",
@@ -5396,8 +5396,8 @@
       "name": "guiObject",
       "baseline": "GuiObject",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "GuiObject?",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "GeneratedFolder",
@@ -5406,8 +5406,8 @@
       "name": "part",
       "baseline": "BasePart",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "BasePart",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "GenerationService",
@@ -5426,8 +5426,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "GenerationService",
@@ -5436,8 +5436,8 @@
       "name": "meshPart",
       "baseline": "MeshPart",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "MeshPart",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "GeometryService",
@@ -5446,8 +5446,8 @@
       "name": "part",
       "baseline": "BasePart",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "BasePart",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "GeometryService",
@@ -5456,8 +5456,8 @@
       "name": "part",
       "baseline": "BasePart",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "BasePart",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "GeometryService",
@@ -5466,8 +5466,8 @@
       "name": "part",
       "baseline": "BasePart",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "BasePart",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "GlobalDataStore",
@@ -5476,8 +5476,8 @@
       "name": "options",
       "baseline": "DataStoreGetOptions",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "DataStoreGetOptions",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "GlobalDataStore",
@@ -5486,8 +5486,8 @@
       "name": "options",
       "baseline": "DataStoreIncrementOptions",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "DataStoreIncrementOptions",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "GlobalDataStore",
@@ -5496,8 +5496,8 @@
       "name": "options",
       "baseline": "DataStoreSetOptions",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "DataStoreSetOptions",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "GuiBase2d",
@@ -5586,8 +5586,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HeapProfilerService",
@@ -5616,8 +5616,8 @@
       "name": "humanoidDescription",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Humanoid",
@@ -5626,8 +5626,8 @@
       "name": "humanoidDescription",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Humanoid",
@@ -5646,8 +5646,8 @@
       "name": "humanoidDescription",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Humanoid",
@@ -5656,8 +5656,8 @@
       "name": "humanoidDescription",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Humanoid",
@@ -5676,8 +5676,8 @@
       "name": "part",
       "baseline": "BasePart",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "BasePart",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Humanoid",
@@ -5686,8 +5686,8 @@
       "name": "animation",
       "baseline": "Animation",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Animation",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Humanoid",
@@ -5696,8 +5696,8 @@
       "name": "part",
       "baseline": "BasePart",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "BasePart",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Humanoid",
@@ -5746,8 +5746,8 @@
       "name": "animation",
       "baseline": "Animation",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Animation",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "HumanoidRigDescription",
@@ -5806,8 +5806,8 @@
       "name": "user",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "MarketplaceService",
@@ -5816,8 +5816,8 @@
       "name": "user",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "MarketplaceService",
@@ -5826,8 +5826,8 @@
       "name": "user",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "MarketplaceService",
@@ -5836,8 +5836,8 @@
       "name": "user",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "MarketplaceService",
@@ -5846,8 +5846,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "MarketplaceService",
@@ -5866,8 +5866,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "MarketplaceService",
@@ -5876,8 +5876,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "MarketplaceService",
@@ -5886,8 +5886,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "MarketplaceService",
@@ -5896,8 +5896,8 @@
       "name": "user",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "MarketplaceService",
@@ -5906,8 +5906,8 @@
       "name": "user",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "MarketplaceService",
@@ -5926,8 +5926,8 @@
       "name": "sender",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "MarketplaceService",
@@ -5936,8 +5936,8 @@
       "name": "user",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "MarketplaceService",
@@ -5956,8 +5956,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "MarketplaceService",
@@ -6016,8 +6016,8 @@
       "name": "playerInstance",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Model",
@@ -6026,8 +6026,8 @@
       "name": "playerInstance",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Model",
@@ -6036,8 +6036,8 @@
       "name": "cframe",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ModelInfoService",
@@ -6106,8 +6106,8 @@
       "name": "targetCFrame",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "PartyEmulatorService",
@@ -6126,8 +6126,8 @@
       "name": "part",
       "baseline": "BasePart",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "BasePart",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "PhysicsService",
@@ -6176,8 +6176,8 @@
       "name": "part",
       "baseline": "BasePart",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "BasePart",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "PlatformLibraries",
@@ -6196,8 +6196,8 @@
       "name": "part",
       "baseline": "BasePart",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "BasePart",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Player",
@@ -6276,8 +6276,8 @@
       "name": "humanoidDescription",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Player",
@@ -6286,8 +6286,8 @@
       "name": "humanoidDescription",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Player",
@@ -6296,8 +6296,8 @@
       "name": "part",
       "baseline": "BasePart",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "BasePart",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Player",
@@ -6326,8 +6326,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "PlayerViewService",
@@ -6356,8 +6356,8 @@
       "name": "description",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Players",
@@ -6366,8 +6366,8 @@
       "name": "description",
       "baseline": "HumanoidDescription",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "HumanoidDescription",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Players",
@@ -6396,8 +6396,8 @@
       "name": "character",
       "baseline": "Model",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Model",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Players",
@@ -6526,8 +6526,8 @@
       "name": "character",
       "baseline": "Model",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Model",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Plugin",
@@ -6536,8 +6536,8 @@
       "name": "script",
       "baseline": "LuaSourceContainer",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "LuaSourceContainer",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "PluginConnectionService",
@@ -6586,8 +6586,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ProximityPrompt",
@@ -6796,8 +6796,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "RemoteEvent",
@@ -6806,8 +6806,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "RemoteEvent",
@@ -6826,8 +6826,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "RemoteFunction",
@@ -6916,8 +6916,8 @@
       "name": "scriptInstance",
       "baseline": "LuaSourceContainer",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "LuaSourceContainer",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ScriptDebuggerService",
@@ -6926,8 +6926,8 @@
       "name": "scriptInstance",
       "baseline": "LuaSourceContainer",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "LuaSourceContainer",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ScriptEditorService",
@@ -6956,8 +6956,8 @@
       "name": "script",
       "baseline": "LuaSourceContainer",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "LuaSourceContainer",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ScriptEditorService",
@@ -6966,8 +6966,8 @@
       "name": "script",
       "baseline": "LuaSourceContainer",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "LuaSourceContainer",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ScriptEditorService",
@@ -6976,8 +6976,8 @@
       "name": "script",
       "baseline": "LuaSourceContainer",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "LuaSourceContainer",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ScriptEditorService",
@@ -7036,8 +7036,8 @@
       "name": "script",
       "baseline": "LuaSourceContainer",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "LuaSourceContainer",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ScriptProfilerService",
@@ -7046,8 +7046,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ScriptProfilerService",
@@ -7056,8 +7056,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ScriptProfilerService",
@@ -7066,8 +7066,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "ScriptProfilerService",
@@ -7086,8 +7086,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "SocialService",
@@ -7096,8 +7096,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "SocialService",
@@ -7186,8 +7186,8 @@
       "name": "rule",
       "baseline": "StyleRule",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "StyleRule",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "StylingService",
@@ -7246,8 +7246,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Terrain",
@@ -7276,8 +7276,8 @@
       "name": "cframe",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Terrain",
@@ -7296,8 +7296,8 @@
       "name": "cframe",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Terrain",
@@ -7316,8 +7316,8 @@
       "name": "cframe",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Terrain",
@@ -7346,8 +7346,8 @@
       "name": "region",
       "baseline": "TerrainRegion",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "TerrainRegion",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "Terrain",
@@ -7466,8 +7466,8 @@
       "name": "requester",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "TextChannel",
@@ -7756,8 +7756,8 @@
       "name": "params",
       "baseline": "GetTextBoundsParams",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "GetTextBoundsParams",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "TextureGenerationService",
@@ -8536,8 +8536,8 @@
       "name": "player",
       "baseline": "Player",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "Player",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "UnreliableRemoteEvent",
@@ -8706,8 +8706,8 @@
       "name": "cframe",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "VRService",
@@ -8856,8 +8856,8 @@
       "name": "cframe",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "WorldRoot",
@@ -8866,8 +8866,8 @@
       "name": "cframe",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "WorldRoot",
@@ -8876,8 +8876,8 @@
       "name": "part",
       "baseline": "BasePart",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "BasePart",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "WorldRoot",
@@ -8886,8 +8886,8 @@
       "name": "part",
       "baseline": "BasePart",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "BasePart",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "WorldRoot",
@@ -8896,8 +8896,8 @@
       "name": "target",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "WorldRoot",
@@ -8906,8 +8906,8 @@
       "name": "part",
       "baseline": "BasePart",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "BasePart",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "WrapDeformer",
@@ -8916,8 +8916,8 @@
       "name": "originalCFrame",
       "baseline": "CFrame",
       "current": "CoordinateFrame",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "CFrame",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "WrapTarget",
@@ -8926,8 +8926,8 @@
       "name": "texture",
       "baseline": "EditableImage",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "EditableImage",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "WrapTarget",
@@ -8936,8 +8936,8 @@
       "name": "texture",
       "baseline": "EditableImage",
       "current": "Object",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "EditableImage",
+      "referenceStatus": "baseline-matches"
     },
     {
       "class": "WrapTarget",
@@ -8946,19 +8946,19 @@
       "name": "wrapTextureTransfer",
       "baseline": "WrapTextureTransfer",
       "current": "Instance",
-      "referenceType": null,
-      "referenceStatus": "not-documented"
+      "referenceType": "WrapTextureTransfer",
+      "referenceStatus": "baseline-matches"
     }
   ],
   "referenceCommit": "ee698cc691486d4f20a726559c1bcf5b1940e3ef",
   "referenceAudit": {
     "primary": {
-      "baseline-matches": 238,
-      "not-documented": 123,
-      "matches-neither": 2
+      "baseline-matches": 240,
+      "not-documented": 123
     },
     "parameters": {
-      "not-documented": 567
+      "baseline-matches": 148,
+      "not-documented": 419
     }
   }
 }
