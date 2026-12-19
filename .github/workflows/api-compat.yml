@@ -1,4 +1,4 @@
-name: API Compatibility Engine
+name: Fairwell UI Runtime and API Checks
 
 on:
   push:
@@ -12,9 +12,9 @@ on:
   pull_request:
     paths:
       - "tools/api-compat/**"
+      - "runtime/ui/**"
       - "data/roblox-*.json"
-      - "docs/ROBLOX_API_COVERAGE.md"
-      - "docs/API_COMPATIBILITY_ENGINE.md"
+      - "docs/**"
       - "README.md"
       - ".github/workflows/api-compat.yml"
   workflow_dispatch:
