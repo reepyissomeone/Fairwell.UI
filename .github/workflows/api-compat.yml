@@ -74,6 +74,8 @@ jobs:
           node tools/api-compat/query-api.mjs differences TweenService
           node tools/api-compat/query-api.mjs coverage --missing --limit 5
           node tools/api-compat/query-api.mjs coverage --services --limit 5
+          node tools/api-compat/query-api.mjs coverage --missing-enums --limit 5
+          node tools/api-compat/query-api.mjs coverage --docs-only-enums --limit 5
           node tools/api-compat/query-api.mjs members --release-state Ephemeral --limit 2
           node tools/api-compat/query-api.mjs members --security RobloxScriptSecurity --limit 2
       - name: Smoke test autocomplete
