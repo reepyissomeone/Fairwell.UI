@@ -217,7 +217,7 @@ assert.equal(ephemeralApi.allowed, true);
 assert.equal(ephemeralApi.releaseState, "Ephemeral");
 assert.equal(ephemeralApi.replacedWith, "ReplacementMethod");
 
-const nonCreatableMetadata = getClassAccess("Tween");
+const nonCreatableMetadata = getClassAccess("EditableImage");
 assert.equal(nonCreatableMetadata.allowed, false);
 const branchMethod = resolveMember("BranchService", "ArchiveBranchAsync");
 assert.equal(branchMethod?.ReleaseState, "Ephemeral");
