@@ -7,7 +7,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const dataDir = path.join(root, "data");
 const reportPath = path.join(dataDir, "roblox-engine-type-differences.json");
 const manifest = JSON.parse(fs.readFileSync(path.join(dataDir, "roblox-engine-api-manifest.json"), "utf8"));
-const report = JSON.parse(fs.readFileSync(reportPath, "utf8"));
+const reportText = fs.readFileSync(reportPath, "utf8");
+const report = JSON.parse(reportText.endsWith("\\n") ? reportText.slice(0, -2) : reportText);
 const referenceByClass = new Map();
 
 for (const relativePath of manifest.referenceFiles ?? []) {
