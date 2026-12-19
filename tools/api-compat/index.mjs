@@ -286,6 +286,8 @@ export function analyze(source, options = {}) {
         add("FWAPI102", severity, `${apiClass}.${member.value} is not available in ${context} context: ${access.reason}`, member, { className: apiClass, member: member.value, security: access.security, tags: access.tags });
       } else if (access.tags.includes("Hidden")) {
         add("FWAPI102", "warning", `${apiClass}.${member.value} is tagged Hidden in the Studio API dump; do not treat it as a supported public API.`, member, { className: apiClass, member: member.value, tags: access.tags });
+      } else if (access.isUserFacing === false || access.isPublic === false) {
+        add("FWAPI102", "warning", `${apiClass}.${member.value} is not marked as a public, user-facing API in the current Studio metadata.`, member, { className: apiClass, member: member.value, isPublic: access.isPublic, isUserFacing: access.isUserFacing });
       }
       const hasDedicatedDeprecationRule = rules.rules.some(rule => (rule.service === ruleClass || rule.service === "*") && (rule.member === "*" || rule.member === member.value) && ["FWAPI004", "FWAPI008"].includes(rule.code));
       if (access.tags.includes("Deprecated") && !hasDedicatedDeprecationRule) {
