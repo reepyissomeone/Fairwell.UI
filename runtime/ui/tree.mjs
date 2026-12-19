@@ -8,8 +8,23 @@ function normalizeProperties(className, properties = {}) {
   if (!properties || typeof properties !== "object" || Array.isArray(properties)) {
     throw new TypeError("GuiNode properties must be an object.");
   }
+  const isScreen = className === screenGuiClass;
+  const allowed = new Set(isScreen
+    ? ["Name", "Enabled"]
+    : ["Name", "Position", "Size", "AnchorPoint", "Visible", "ZIndex", "ClipsDescendants"]);
+  for (const name of Object.keys(properties)) {
+    if (!allowed.has(name)) throw new RangeError(`Unsupported ${className} property in this runtime slice: ${name}`);
+  }
+  if (properties.Name !== undefined && typeof properties.Name !== "string") {
+    throw new TypeError("Name must be a string.");
+  }
+  if (isScreen) {
+    const enabled = properties.Enabled ?? true;
+    if (typeof enabled !== "boolean") throw new TypeError("Enabled must be a boolean.");
+    return { Name: properties.Name ?? className, Enabled: enabled };
+  }
   const normalized = {
-    Name: typeof properties.Name === "string" ? properties.Name : className,
+    Name: properties.Name ?? className,
     Position: UDim2.from(properties.Position ?? new UDim2()),
     Size: UDim2.from(properties.Size ?? new UDim2(0, 100, 0, 100)),
     AnchorPoint: Vector2.from(properties.AnchorPoint ?? new Vector2()),
@@ -27,30 +42,32 @@ export class GuiNode {
   #children = [];
   #parent = null;
   #destroyed = false;
+  #properties;
 
   constructor(className, properties = {}) {
     if (!hasClass(className)) throw new RangeError(`Unknown Roblox class: ${className}`);
     if (className !== screenGuiClass && !isClassAssignableTo(className, guiObjectClass)) {
       throw new TypeError(`${className} is not a ScreenGui or GuiObject class.`);
     }
-    this.className = className;
-    this.properties = normalizeProperties(className, properties);
+    Object.defineProperty(this, "className", { value: className, enumerable: true });
+    this.#properties = Object.freeze(normalizeProperties(className, properties));
   }
 
   get parent() { return this.#parent; }
   get children() { return [...this.#children]; }
   get destroyed() { return this.#destroyed; }
+  get properties() { return this.#properties; }
 
   setProperty(name, value) {
     this.#assertAlive();
     const next = normalizeProperties(this.className, { ...this.properties, [name]: value });
-    this.properties = next;
+    this.#properties = Object.freeze(next);
     return this;
   }
 
   getProperty(name) {
     this.#assertAlive();
-    return this.properties[name];
+    return this.#properties[name];
   }
 
   addChild(child) {
@@ -115,20 +132,20 @@ export function layoutGuiTree(screenGui, viewportSize) {
     const geometry = computeGuiGeometry({
       parentPosition: parentGeometry.absolutePosition,
       parentSize: parentGeometry.absoluteSize,
-      position: node.properties.Position,
-      size: node.properties.Size,
-      anchorPoint: node.properties.AnchorPoint
+      position: node.#properties.Position,
+      size: node.#properties.Size,
+      anchorPoint: node.#properties.AnchorPoint
     });
-    const visible = parentVisible && node.properties.Visible;
+    const visible = parentVisible && node.#properties.Visible;
     const visibleRect = intersectRectangles(inheritedClip, geometry);
-    const childClip = node.properties.ClipsDescendants ? visibleRect : inheritedClip;
+    const childClip = node.#properties.ClipsDescendants ? visibleRect : inheritedClip;
     const record = Object.freeze({
       node,
       className: node.className,
       geometry,
       visible,
       depth,
-      zIndex: node.properties.ZIndex,
+      zIndex: node.#properties.ZIndex,
       clipRect: visibleRect,
       clippedOut: visibleRect.isEmpty
     });
@@ -138,11 +155,12 @@ export function layoutGuiTree(screenGui, viewportSize) {
     }
   };
 
+  const rootEnabled = screenGui.#properties.Enabled;
   for (const child of screenGui.children) {
     visit(child, {
       absolutePosition: new Vector2(0, 0),
       absoluteSize: viewport
-    }, viewportRect, true, 1);
+    }, viewportRect, rootEnabled, 1);
   }
   return records;
 }
