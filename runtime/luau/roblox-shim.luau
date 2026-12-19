@@ -323,10 +323,14 @@ local enumDefinitions = {
     TextYAlignment = { "Top", "Center", "Bottom" },
     ScrollingDirection = { "X", "Y", "XY" }
 }
+local enumValueOverrides = {
+    ScrollingDirection = { X = 1, Y = 2, XY = 4 }
+}
 for enumName, itemNames in pairs(enumDefinitions) do
     local enumType = { Name = enumName }
     for index, itemName in ipairs(itemNames) do
-        enumType[itemName] = makeType("EnumItem", { Name = itemName, Value = index - 1, EnumType = enumType })
+        local value = enumValueOverrides[enumName] and enumValueOverrides[enumName][itemName] or index - 1
+        enumType[itemName] = makeType("EnumItem", { Name = itemName, Value = value, EnumType = enumType })
     end
     Enum[enumName] = enumType
 end
