@@ -26,6 +26,9 @@ jobs:
           [[ "$ROBLOX_PLACE_ID" =~ ^[0-9]+$ ]] || { echo "::error::Set ROBLOX_PLACE_ID as a numeric repository Actions variable."; exit 1; }
           test -s roblox/place.rbxlx || { echo "::error::Add your exported XML place file at roblox/place.rbxlx. Do not publish a blank template over your game."; exit 1; }
 
+      - name: Inject current Fairwell scripts into the place
+        run: node roblox/inject-place-scripts.mjs roblox/place.rbxlx
+
       - name: Publish place through Roblox Open Cloud
         env:
           ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
