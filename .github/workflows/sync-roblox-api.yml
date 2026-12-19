@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "tools/api-compat/sync-open-cloud.mjs"
+      - "tools/api-compat/sync-engine-api.mjs"
       - ".github/workflows/sync-roblox-api.yml"
   schedule:
     - cron: "17 6 * * *"
@@ -24,6 +25,8 @@ jobs:
           node-version: 22
       - name: Refresh official Open Cloud specification and manifest
         run: node tools/api-compat/sync-open-cloud.mjs
+      - name: Refresh Studio Engine API dump and manifest
+        run: node tools/api-compat/sync-engine-api.mjs
       - name: Commit snapshot updates
         run: |
           git config user.name "github-actions[bot]"
