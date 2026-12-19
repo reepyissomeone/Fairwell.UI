@@ -93,20 +93,35 @@ assert.equal(documentedReturnType(tweenServiceDocs, "TweenService", "Create"), "
 assert.equal(documentedParameterType(adServiceDocs, "AdService", "GetCampaignEligibilityAsync", "player"), "Player?");
 for (const difference of report.primaryTypeDifferences) {
   const yaml = referenceByClass.get(difference.class);
+  const section = difference.kind === "property" ? "properties" : "methods";
+  const itemName = difference.kind === "property"
+    ? difference.class + "." + difference.member
+    : difference.class + ":" + difference.member;
+  const referenceMember = yaml ? findItem(yaml, section, itemName) : null;
   const referenceType = yaml
     ? difference.kind === "property"
       ? documentedPropertyType(yaml, difference.class, difference.member)
       : documentedReturnType(yaml, difference.class, difference.member)
     : null;
+  difference.referenceClassDocumented = Boolean(yaml);
+  difference.referenceMemberDocumented = Boolean(referenceMember);
   difference.referenceType = referenceType;
   difference.referenceStatus = statusFor(referenceType, difference.baseline, difference.current);
 }
 
 for (const difference of report.parameterTypeDifferences) {
   const yaml = referenceByClass.get(difference.class);
+  const method = yaml ? findItem(yaml, "methods", difference.class + ":" + difference.member) : null;
+  const referenceParameterDocumented = Boolean(method?.split(/\r?\n/).some(line => {
+    const entry = /^      - name: (.+)$/.exec(line);
+    return entry?.[1].trim().replace(/^["']|["']$/g, "") === difference.name;
+  }));
   const referenceType = yaml
     ? documentedParameterType(yaml, difference.class, difference.member, difference.name)
     : null;
+  difference.referenceClassDocumented = Boolean(yaml);
+  difference.referenceMemberDocumented = Boolean(method);
+  difference.referenceParameterDocumented = referenceParameterDocumented;
   difference.referenceType = referenceType;
   difference.referenceStatus = statusFor(referenceType, difference.baseline, difference.current);
 }
@@ -117,8 +132,17 @@ const tally = list => list.reduce((counts, item) => {
 }, {});
 report.referenceCommit = manifest.sources.officialCreatorDocs.commit;
 report.referenceAudit = {
-  primary: tally(report.primaryTypeDifferences),
-  parameters: tally(report.parameterTypeDifferences)
+  primary: {
+    statuses: tally(report.primaryTypeDifferences),
+    classPages: report.primaryTypeDifferences.filter(item => item.referenceClassDocumented).length,
+    documentedMembers: report.primaryTypeDifferences.filter(item => item.referenceMemberDocumented).length
+  },
+  parameters: {
+    statuses: tally(report.parameterTypeDifferences),
+    classPages: report.parameterTypeDifferences.filter(item => item.referenceClassDocumented).length,
+    documentedMethods: report.parameterTypeDifferences.filter(item => item.referenceMemberDocumented).length,
+    documentedParameters: report.parameterTypeDifferences.filter(item => item.referenceParameterDocumented).length
+  }
 };
 fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + "\n");
 console.log("Audited Engine signature differences against " + referenceByClass.size + " official class reference pages.");
