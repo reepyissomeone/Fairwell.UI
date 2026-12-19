@@ -202,11 +202,11 @@ editor.addEventListener("keydown", event => {
   }
   if (event.key === "Enter" && !event.shiftKey && !event.ctrlKey && !event.metaKey) {
     event.preventDefault();
-    const lineStart = editor.value.lastIndexOf("\\n", editor.selectionStart - 1) + 1;
+    const lineStart = editor.value.lastIndexOf("\n", editor.selectionStart - 1) + 1;
     const beforeCursor = editor.value.slice(lineStart, editor.selectionStart);
-    const indent = beforeCursor.match(/^\\s*/)?.[0] ?? "";
-    const opensBlock = /(?:\\bthen|\\bdo|\\bfunction|\\brepeat|\\{)\\s*$/.test(beforeCursor.trimEnd());
-    insertAtSelection("\\n" + indent + (opensBlock ? "    " : ""));
+    const indent = beforeCursor.match(/^\s*/)?.[0] ?? "";
+    const opensBlock = /(?:\bthen|\bdo|\bfunction|\brepeat|\{)\s*$/.test(beforeCursor.trimEnd());
+    insertAtSelection("\n" + indent + (opensBlock ? "    " : ""));
     return;
   }
   if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
