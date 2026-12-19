@@ -502,7 +502,7 @@ function __fairwellSnapshot()
     return '{"roots":[' .. table.concat(roots, ",") .. ']}'
 end
 local function encodeWorldInstance(instance)
-    if not instance:IsA("Model") and not instance:IsA("BasePart") then return nil end
+    if not instance:IsA("Model") and not instance:IsA("BasePart") and not instance:IsA("Folder") then return nil end
     local properties = {}
     local propertyNames = {
         "Name", "Size", "Position", "CFrame", "Color", "Transparency", "Anchored",
