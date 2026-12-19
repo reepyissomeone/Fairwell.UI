@@ -26,7 +26,7 @@
       "commitDate": "2026-12-18T18:11:52Z",
       "build": "0.751.0.7511598",
       "path": "API-Dump-2.json",
-      "note": "Current API-Dump-2 metadata overlay. This source has the latest visibility, scriptability, capability, replication, serialization, deprecation, and ephemeral-release flags, but generalizes return/parameter types for 364 members; precise types are retained from Full-API-Dump."
+      "note": "Current API-Dump-2 metadata overlay. This source has the latest visibility, scriptability, capability, replication, serialization, deprecation, and ephemeral-release flags, but uses different primary/return type labels for 364 members, including aliases and broader Instance/Object types; the more specific Full-API-Dump signatures are retained pending verification."
     }
   },
   "counts": {
@@ -3033,7 +3033,7 @@
     "threadSafety": "ThreadSafety metadata must be respected by parallel Luau/Actor execution.",
     "releaseState": "Ephemeral methods can change or be removed without the normal deprecation guarantee; surface ReleaseState and ReplacedWith metadata.",
     "scriptability": "IsPublic, IsUserFacing, IsScriptable, and IsScriptCreatable are distinct metadata signals and must not be conflated.",
-    "signaturePrecedence": "The current API-Dump-2 snapshot generalizes type information for some members. Keep precise parameter and return types from Full-API-Dump unless a later source provides equal or greater specificity."
+    "signaturePrecedence": "The current API-Dump-2 snapshot uses different primary/return type labels for 364 members, including renamed aliases and broader Instance/Object types. Keep the more specific Full-API-Dump signatures until each difference is verified against official Creator reference documentation or a newer precise source."
   },
   "referenceFiles": [
     "data/roblox-engine-reference-classes-01.json",
