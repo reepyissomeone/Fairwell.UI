@@ -68,6 +68,33 @@ uiModeTab.addEventListener("click", () => activatePreviewMode("ui"));
 
 const example = `local Players = game:GetService("Players")
 local player = Players.LocalPlayer
+local world = game:GetService("Workspace")
+
+-- Build a small 3D scene in Workspace.
+local platform = Instance.new("Part")
+platform.Name = "Platform"
+platform.Size = Vector3.new(24, 1, 24)
+platform.Position = Vector3.new(0, -0.5, 0)
+platform.Color = Color3.fromRGB(18, 40, 72)
+platform.Anchored = true
+platform.Parent = world
+
+local blueBlock = Instance.new("Part")
+blueBlock.Name = "BlueBlock"
+blueBlock.Size = Vector3.new(4, 4, 4)
+blueBlock.Position = Vector3.new(-4, 2, 0)
+blueBlock.Color = Color3.fromRGB(35, 145, 235)
+blueBlock.Anchored = true
+blueBlock.Parent = world
+
+local lightBlock = Instance.new("Part")
+lightBlock.Name = "LightBlock"
+lightBlock.Size = Vector3.new(3, 6, 3)
+lightBlock.Position = Vector3.new(4, 3, 0)
+lightBlock.Color = Color3.fromRGB(95, 190, 255)
+lightBlock.Transparency = 0.15
+lightBlock.Anchored = true
+lightBlock.Parent = world
 
 local screen = Instance.new("ScreenGui")
 screen.Name = "FairwellDemo"
@@ -98,7 +125,7 @@ button.Text = "Preview button"
 button.Size = UDim2.new(0, 180, 0, 36)
 button.Parent = panel
 
-print("Created", screen.Name, "with", #panel:GetChildren(), "children")
+print("Created", screen.Name, "with", #panel:GetChildren(), "children and 3 world parts")
 return player.Name, panel.Name
 `;
 
