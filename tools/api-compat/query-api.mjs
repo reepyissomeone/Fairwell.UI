@@ -25,6 +25,7 @@ const usage = () => {
   console.log("  node tools/api-compat/query-api.mjs reference <class|enum|datatype|global|library> <Name>");
   console.log("  node tools/api-compat/query-api.mjs search <text> [--limit 50]");
   console.log("  node tools/api-compat/query-api.mjs differences [ClassName[.MemberName]] [--limit 50]");
+  console.log("  node tools/api-compat/query-api.mjs coverage [--missing|--services] [--limit 50]");
 };
 if (!command || command === "--help") { usage(); process.exit(0); }
 
@@ -94,6 +95,34 @@ if (command === "class") {
   const found = getReference(category, name);
   if (!found) { console.error(category + " reference not found:", name); process.exit(1); }
   console.log(found);
+} else if (command === "coverage") {
+  const documented = new Set(manifest.publicDocumentationNames?.classes ?? []);
+  const services = dump.Classes.filter(cls => (cls.Tags ?? []).includes("Service"));
+  const undocumented = dump.Classes.filter(cls => !documented.has(cls.Name));
+  const documentedServices = services.filter(cls => documented.has(cls.Name));
+  const undocumentedServices = services.filter(cls => !documented.has(cls.Name));
+  const limitIndex = args.indexOf("--limit");
+  const limit = limitIndex >= 0 ? Math.max(1, Number(args[limitIndex + 1]) || 50) : 50;
+  const memberCount = list => list.reduce((sum, cls) => sum + (cls.Members?.length ?? 0), 0);
+  const output = {
+    scope: "Full Studio API dump compared with the official Creator Hub class reference index",
+    classes: {
+      total: dump.Classes.length,
+      documented: dump.Classes.length - undocumented.length,
+      undocumented: undocumented.length,
+      documentationCoveragePercent: Number(((dump.Classes.length - undocumented.length) / dump.Classes.length * 100).toFixed(2))
+    },
+    services: {
+      total: services.length,
+      documented: documentedServices.length,
+      undocumented: undocumentedServices.length
+    },
+    membersOnUndocumentedClasses: memberCount(undocumented),
+    undocumentedClassNames: args.includes("--missing") ? undocumented.map(cls => cls.Name).slice(0, limit) : undefined,
+    undocumentedServiceNames: args.includes("--services") ? undocumentedServices.map(cls => cls.Name).slice(0, limit) : undefined,
+    returnedLimit: limit
+  };
+  console.log(JSON.stringify(output, null, 2));
 } else if (command === "differences") {
   const filter = args.find(a => !a.startsWith("--"));
   const [className, memberName] = (filter ?? "").split(".");
