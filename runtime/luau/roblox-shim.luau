@@ -421,14 +421,17 @@ local function encodeInstance(instance)
     local propertyNames = {
         "Name", "Enabled", "DisplayOrder", "Position", "Size", "AnchorPoint", "Visible", "ZIndex",
         "ClipsDescendants", "Text", "TextColor3", "BackgroundColor3",
-        "TextSize", "Font", "BackgroundTransparency", "TextTransparency",
+        "TextSize", "Font", "BackgroundTransparency", "TextTransparency", "TextScaled",
+        "TextStrokeTransparency", "TextStrokeColor3",
         "Image", "ImageColor3", "ImageTransparency", "Rotation",
         "LayoutOrder", "BorderSizePixel", "TextWrapped", "TextXAlignment",
         "TextYAlignment", "Padding", "PaddingLeft", "PaddingRight", "PaddingTop",
         "PaddingBottom", "FillDirection", "HorizontalAlignment", "VerticalAlignment", "SortOrder",
         "FillDirectionMaxCells", "StartCorner", "CellSize", "CellPadding",
         "CornerRadius", "Color", "Thickness", "Transparency",
-        "AspectRatio", "AspectType", "DominantAxis"
+        "AspectRatio", "AspectType", "DominantAxis",
+        "CanvasSize", "CanvasPosition", "ScrollingDirection", "ScrollingEnabled", "ScrollBarThickness",
+        "MinSize", "MaxSize"
     }
     for _, propertyName in ipairs(propertyNames) do
         local value = instance[propertyName]
