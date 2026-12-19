@@ -440,3 +440,19 @@ test("compact 320px phones keep the mobile editor inside the viewport", async ({
   expect(dimensions.pageWidth).toBeLessThanOrEqual(320);
   expect(dimensions.headerWidth).toBeLessThanOrEqual(dimensions.headerClientWidth);
 });
+
+
+test("editor line numbers follow edits and keep scroll position aligned", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const editor = page.locator("#source-editor");
+  const gutter = page.locator("#line-numbers");
+  const source = Array.from({ length: 80 }, (_, index) => `print("line ${index + 1}")`).join("\\n");
+  await editor.fill(source);
+  await expect(gutter).toHaveText(Array.from({ length: 80 }, (_, index) => index + 1).join("\\n"));
+  await editor.evaluate(element => {
+    element.scrollTop = element.scrollHeight;
+    element.dispatchEvent(new Event("scroll"));
+  });
+  await expect.poll(() => gutter.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
+});

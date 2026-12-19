@@ -36,7 +36,10 @@
           <button type="button" data-editor-pair="[]" aria-label="Insert brackets">[]</button>
           <button type="button" data-editor-pair="&quot;&quot;" aria-label="Insert quotes">""</button>
         </div>
-        <textarea id="source-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Luau script editor"></textarea>
+        <div class="editor-body">
+          <pre id="line-numbers" class="line-numbers" aria-hidden="true">1</pre>
+          <textarea id="source-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Luau script editor"></textarea>
+        </div>
         <div class="editor-footer"><span>Luau · isolated preview runtime</span><span id="source-count">0 chars</span></div>
       </section>
       <section id="preview-panel" class="preview-pane panel" role="tabpanel" aria-labelledby="workspace-tab-preview">
