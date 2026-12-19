@@ -184,6 +184,10 @@ assert(Enum.ScrollingDirection.Y.Value == 2)
 assert(Enum.ScrollingDirection.XY.Value == 4)
 `);
 assert.equal(scrollingDefaults.ok, true, scrollingDefaults.error);
+const scrollingProps = scrollingDefaults.preview.roots[0].properties;
+assert.equal(scrollingProps.CanvasSize.X.Offset, 0);
+assert.equal(scrollingProps.CanvasPosition.Y, 0);
+assert.equal(scrollingProps.ScrollingDirection.Name, "XY");
 
 
 
