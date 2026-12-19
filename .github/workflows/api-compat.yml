@@ -71,6 +71,10 @@ jobs:
           node runtime/ui/layout.test.mjs
       - name: Build browser client
         run: npm run build
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: Test desktop browser workflow
+        run: npm run test:e2e
       - name: Upload browser client artifact
         uses: actions/upload-artifact@v4
         with:
