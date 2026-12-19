@@ -137,8 +137,12 @@ if (command === "class") {
   }, totalMatches: results.length, results: results.slice(0, limit) }, null, 2));
 } else if (command === "coverage") {
   const documented = new Set(manifest.publicDocumentationNames?.classes ?? []);
+  const documentedEnums = new Set(manifest.publicDocumentationNames?.enums ?? []);
+  const dumpEnumNames = new Set(dump.Enums.map(en => en.Name));
   const services = dump.Classes.filter(cls => (cls.Tags ?? []).includes("Service"));
   const undocumented = dump.Classes.filter(cls => !documented.has(cls.Name));
+  const undocumentedEnums = dump.Enums.filter(en => !documentedEnums.has(en.Name));
+  const documentationOnlyEnums = [...documentedEnums].filter(name => !dumpEnumNames.has(name)).sort();
   const documentedServices = services.filter(cls => documented.has(cls.Name));
   const undocumentedServices = services.filter(cls => !documented.has(cls.Name));
   const limitIndex = args.indexOf("--limit");
@@ -157,6 +161,12 @@ if (command === "class") {
       documented: documentedServices.length,
       undocumented: undocumentedServices.length
     },
+    enums: {
+      total: dump.Enums.length,
+      documented: dump.Enums.length - undocumentedEnums.length,
+      undocumented: undocumentedEnums.length,
+      documentationOnly: documentationOnlyEnums.length
+    },
     membersOnUndocumentedClasses: memberCount(undocumented),
     undocumentedClassMetadata: {
       public: undocumented.filter(cls => cls.IsPublic === true).length,
@@ -167,6 +177,8 @@ if (command === "class") {
     },
     undocumentedClassNames: args.includes("--missing") ? undocumented.map(cls => cls.Name).slice(0, limit) : undefined,
     undocumentedServiceNames: args.includes("--services") ? undocumentedServices.map(cls => cls.Name).slice(0, limit) : undefined,
+    undocumentedEnumNames: args.includes("--missing-enums") ? undocumentedEnums.map(en => en.Name).slice(0, limit) : undefined,
+    documentationOnlyEnumNames: args.includes("--docs-only-enums") ? documentationOnlyEnums.slice(0, limit) : undefined,
     returnedLimit: limit
   };
   console.log(JSON.stringify(output, null, 2));
