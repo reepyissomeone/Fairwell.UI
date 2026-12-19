@@ -175,14 +175,14 @@ assert.equal(methodHover.parameters[0].name, "message");
 const ephemeralCompletion = getCompletions(`
 local service: BranchService
 service:Archive
-`);
+`.trimEnd());
 const archiveCompletion = ephemeralCompletion.results.find(item => item.name === "ArchiveBranchAsync");
 assert.equal(archiveCompletion?.releaseState, "Ephemeral");
 
 const ephemeralHover = getHoverInfo(`
 local service: BranchService
 service.ArchiveBranchAsync
-`);
+`.trimEnd());
 assert.equal(ephemeralHover.releaseState, "Ephemeral");
 assert.ok(ephemeralHover.capabilities.includes("Assistant"));
 assert.equal(ephemeralHover.isUserFacing, true);
@@ -190,6 +190,6 @@ assert.equal(ephemeralHover.isUserFacing, true);
 const ephemeralSignature = getSignatureHelp(`
 local service: BranchService
 service:ArchiveBranchAsync(
-`);
+`.trimEnd());
 assert.equal(ephemeralSignature.signature.releaseState, "Ephemeral");
 
