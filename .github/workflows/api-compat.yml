@@ -5,6 +5,9 @@ on:
     paths:
       - "tools/api-compat/**"
       - "runtime/**"
+      - "web/**"
+      - "index.html"
+      - "vite.config.mjs"
       - "data/roblox-*.json"
       - "docs/**"
       - "README.md"
@@ -62,6 +65,14 @@ jobs:
           node runtime/ui/geometry.test.mjs
           node runtime/ui/tree.test.mjs
           node runtime/ui/layout.test.mjs
+      - name: Build browser client
+        run: npm run build
+      - name: Upload browser client artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fairwell-luau-web-client
+          path: dist/
+          if-no-files-found: error
       - name: Audit Engine signatures against official reference pages
         run: node tools/api-compat/audit-engine-signatures.mjs
       - name: Validate API snapshot
