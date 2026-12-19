@@ -8,7 +8,7 @@ This file is the source of truth for what the Fairwell preview runtime actually 
 |---|---|
 | Luau | Luau VM execution in a fresh Web Worker (browser) or Node worker (CLI) |
 | Output | print/warn capture, bounded output, structured errors, return values |
-| Safety controls | 2.5 s browser timeout, 2 s CLI default timeout, worker termination, 1 MB browser source limit |
+| Safety controls | 20 s browser runtime-initialization deadline plus a 2.5 s script-execution deadline; 2 s CLI default timeout; worker termination; 1 MB browser source limit |
 | Instance tree | Instance.new for the classes listed below, Parent, Name, ClassName, GetChildren, GetDescendants, FindFirstChild, immediate-only WaitForChild, GetFullName, IsA, Clone, Destroy |
 | Signals | Connect, Once, Disconnect, Fire; Changed, ChildAdded, ChildRemoved, AncestryChanged, property-changed signals |
 | Attributes | GetAttribute and SetAttribute |
@@ -19,7 +19,7 @@ This file is the source of truth for what the Fairwell preview runtime actually 
 | RunService | Event signal objects exist but do not tick automatically |
 | UserInputService | Static desktop defaults (mouse and keyboard enabled, touch disabled) |
 | TweenService | Create returns a preview tween; Play applies target properties immediately and fires Completed |
-| UI preview | ScreenGui roots under LocalPlayer.PlayerGui; basic Frame, TextLabel, TextButton, TextBox, ImageLabel, ImageButton layout and styling; non-wrapping UIListLayout with UIPadding |
+| UI preview | Enabled ScreenGui roots under LocalPlayer.PlayerGui; basic Frame, TextLabel, TextButton, TextBox, ImageLabel, ImageButton layout and styling; non-wrapping UIListLayout with UIPadding |
 
 ## Instance classes in the preview shim
 
