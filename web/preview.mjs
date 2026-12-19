@@ -81,8 +81,25 @@ function renderNode(node, parent, parentRect, positionOverride = null, sizeOverr
   const pos = p.Position ?? { X: {}, Y: {} };
   const size = p.Size ?? { X: { Offset: 100 }, Y: { Offset: 100 } };
   const anchor = p.AnchorPoint ?? { X: 0, Y: 0 };
-  const width = Math.max(0, sizeOverride?.x ?? resolveDimension(size.X, parentRect.width));
-  const height = Math.max(0, sizeOverride?.y ?? resolveDimension(size.Y, parentRect.height));
+  let width = Math.max(0, sizeOverride?.x ?? resolveDimension(size.X, parentRect.width));
+  let height = Math.max(0, sizeOverride?.y ?? resolveDimension(size.Y, parentRect.height));
+  const aspect = (node.children ?? []).find(child => child.className === "UIAspectRatioConstraint");
+  if (aspect) {
+    const constraint = aspect.properties ?? {};
+    const ratio = Number(constraint.AspectRatio ?? 1);
+    if (Number.isFinite(ratio) && ratio > 0) {
+      const scaleWithParent = constraint.AspectType?.Name === "ScaleWithParentSize";
+      const maxWidth = scaleWithParent ? parentRect.width : width;
+      const maxHeight = scaleWithParent ? parentRect.height : height;
+      if (constraint.DominantAxis?.Name === "Height") {
+        height = Math.min(maxHeight, maxWidth / ratio);
+        width = height * ratio;
+      } else {
+        width = Math.min(maxWidth, maxHeight * ratio);
+        height = width / ratio;
+      }
+    }
+  }
   const x = (positionOverride?.x ?? resolveDimension(pos.X, parentRect.width)) - (anchor.X ?? 0) * width;
   const y = (positionOverride?.y ?? resolveDimension(pos.Y, parentRect.height)) - (anchor.Y ?? 0) * height;
   const element = document.createElement("div");
