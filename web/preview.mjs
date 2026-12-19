@@ -145,15 +145,44 @@ function renderNode(node, parent, parentRect, positionOverride = null, sizeOverr
     element.style.outlineOffset = `${-thickness}px`;
     if (corner) element.style.overflow = "visible";
   }
-  if (p.ClipsDescendants) element.style.overflow = "hidden";
-  parent.append(element);
-  const childRect = { width, height };
-  const positions = computeChildPositions(node, childRect);
-  for (const child of node.children ?? []) {
-    if (["UIListLayout", "UIGridLayout", "UIPadding", "UICorner", "UIStroke", "UIAspectRatioConstraint"].includes(child.className)) continue;
-    const placement = positions?.get(child);
-    renderNode(child, element, childRect, placement?.position ?? null, placement?.size ?? null);
+  const isScrollingFrame = node.className === "ScrollingFrame";
+  if (isScrollingFrame) {
+    const direction = p.ScrollingDirection?.Name ?? "XY";
+    const enabled = p.ScrollingEnabled !== false;
+    element.style.overflowX = enabled && (direction === "X" || direction === "XY") ? "auto" : "hidden";
+    element.style.overflowY = enabled && (direction === "Y" || direction === "XY") ? "auto" : "hidden";
+    const canvasSize = p.CanvasSize ?? { X: {}, Y: {} };
+    const canvasWidth = Math.max(width, resolveDimension(canvasSize.X, width));
+    const canvasHeight = Math.max(height, resolveDimension(canvasSize.Y, height));
+    const canvas = document.createElement("div");
+    canvas.className = "preview-scroll-canvas";
+    canvas.style.position = "relative";
+    canvas.style.width = `${canvasWidth}px`;
+    canvas.style.height = `${canvasHeight}px`;
+    canvas.style.minWidth = "100%";
+    canvas.style.minHeight = "100%";
+    element.append(canvas);
+    const childRect = { width: canvasWidth, height: canvasHeight };
+    const positions = computeChildPositions(node, childRect);
+    for (const child of node.children ?? []) {
+      if (["UIListLayout", "UIGridLayout", "UIPadding", "UICorner", "UIStroke", "UIAspectRatioConstraint"].includes(child.className)) continue;
+      const placement = positions?.get(child);
+      renderNode(child, canvas, childRect, placement?.position ?? null, placement?.size ?? null);
+    }
+    const canvasPosition = p.CanvasPosition ?? { X: 0, Y: 0 };
+    element.scrollLeft = Math.max(0, canvasPosition.X ?? 0);
+    element.scrollTop = Math.max(0, canvasPosition.Y ?? 0);
+  } else {
+    if (p.ClipsDescendants) element.style.overflow = "hidden";
+    const childRect = { width, height };
+    const positions = computeChildPositions(node, childRect);
+    for (const child of node.children ?? []) {
+      if (["UIListLayout", "UIGridLayout", "UIPadding", "UICorner", "UIStroke", "UIAspectRatioConstraint"].includes(child.className)) continue;
+      const placement = positions?.get(child);
+      renderNode(child, element, childRect, placement?.position ?? null, placement?.size ?? null);
+    }
   }
+  parent.append(element);
 }
 
 export function renderPreview(snapshot, stage) {
