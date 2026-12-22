@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21",
+  "generatedAt": "2026-12-22",
   "source": {
     "repository": "Roblox/creator-docs",
-    "commit": "ee698cc691486d4f20a726559c1bcf5b1940e3ef",
-    "commitDate": "2026-12-19T10:07:07Z",
+    "commit": "09adc49c00d9de4b6f04a8fd1a7a327f57435b70",
+    "commitDate": "2026-12-22T10:07:51Z",
     "path": "content/en-us/reference/cloud/openapi.json",
     "officialUrl": "https://create.roblox.com/docs/cloud/reference/openapi",
     "openapi": "3.0.4",
@@ -16,23 +16,23 @@
     }
   },
   "counts": {
-    "paths": 1066,
-    "operations": 1251,
-    "schemas": 2247,
+    "paths": 1078,
+    "operations": 1264,
+    "schemas": 2294,
     "deprecatedOperations": 35,
     "methods": {
-      "GET": 661,
-      "POST": 385,
+      "GET": 670,
+      "POST": 388,
       "PATCH": 116,
       "PUT": 19,
-      "DELETE": 70
+      "DELETE": 71
     },
     "byTag": {
       "Advertising": 22,
       "Affiliate Links": 12,
       "Groups": 101,
       "Users": 116,
-      "Universes": 202,
+      "Universes": 215,
       "Analytics": 34,
       "Assets": 156,
       "Accounts": 191,
@@ -60,10 +60,10 @@
       "Badges": 36,
       "Team Create": 17,
       "Matchmaking": 33,
+      "User profiles": 20,
       "Research": 4,
       "Service Efficiency": 23,
       "Sponsored items": 15,
-      "User profiles": 19,
       "Private servers": 11,
       "Friends": 22,
       "Trades": 16,
@@ -72,22 +72,22 @@
     },
     "stability": {
       "BETA": 168,
-      "EXPERIMENTAL": 700,
+      "EXPERIMENTAL": 713,
       "STABLE": 65
     },
     "securitySchemeUseCounts": {
-      "roblox-legacy-cookie": 950,
-      "roblox-api-key": 734,
+      "roblox-legacy-cookie": 963,
+      "roblox-api-key": 747,
       "roblox-oauth2": 280
     },
     "distinctScopes": 47,
-    "distinctDeclaredScopes": 181,
+    "distinctDeclaredScopes": 186,
     "robloxExtensions": {
-      "x-roblox-stability": 933,
-      "x-roblox-rate-limits": 734,
-      "x-roblox-scopes": 727,
-      "x-roblox-engine-usability": 1251,
-      "x-roblox-primary-feature": 1250,
+      "x-roblox-stability": 946,
+      "x-roblox-rate-limits": 747,
+      "x-roblox-scopes": 740,
+      "x-roblox-engine-usability": 1264,
+      "x-roblox-primary-feature": 1264,
       "x-roblox-cloud-api-operation": 17,
       "x-roblox-cloud-api-operation-name": 23,
       "x-roblox-cloud-api-operation-code-samples": 23,
@@ -288,6 +288,7 @@
     "universe-datastores.versions:read",
     "universe-messaging-service:publish",
     "universe-places:write",
+    "universe.access-restriction:read",
     "universe.analytics.alert:read",
     "universe.analytics.alert:write",
     "universe.analytics.dashboard:read",
@@ -323,6 +324,9 @@
     "universe.place.luau-execution-session:write",
     "universe.place:read",
     "universe.place:write",
+    "universe.preset-chat:read",
+    "universe.preset-chat:write",
+    "universe.publish-eligibility:read",
     "universe.secret:read",
     "universe.secret:write",
     "universe.shop:read",
@@ -345,6 +349,7 @@
     "user.notification-preference:read",
     "user.notification-preference:write",
     "user.profile-insight:read",
+    "user.publish-eligibility:read",
     "user.settings:read",
     "user.settings:write",
     "user.showcase:write",
@@ -8590,6 +8595,85 @@
       "primaryFeature": "Places"
     },
     {
+      "path": "/core-content/v1/allowlist-self-enrollment-eligibility",
+      "method": "GET",
+      "operationId": "CoreContent_GetAllowlistSelfEnrollmentEligibility",
+      "summary": "Checks whether a universe is eligible for self-enrollment in the Core Content allowlist.\nThe universe must not already have an active universe bypass, expedited bypass, or expedited deposit.\nThe acting user must be the resolved owner or have publish / view-analytics access.\nEligibility follows the resolved owner user id (user owner, or group owner for group universes).",
+      "tags": [
+        "Universes"
+      ],
+      "deprecated": false,
+      "stability": "EXPERIMENTAL",
+      "scopes": [
+        {
+          "name": "universe.publish-eligibility:read",
+          "targetResourceSpecifier": "",
+          "firstPartyOAuthOnly": true
+        }
+      ],
+      "security": [
+        {
+          "roblox-legacy-cookie": []
+        },
+        {
+          "roblox-api-key": []
+        }
+      ],
+      "rateLimits": {
+        "perApiKeyOwner": {
+          "period": "MINUTE",
+          "maxInPeriod": 100
+        },
+        "perIpApiKeyOverride": {
+          "period": "MINUTE",
+          "maxInPeriod": 1000
+        }
+      },
+      "engineUsability": {
+        "apiKeyWithHttpService": false
+      },
+      "primaryFeature": "Universes"
+    },
+    {
+      "path": "/core-content/v1/creator-eligibility/{userId}",
+      "method": "GET",
+      "operationId": "CoreContent_GetCreatorEligibility",
+      "summary": "Get the eligibility status of a single creator.",
+      "tags": [
+        "Universes"
+      ],
+      "deprecated": false,
+      "stability": "EXPERIMENTAL",
+      "scopes": [
+        {
+          "name": "user.publish-eligibility:read",
+          "firstPartyOAuthOnly": true
+        }
+      ],
+      "security": [
+        {
+          "roblox-legacy-cookie": []
+        },
+        {
+          "roblox-api-key": []
+        }
+      ],
+      "rateLimits": {
+        "perApiKeyOwner": {
+          "period": "MINUTE",
+          "maxInPeriod": 100
+        },
+        "perIpApiKeyOverride": {
+          "period": "MINUTE",
+          "maxInPeriod": 1000
+        }
+      },
+      "engineUsability": {
+        "apiKeyWithHttpService": false
+      },
+      "primaryFeature": "Universes"
+    },
+    {
       "path": "/core-content/v1/metadata",
       "method": "GET",
       "operationId": "CoreContentTransaction_GetMetadata",
@@ -8723,6 +8807,245 @@
         {
           "name": "universe.fee-deposit:read",
           "targetResourceSpecifier": "transaction",
+          "firstPartyOAuthOnly": true
+        }
+      ],
+      "security": [
+        {
+          "roblox-legacy-cookie": []
+        },
+        {
+          "roblox-api-key": []
+        }
+      ],
+      "rateLimits": {
+        "perApiKeyOwner": {
+          "period": "MINUTE",
+          "maxInPeriod": 100
+        },
+        "perIpApiKeyOverride": {
+          "period": "MINUTE",
+          "maxInPeriod": 1000
+        }
+      },
+      "engineUsability": {
+        "apiKeyWithHttpService": false
+      },
+      "primaryFeature": "Universes"
+    },
+    {
+      "path": "/core-content/v1/universe-eligibility/{universeId}/creator-eligibility",
+      "method": "GET",
+      "operationId": "CoreContent_GetUniverseCreatorEligibility",
+      "summary": "Get the creator eligibility for the owner of a universe.\nRequires either GranularEdit access or ViewAnalytics access on the universe for the acting user.",
+      "tags": [
+        "Universes"
+      ],
+      "deprecated": false,
+      "stability": "EXPERIMENTAL",
+      "scopes": [
+        {
+          "name": "universe.publish-eligibility:read",
+          "targetResourceSpecifier": "universe-eligibility",
+          "firstPartyOAuthOnly": true
+        }
+      ],
+      "security": [
+        {
+          "roblox-legacy-cookie": []
+        },
+        {
+          "roblox-api-key": []
+        }
+      ],
+      "rateLimits": {
+        "perApiKeyOwner": {
+          "period": "MINUTE",
+          "maxInPeriod": 100
+        },
+        "perIpApiKeyOverride": {
+          "period": "MINUTE",
+          "maxInPeriod": 1000
+        }
+      },
+      "engineUsability": {
+        "apiKeyWithHttpService": false
+      },
+      "primaryFeature": "Universes"
+    },
+    {
+      "path": "/core-content/v1/universe-eligibility/batch",
+      "method": "POST",
+      "operationId": "CoreContent_BatchGetUniversePublishEligibility",
+      "summary": "Batch get the eligibility status of multiple universes.",
+      "tags": [
+        "Universes"
+      ],
+      "deprecated": false,
+      "stability": "EXPERIMENTAL",
+      "scopes": [
+        {
+          "name": "universe.publish-eligibility:read",
+          "targetResourceSpecifier": "",
+          "firstPartyOAuthOnly": true
+        }
+      ],
+      "security": [
+        {
+          "roblox-legacy-cookie": []
+        },
+        {
+          "roblox-api-key": []
+        }
+      ],
+      "rateLimits": {
+        "perApiKeyOwner": {
+          "period": "MINUTE",
+          "maxInPeriod": 100
+        },
+        "perIpApiKeyOverride": {
+          "period": "MINUTE",
+          "maxInPeriod": 1000
+        }
+      },
+      "engineUsability": {
+        "apiKeyWithHttpService": false
+      },
+      "primaryFeature": "Universes"
+    },
+    {
+      "path": "/core-content/v2/universe/{universeId}/age-estimation-status",
+      "method": "GET",
+      "operationId": "CoreContent_GetUniverseAgeEstimationStatus",
+      "summary": "Gets whether the universe owner's AMP age estimation (FAE) is verified\nand whether they can invite playtesters.\nRequires publish access or analytics view access on the universe.",
+      "tags": [
+        "Universes"
+      ],
+      "deprecated": false,
+      "stability": "EXPERIMENTAL",
+      "scopes": [
+        {
+          "name": "universe.publish-eligibility:read",
+          "targetResourceSpecifier": "universe",
+          "firstPartyOAuthOnly": true
+        }
+      ],
+      "security": [
+        {
+          "roblox-legacy-cookie": []
+        },
+        {
+          "roblox-api-key": []
+        }
+      ],
+      "rateLimits": {
+        "perApiKeyOwner": {
+          "period": "MINUTE",
+          "maxInPeriod": 100
+        },
+        "perIpApiKeyOverride": {
+          "period": "MINUTE",
+          "maxInPeriod": 1000
+        }
+      },
+      "engineUsability": {
+        "apiKeyWithHttpService": false
+      },
+      "primaryFeature": "Universes"
+    },
+    {
+      "path": "/core-content/v2/universe/{universeId}/audience-reach",
+      "method": "GET",
+      "operationId": "CoreContent_GetUniverseAudienceReach",
+      "summary": "Gets the effective audience reach for a universe.",
+      "tags": [
+        "Universes"
+      ],
+      "deprecated": false,
+      "stability": "EXPERIMENTAL",
+      "scopes": [
+        {
+          "name": "universe.publish-eligibility:read",
+          "targetResourceSpecifier": "universe",
+          "firstPartyOAuthOnly": true
+        }
+      ],
+      "security": [
+        {
+          "roblox-legacy-cookie": []
+        },
+        {
+          "roblox-api-key": []
+        }
+      ],
+      "rateLimits": {
+        "perApiKeyOwner": {
+          "period": "MINUTE",
+          "maxInPeriod": 100
+        },
+        "perIpApiKeyOverride": {
+          "period": "MINUTE",
+          "maxInPeriod": 1000
+        }
+      },
+      "engineUsability": {
+        "apiKeyWithHttpService": false
+      },
+      "primaryFeature": "Universes"
+    },
+    {
+      "path": "/core-content/v2/universe/{universeId}/chip-status",
+      "method": "GET",
+      "operationId": "CoreContent_GetUniverseChipStatus",
+      "summary": "Gets the playability and audience chip status for a universe.",
+      "tags": [
+        "Universes"
+      ],
+      "deprecated": false,
+      "stability": "EXPERIMENTAL",
+      "scopes": [
+        {
+          "name": "universe.publish-eligibility:read",
+          "targetResourceSpecifier": "universe",
+          "firstPartyOAuthOnly": true
+        }
+      ],
+      "security": [
+        {
+          "roblox-legacy-cookie": []
+        },
+        {
+          "roblox-api-key": []
+        }
+      ],
+      "rateLimits": {
+        "perApiKeyOwner": {
+          "period": "MINUTE",
+          "maxInPeriod": 100
+        },
+        "perIpApiKeyOverride": {
+          "period": "MINUTE",
+          "maxInPeriod": 1000
+        }
+      },
+      "engineUsability": {
+        "apiKeyWithHttpService": false
+      },
+      "primaryFeature": "Universes"
+    },
+    {
+      "path": "/core-content/v2/user/{userId}/publish-permissions",
+      "method": "GET",
+      "operationId": "CoreContent_GetCreatorPublishPermissions",
+      "summary": "Gets backend-derived publish permissions for a creator.",
+      "tags": [
+        "Universes"
+      ],
+      "deprecated": false,
+      "stability": "EXPERIMENTAL",
+      "scopes": [
+        {
+          "name": "user.publish-eligibility:read",
           "firstPartyOAuthOnly": true
         }
       ],
@@ -10091,6 +10414,42 @@
         "apiKeyWithHttpService": false
       },
       "primaryFeature": "Notifications"
+    },
+    {
+      "path": "/creator-transparency-service/v1/restriction",
+      "method": "GET",
+      "operationId": "CreatorTransparencyService_GetRestriction",
+      "summary": "GetRestriction",
+      "tags": [
+        "Universes"
+      ],
+      "deprecated": false,
+      "stability": "EXPERIMENTAL",
+      "scopes": [
+        {
+          "name": "universe.access-restriction:read",
+          "targetResourceSpecifier": "",
+          "firstPartyOAuthOnly": true
+        }
+      ],
+      "security": [
+        {
+          "roblox-legacy-cookie": []
+        },
+        {
+          "roblox-api-key": []
+        }
+      ],
+      "rateLimits": {
+        "perApiKeyOwner": {
+          "period": "MINUTE",
+          "maxInPeriod": 500
+        }
+      },
+      "engineUsability": {
+        "apiKeyWithHttpService": false
+      },
+      "primaryFeature": "Universes"
     },
     {
       "path": "/creator-updates-api/v1/changelog/posts",
@@ -20926,6 +21285,166 @@
       "primaryFeature": "Interactions"
     },
     {
+      "path": "/preset-chat/v2/creator/universe/{universeId}/preset-chat",
+      "method": "DELETE",
+      "operationId": "V2Creator_RevertToDefaults",
+      "summary": "Reverts the universe to Roblox default presets.\nTransitions the most recent PUBLISHED version to REVOKED_DEFAULT_RESET and clears isLive.",
+      "tags": [
+        "Universes"
+      ],
+      "deprecated": false,
+      "stability": "EXPERIMENTAL",
+      "scopes": [
+        {
+          "name": "universe.preset-chat:write",
+          "targetResourceSpecifier": "universe",
+          "firstPartyOAuthOnly": true
+        }
+      ],
+      "security": [
+        {
+          "roblox-legacy-cookie": []
+        },
+        {
+          "roblox-api-key": []
+        }
+      ],
+      "rateLimits": {
+        "perApiKeyOwner": {
+          "period": "MINUTE",
+          "maxInPeriod": 10
+        },
+        "perIpApiKeyOverride": {
+          "period": "MINUTE",
+          "maxInPeriod": 100
+        }
+      },
+      "engineUsability": {
+        "apiKeyWithHttpService": false
+      },
+      "primaryFeature": "Universes"
+    },
+    {
+      "path": "/preset-chat/v2/creator/universe/{universeId}/preset-chat",
+      "method": "GET",
+      "operationId": "V2Creator_GetUniversePresetState",
+      "summary": "Returns the current preset chat state for a universe, including overall status\nand per-preset statuses. Used by Creator Hub to render the preset management UI.",
+      "tags": [
+        "Universes"
+      ],
+      "deprecated": false,
+      "stability": "EXPERIMENTAL",
+      "scopes": [
+        {
+          "name": "universe.preset-chat:read",
+          "targetResourceSpecifier": "universe",
+          "firstPartyOAuthOnly": true
+        }
+      ],
+      "security": [
+        {
+          "roblox-legacy-cookie": []
+        },
+        {
+          "roblox-api-key": []
+        }
+      ],
+      "rateLimits": {
+        "perApiKeyOwner": {
+          "period": "MINUTE",
+          "maxInPeriod": 100
+        },
+        "perIpApiKeyOverride": {
+          "period": "MINUTE",
+          "maxInPeriod": 1000
+        }
+      },
+      "engineUsability": {
+        "apiKeyWithHttpService": false
+      },
+      "primaryFeature": "Universes"
+    },
+    {
+      "path": "/preset-chat/v2/creator/universe/{universeId}/preset-chat/draft",
+      "method": "POST",
+      "operationId": "V2Creator_UpsertPresetDraft",
+      "summary": "Creates or updates a draft preset configuration for the universe.\nFull-replace model: if a DRAFT already exists it is overwritten; otherwise a new one is created.\nBlocks if a version is currently in PENDING_TRANSLATIONS or PENDING_SAFETY.",
+      "tags": [
+        "Universes"
+      ],
+      "deprecated": false,
+      "stability": "EXPERIMENTAL",
+      "scopes": [
+        {
+          "name": "universe.preset-chat:write",
+          "targetResourceSpecifier": "universe",
+          "firstPartyOAuthOnly": true
+        }
+      ],
+      "security": [
+        {
+          "roblox-legacy-cookie": []
+        },
+        {
+          "roblox-api-key": []
+        }
+      ],
+      "rateLimits": {
+        "perApiKeyOwner": {
+          "period": "MINUTE",
+          "maxInPeriod": 30
+        },
+        "perIpApiKeyOverride": {
+          "period": "MINUTE",
+          "maxInPeriod": 300
+        }
+      },
+      "engineUsability": {
+        "apiKeyWithHttpService": false
+      },
+      "primaryFeature": "Universes"
+    },
+    {
+      "path": "/preset-chat/v2/creator/universe/{universeId}/preset-chat/publish",
+      "method": "POST",
+      "operationId": "V2Creator_PublishPresetVersion",
+      "summary": "Publishes the current DRAFT version, triggering translation and safety validation.\nReturns quickly — full validation is asynchronous.\nRate-limited to 3 successful publishes per universe per 24 hours.",
+      "tags": [
+        "Universes"
+      ],
+      "deprecated": false,
+      "stability": "EXPERIMENTAL",
+      "scopes": [
+        {
+          "name": "universe.preset-chat:write",
+          "targetResourceSpecifier": "universe",
+          "firstPartyOAuthOnly": true
+        }
+      ],
+      "security": [
+        {
+          "roblox-legacy-cookie": []
+        },
+        {
+          "roblox-api-key": []
+        }
+      ],
+      "rateLimits": {
+        "perApiKeyOwner": {
+          "period": "MINUTE",
+          "maxInPeriod": 10
+        },
+        "perIpApiKeyOverride": {
+          "period": "MINUTE",
+          "maxInPeriod": 100
+        }
+      },
+      "engineUsability": {
+        "apiKeyWithHttpService": false
+      },
+      "primaryFeature": "Universes"
+    },
+    {
       "path": "/price-experimentation-api/v2/universes/{universeId}/experiments/{experimentId}/product-details",
       "method": "GET",
       "operationId": "PriceExperimentationApiV2_ListExperimentProductDetails",
@@ -21050,12 +21569,15 @@
       "method": "POST",
       "operationId": "ProfileInsightsApi_Get",
       "summary": null,
-      "tags": [],
+      "tags": [
+        "User profiles"
+      ],
       "deprecated": false,
       "stability": "EXPERIMENTAL",
       "scopes": [
         {
-          "name": "user.profile-insight:read"
+          "name": "user.profile-insight:read",
+          "firstPartyOAuthOnly": true
         }
       ],
       "security": [
@@ -21074,7 +21596,8 @@
       },
       "engineUsability": {
         "apiKeyWithHttpService": false
-      }
+      },
+      "primaryFeature": "User profiles"
     },
     {
       "path": "/research-api/v1/research/query",
