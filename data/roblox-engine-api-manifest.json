@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-23",
+  "generatedAt": "2026-12-24",
   "description": "Roblox Engine API catalog combining precise typed signatures from the pinned Full-API-Dump with current scriptability, visibility, capabilities, replication, and release-state metadata from API-Dump-2.",
   "sources": {
     "fullApiDump": {
@@ -14,8 +14,8 @@
     },
     "officialCreatorDocs": {
       "repository": "Roblox/creator-docs",
-      "commit": "e5efd264111baeacde11e80c8dff669768361fd7",
-      "commitDate": "2026-12-23T10:08:56Z",
+      "commit": "83b1fed70ebf486acd960b165257a8c8c3a22c4a",
+      "commitDate": "2026-12-24T10:09:29Z",
       "root": "https://create.roblox.com/docs/reference/engine",
       "treePath": "content/en-us/reference/engine"
     },
