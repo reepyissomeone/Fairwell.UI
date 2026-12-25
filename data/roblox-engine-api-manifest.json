@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-24",
+  "generatedAt": "2026-12-25",
   "description": "Roblox Engine API catalog combining precise typed signatures from the pinned Full-API-Dump with current scriptability, visibility, capabilities, replication, and release-state metadata from API-Dump-2.",
   "sources": {
     "fullApiDump": {
@@ -22,9 +22,9 @@
     "currentMetadataOverlay": {
       "url": "https://raw.githubusercontent.com/MaximumADHD/Roblox-Client-Tracker/roblox/API-Dump-2.json",
       "repository": "MaximumADHD/Roblox-Client-Tracker",
-      "commit": "b044d34a6e6a5e39fc524ae7ced86f0786fc6311",
-      "commitDate": "2026-12-18T18:11:52Z",
-      "build": "0.751.0.7511598",
+      "commit": "5537d49416ca9ad4093ad21ab29392dd435c92c6",
+      "commitDate": "2026-12-25T08:11:58Z",
+      "build": "0.751.0.7511605",
       "path": "API-Dump-2.json",
       "note": "Current API-Dump-2 metadata overlay. This source has the latest visibility, scriptability, capability, replication, serialization, deprecation, and ephemeral-release flags, but uses different primary/return type labels for 364 members, including aliases and broader Instance/Object types; the more specific Full-API-Dump signatures are retained pending verification."
     }
@@ -3105,7 +3105,7 @@
   },
   "typeComparison": {
     "baselineCommit": "ddcf74d555ced9240abd534f421ea8d9449a86e2",
-    "currentMetadataCommit": "b044d34a6e6a5e39fc524ae7ced86f0786fc6311",
+    "currentMetadataCommit": "5537d49416ca9ad4093ad21ab29392dd435c92c6",
     "primaryTypeDifferences": 365,
     "parameterTypeDifferences": 567,
     "returnArityDifferences": 0,
